@@ -1,0 +1,985 @@
+{
+ "order": {
+  "2022-23": 1,
+  "2023-24": 2,
+  "2024-25-interim": 3,
+  "2024-25": 4,
+  "2025-26": 5,
+  "2026-27": 6
+ },
+ "mentions": {
+  "Atmanirbhar Bharat": {
+   "2022-23": [
+    10,
+    23,
+    147
+   ],
+   "2023-24": [
+    13
+   ],
+   "2024-25-interim": [
+    4
+   ],
+   "2025-26": [
+    29
+   ],
+   "2026-27": [
+    29
+   ]
+  },
+  "PM Gati Shakti": {
+   "2022-23": [
+    14,
+    15,
+    16,
+    17,
+    18,
+    24,
+    27,
+    57,
+    114
+   ],
+   "2024-25-interim": [
+    62
+   ],
+   "2025-26": [
+    74,
+    83
+   ]
+  },
+  "National Ropeways Development Programme": {
+   "2022-23": [
+    26
+   ]
+  },
+  "Emergency Credit Line Guarantee Scheme": {
+   "2022-23": [
+    40
+   ]
+  },
+  "Drone Shakti": {
+   "2022-23": [
+    45
+   ]
+  },
+  "Ayushman Bharat": {
+   "2022-23": [
+    51
+   ],
+   "2024-25-interim": [
+    49
+   ]
+  },
+  "Ayushman Bharat Digital Mission": {
+   "2022-23": [
+    51
+   ]
+  },
+  "National Tele Mental Health Programme": {
+   "2022-23": [
+    52
+   ]
+  },
+  "Mission Shakti": {
+   "2022-23": [
+    53
+   ]
+  },
+  "Nari Shakti": {
+   "2022-23": [
+    53
+   ],
+   "2024-25-interim": [
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+   ]
+  },
+  "PM Awas Yojana": {
+   "2022-23": [
+    55
+   ],
+   "2023-24": [
+    40,
+    41
+   ],
+   "2024-25-interim": [
+    23,
+    41,
+    42
+   ],
+   "2024-25": [
+    37,
+    67
+   ]
+  },
+  "Prime Minister’s Development Initiative for North East Region": {
+   "2022-23": [
+    56
+   ]
+  },
+  "Prime Minister’s Development Initiative for North-East": {
+   "2022-23": [
+    57
+   ]
+  },
+  "North-Eastern Council": {
+   "2022-23": [
+    57
+   ]
+  },
+  "Aspirational Blocks Programme": {
+   "2022-23": [
+    58
+   ],
+   "2023-24": [
+    36
+   ]
+  },
+  "Aspirational Districts Programme": {
+   "2022-23": [
+    58
+   ],
+   "2023-24": [
+    36
+   ],
+   "2024-25-interim": [
+    40
+   ],
+   "2025-26": [
+    10
+   ]
+  },
+  "Vibrant Villages Programme": {
+   "2022-23": [
+    59
+   ],
+   "2023-24": [
+    94
+   ]
+  },
+  "Battery Swapping Policy": {
+   "2022-23": [
+    73
+   ]
+  },
+  "Production Linked Incentive": {
+   "2022-23": [
+    83,
+    93
+   ]
+  },
+  "Production Linked Incentive Scheme": {
+   "2022-23": [
+    83
+   ]
+  },
+  "Universal Service Obligation Fund": {
+   "2022-23": [
+    84
+   ]
+  },
+  "SIDBI Fund of Funds": {
+   "2022-23": [
+    109
+   ]
+  },
+  "Scheme for Financial Assistance": {
+   "2022-23": [
+    112
+   ]
+  },
+  "PM Gram Sadak Yojana": {
+   "2022-23": [
+    114
+   ]
+  },
+  "GST Council": {
+   "2022-23": [
+    139
+   ]
+  },
+  "National Capital Goods Policy": {
+   "2022-23": [
+    142
+   ]
+  },
+  "Make in India": {
+   "2022-23": [
+    143,
+    147
+   ],
+   "2025-26": [
+    6,
+    36,
+    37,
+    122
+   ]
+  },
+  "National Hydrogen Mission": {
+   "2023-24": [
+    4
+   ]
+  },
+  "PM Garib Kalyan Anna Yojana": {
+   "2023-24": [
+    5
+   ]
+  },
+  "Swachh Bharat": {
+   "2023-24": [
+    10
+   ]
+  },
+  "PM Suraksha Bima": {
+   "2023-24": [
+    10
+   ]
+  },
+  "PM Jeevan Jyoti Yojana": {
+   "2023-24": [
+    10
+   ]
+  },
+  "PM Kisan": {
+   "2023-24": [
+    10
+   ],
+   "2024-25-interim": [
+    14
+   ]
+  },
+  "PM Kisan Samman Nidhi": {
+   "2023-24": [
+    10
+   ]
+  },
+  "Deendayal Antyodaya Yojana": {
+   "2023-24": [
+    13
+   ]
+  },
+  "National Rural Livelihood Mission": {
+   "2023-24": [
+    13
+   ]
+  },
+  "Agriculture Accelerator Fund": {
+   "2023-24": [
+    17
+   ]
+  },
+  "Atmanirbhar Horticulture Clean Plant Program": {
+   "2023-24": [
+    19,
+    20,
+    21,
+    22
+   ]
+  },
+  "Atmanirbhar Clean Plant Program": {
+   "2023-24": [
+    19
+   ]
+  },
+  "PM Matsya Sampada Yojana": {
+   "2023-24": [
+    24
+   ]
+  },
+  "Sickle Cell Anaemia Elimination Mission": {
+   "2023-24": [
+    28
+   ]
+  },
+  "Jal Shakti": {
+   "2023-24": [
+    35
+   ]
+  },
+  "Blocks Programme": {
+   "2023-24": [
+    36
+   ]
+  },
+  "Pradhan Mantri PVTG Development Mission": {
+   "2023-24": [
+    37
+   ]
+  },
+  "Urban Infrastructure Development Fund": {
+   "2023-24": [
+    55
+   ]
+  },
+  "National Data Governance Policy": {
+   "2023-24": [
+    61
+   ]
+  },
+  "Digital India": {
+   "2023-24": [
+    62
+   ],
+   "2024-25": [
+    110
+   ]
+  },
+  "Support Mission": {
+   "2023-24": [
+    68
+   ]
+  },
+  "Support Mission of NITI Aayog": {
+   "2023-24": [
+    68
+   ]
+  },
+  "PM Jan Dhan Yojana": {
+   "2023-24": [
+    71
+   ]
+  },
+  "Green Hydrogen Mission": {
+   "2023-24": [
+    77
+   ]
+  },
+  "National Green Hydrogen Mission": {
+   "2023-24": [
+    77
+   ]
+  },
+  "Green Credit Programme": {
+   "2023-24": [
+    81
+   ]
+  },
+  "PM Programme for Restoration": {
+   "2023-24": [
+    82
+   ]
+  },
+  "Mangrove Initiative for Shoreline Habitats": {
+   "2023-24": [
+    85
+   ]
+  },
+  "CAMPA Fund": {
+   "2023-24": [
+    85
+   ]
+  },
+  "National Education Policy": {
+   "2023-24": [
+    89
+   ],
+   "2024-25-interim": [
+    17
+   ]
+  },
+  "Pradhan Mantri Kaushal Vikas Yojana": {
+   "2023-24": [
+    90
+   ]
+  },
+  "Skill India": {
+   "2023-24": [
+    90,
+    91
+   ],
+   "2024-25-interim": [
+    18
+   ]
+  },
+  "National Apprenticeship Promotion Scheme": {
+   "2023-24": [
+    92
+   ]
+  },
+  "India National Apprenticeship Promotion Scheme": {
+   "2023-24": [
+    92
+   ]
+  },
+  "Swadesh Darshan Scheme": {
+   "2023-24": [
+    94
+   ]
+  },
+  "Protection Fund": {
+   "2023-24": [
+    106
+   ]
+  },
+  "Senior Citizen Savings Scheme": {
+   "2023-24": [
+    109
+   ]
+  },
+  "Monthly Income Account Scheme": {
+   "2023-24": [
+    110
+   ]
+  },
+  "Ethanol Blending Programme": {
+   "2023-24": [
+    124
+   ]
+  },
+  "Agniveer Fund": {
+   "2023-24": [
+    144
+   ]
+  },
+  "Jal Jeevan Mission": {
+   "2024-25-interim": [
+    5
+   ],
+   "2025-26": [
+    55,
+    56
+   ]
+  },
+  "PM-JANMAN Yojana": {
+   "2024-25-interim": [
+    13
+   ]
+  },
+  "PM-Vishwakarma Yojana": {
+   "2024-25-interim": [
+    13
+   ]
+  },
+  "PM-KISAN SAMMAN Yojana": {
+   "2024-25-interim": [
+    14
+   ]
+  },
+  "PM Fasal Bima Yojana": {
+   "2024-25-interim": [
+    14
+   ]
+  },
+  "PM Mudra Yojana": {
+   "2024-25-interim": [
+    19
+   ]
+  },
+  "Mudra": {
+   "2024-25-interim": [
+    19,
+    22
+   ],
+   "2024-25": [
+    46
+   ],
+   "2025-26": [
+    76
+   ]
+  },
+  "Fund of Funds": {
+   "2024-25-interim": [
+    19
+   ],
+   "2025-26": [
+    31
+   ]
+  },
+  "Mudra Yojana": {
+   "2024-25-interim": [
+    22
+   ]
+  },
+  "India-Middle East-Europe Economic Corridor": {
+   "2024-25-interim": [
+    31
+   ]
+  },
+  "Pradhan Mantri Kisan Sampada Yojana": {
+   "2024-25-interim": [
+    50
+   ]
+  },
+  "Micro Food Processing Enterprises Yojana": {
+   "2024-25-interim": [
+    50
+   ]
+  },
+  "Atmanirbhar Oil Seeds Abhiyan": {
+   "2024-25-interim": [
+    53
+   ]
+  },
+  "Rashtriya Gokul Mission": {
+   "2024-25-interim": [
+    54
+   ]
+  },
+  "National Livestock Mission": {
+   "2024-25-interim": [
+    54
+   ]
+  },
+  "Pradhan Mantri Matsya Sampada Yojana": {
+   "2024-25-interim": [
+    55
+   ]
+  },
+  "Pradhan Mantri Garib Kalyan Anna Yojana": {
+   "2024-25": [
+    4
+   ]
+  },
+  "National Cooperation Policy": {
+   "2024-25": [
+    17,
+    18
+   ]
+  },
+  "Model Skill Loan Scheme": {
+   "2024-25": [
+    25
+   ]
+  },
+  "Stand-Up India": {
+   "2024-25": [
+    28
+   ],
+   "2025-26": [
+    32
+   ]
+  },
+  "Amritsar Kolkata Industrial Corridor": {
+   "2024-25": [
+    30
+   ]
+  },
+  "Vishakhapatnam-Chennai Industrial Corridor": {
+   "2024-25": [
+    35
+   ]
+  },
+  "Hyderabad-Bengaluru Industrial Corridor": {
+   "2024-25": [
+    35
+   ]
+  },
+  "Pradhan Mantri Janjatiya Unnat Gram Abhiyan": {
+   "2024-25": [
+    39
+   ]
+  },
+  "Credit Guarantee Scheme for MSMEs": {
+   "2024-25": [
+    43
+   ]
+  },
+  "National Industrial Corridor Development Programme": {
+   "2024-25": [
+    53
+   ]
+  },
+  "Critical Mineral Mission": {
+   "2024-25": [
+    56
+   ]
+  },
+  "PM SVANidhi Scheme": {
+   "2024-25": [
+    70
+   ]
+  },
+  "PM Surya Ghar Muft Bijli Yojana": {
+   "2024-25": [
+    73
+   ]
+  },
+  "Pumped Storage Policy": {
+   "2024-25": [
+    74
+   ]
+  },
+  "Pradhan Mantri Gram Sadak Yojana": {
+   "2024-25": [
+    81
+   ]
+  },
+  "Accelerated Irrigation Benefit Programme": {
+   "2024-25": [
+    83
+   ]
+  },
+  "Vishnupad Temple Corridor": {
+   "2024-25": [
+    89
+   ]
+  },
+  "Mahabodhi Temple Corridor": {
+   "2024-25": [
+    89
+   ]
+  },
+  "Kashi Vishwanath Temple Corridor": {
+   "2024-25": [
+    89
+   ]
+  },
+  "Anusandhan National Research Fund": {
+   "2024-25": [
+    93
+   ],
+   "2026-27": [
+    48
+   ]
+  },
+  "Economic Policy": {
+   "2024-25": [
+    95,
+    96,
+    97
+   ]
+  },
+  "New Pension Scheme": {
+   "2024-25": [
+    110
+   ]
+  },
+  "National Council": {
+   "2024-25": [
+    111
+   ]
+  },
+  "Phased Manufacturing Programme": {
+   "2024-25": [
+    120
+   ]
+  },
+  "Vivad Se Vishwas Scheme": {
+   "2024-25": [
+    149
+   ],
+   "2025-26": [
+    148
+   ]
+  },
+  "Prime Minister Dhan-Dhaanya Krishi Yojana": {
+   "2025-26": [
+    10
+   ]
+  },
+  "Developing Agri Districts Programme": {
+   "2025-26": [
+    10
+   ]
+  },
+  "National Mission for Edible Oilseed": {
+   "2025-26": [
+    14
+   ]
+  },
+  "Mission for Aatmanirbharta": {
+   "2025-26": [
+    16
+   ]
+  },
+  "Comprehensive Programme for Vegetables": {
+   "2025-26": [
+    17
+   ]
+  },
+  "National Mission on High Yielding Seeds": {
+   "2025-26": [
+    19
+   ]
+  },
+  "Mission for Cotton Productivity": {
+   "2025-26": [
+    21
+   ]
+  },
+  "Modified Interest Subvention Scheme": {
+   "2025-26": [
+    22
+   ]
+  },
+  "Scheme for First-time Entrepreneurs": {
+   "2025-26": [
+    32
+   ]
+  },
+  "Focus Product Scheme for Footwear": {
+   "2025-26": [
+    34
+   ]
+  },
+  "Manufacturing Mission": {
+   "2025-26": [
+    36
+   ]
+  },
+  "National Manufacturing Mission": {
+   "2025-26": [
+    37
+   ]
+  },
+  "Bharatiya Bhasha Pustak Scheme": {
+   "2025-26": [
+    43
+   ]
+  },
+  "Social Security Scheme for Welfare": {
+   "2025-26": [
+    51
+   ]
+  },
+  "PM Jan Arogya Yojana": {
+   "2025-26": [
+    51
+   ]
+  },
+  "India Infrastructure Project Development Fund": {
+   "2025-26": [
+    52
+   ]
+  },
+  "Urban Challenge Fund": {
+   "2025-26": [
+    58,
+    59
+   ]
+  },
+  "Nuclear Energy Mission for Viksit Bharat": {
+   "2025-26": [
+    61,
+    62
+   ]
+  },
+  "Nuclear Energy Mission": {
+   "2025-26": [
+    62
+   ]
+  },
+  "Shipbuilding Financial Assistance Policy": {
+   "2025-26": [
+    63
+   ]
+  },
+  "Maritime Development Fund": {
+   "2025-26": [
+    66
+   ]
+  },
+  "Regional Connectivity Scheme": {
+   "2025-26": [
+    67
+   ]
+  },
+  "SWAMIH Fund": {
+   "2025-26": [
+    72,
+    73
+   ]
+  },
+  "Deep Tech Fund of Funds": {
+   "2025-26": [
+    80
+   ]
+  },
+  "National Geospatial Mission": {
+   "2025-26": [
+    83
+   ]
+  },
+  "Using PM Gati Shakti": {
+   "2025-26": [
+    83
+   ]
+  },
+  "Gyan Bharatam Mission": {
+   "2025-26": [
+    84,
+    85
+   ]
+  },
+  "Export Promotion Mission": {
+   "2025-26": [
+    86
+   ]
+  },
+  "Development Council": {
+   "2025-26": [
+    106
+   ]
+  },
+  "Fiscal Policy": {
+   "2025-26": [
+    108
+   ]
+  },
+  "RBI’s Liberalized Remittance Scheme": {
+   "2025-26": [
+    138
+   ]
+  },
+  "National Savings Scheme": {
+   "2025-26": [
+    146
+   ]
+  },
+  "Tonnage Tax Scheme for Inland Vessels": {
+   "2025-26": [
+    151
+   ]
+  },
+  "Yuva Shakti": {
+   "2026-27": [
+    7
+   ]
+  },
+  "India Semiconductor Mission": {
+   "2026-27": [
+    17
+   ]
+  },
+  "Electronics Components Manufacturing Scheme": {
+   "2026-27": [
+    18
+   ]
+  },
+  "Scheme for Rare Earth Permanent": {
+   "2026-27": [
+    19
+   ]
+  },
+  "Scheme for Enhancement": {
+   "2026-27": [
+    21
+   ]
+  },
+  "Scheme for Container Manufacturing": {
+   "2026-27": [
+    21
+   ]
+  },
+  "Integrated Programme": {
+   "2026-27": [
+    22
+   ]
+  },
+  "National Fibre Scheme": {
+   "2026-27": [
+    22
+   ]
+  },
+  "Employment Scheme": {
+   "2026-27": [
+    22
+   ]
+  },
+  "Tex-Eco Initiative": {
+   "2026-27": [
+    22
+   ]
+  },
+  "SME Growth Fund": {
+   "2026-27": [
+    28
+   ]
+  },
+  "Self-Reliant India Fund": {
+   "2026-27": [
+    29
+   ]
+  },
+  "Infrastructure Risk Guarantee Fund": {
+   "2026-27": [
+    34
+   ]
+  },
+  "Coastal Cargo Promotion Scheme": {
+   "2026-27": [
+    36
+   ]
+  },
+  "Seaplane VGF Scheme": {
+   "2026-27": [
+    37
+   ]
+  },
+  "Portfolio Investment Scheme": {
+   "2026-27": [
+    47
+   ]
+  },
+  "AI Mission": {
+   "2026-27": [
+    48
+   ]
+  },
+  "National Quantum Mission": {
+   "2026-27": [
+    48
+   ]
+  },
+  "Innovation Fund": {
+   "2026-27": [
+    48
+   ]
+  },
+  "National Council for Hotel Management": {
+   "2026-27": [
+    66
+   ]
+  },
+  "Khelo India Mission": {
+   "2026-27": [
+    72
+   ]
+  },
+  "Credit-Linked Subsidy Programme": {
+   "2026-27": [
+    77
+   ]
+  },
+  "Coconut Promotion Scheme": {
+   "2026-27": [
+    79
+   ]
+  },
+  "Lakhpati Didi Programme": {
+   "2026-27": [
+    84
+   ]
+  },
+  "Divyangjan Kaushal Yojana": {
+   "2026-27": [
+    85
+   ]
+  },
+  "Divyang Sahara Yojana": {
+   "2026-27": [
+    86
+   ]
+  },
+  "East Coast Industrial Corridor": {
+   "2026-27": [
+    89
+   ]
+  },
+  "Scheme for Development": {
+   "2026-27": [
+    90
+   ]
+  },
+  "Liberalized Remittance Scheme": {
+   "2026-27": [
+    104
+   ]
+  }
+ }
+}

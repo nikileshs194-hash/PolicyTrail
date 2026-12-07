@@ -28,6 +28,21 @@ def make_engine(data_dir: Path, cfg: Settings, *, calibrated: bool = True, fast:
     return RetrievalEngine(handle, embedder, reranker, cfg, gate, LLMJudge(client) if client else None)
 
 
+def build_service(data_dir: Path, cfg: Settings, *, use_llm: bool = True, guarded: bool = True):
+    """Engine + Groq clients + guardrails -> a ready ``TimelineService``."""
+    from .service import TimelineService
+
+    engine = make_engine(data_dir, cfg, use_llm=use_llm)
+    gen = make_client(cfg, data_dir, "generate") if use_llm else None
+    chk = make_client(cfg, data_dir, "check") if use_llm else None
+    guard = verifier = audit = None
+    if guarded:
+        from .guardrails import build_guardrails
+
+        guard, verifier, audit = build_guardrails(cfg, data_dir, chk, engine.handle.version)
+    return TimelineService(engine, cfg, gen, chk, guard=guard, verifier=verifier, audit=audit)
+
+
 def expansion_client(cfg: Settings, data_dir: Path):
     """Groq client for theme expansion (None when no key or model is configured)."""
     return make_client(cfg, data_dir, "check")

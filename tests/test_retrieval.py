@@ -340,12 +340,16 @@ def test_real_engine_covers_every_speech_and_ai_row():
     assert all(s.paragraphs or s.closest for s in res.speeches)
 
 
-def test_cli_ask_requires_retrieval_flag(capsys):
+@pytest.mark.skipif(not _index_ready(), reason="no built index")
+def test_cli_ask_modes(capsys):
     from policytrail.cli import main
 
-    assert main(["ask", "Agriculture"]) == 0
-    assert "Phase 5" in capsys.readouterr().out
     assert main(["ask"]) == 2
+    assert main(["ask", "Tourism", "--no-llm"]) == 0
+    out = capsys.readouterr().out
+    assert "Searched all 6 speeches" in out and "[Budget" in out
+    assert main(["ask", "Tourism", "--retrieval-only", "--no-llm"]) == 0
+    assert "== Budget 2022-23" in capsys.readouterr().out
 
 
 def test_write_thresholds_preserves_comments(tmp_path: Path):

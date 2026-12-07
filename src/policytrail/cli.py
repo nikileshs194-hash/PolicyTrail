@@ -47,6 +47,15 @@ def build_parser() -> argparse.ArgumentParser:
                      help="print the retrieved paragraphs and decisions, no generated answer")
     ask.add_argument("--no-llm", action="store_true", help="skip Groq (expansion and borderline checks)")
     ask.add_argument("--why", action="store_true", help="show the closest paragraphs and audit notes")
+    ask.add_argument("--extractive", action="store_true", help="quotes-only mode: zero Groq calls")
+
+    sub.add_parser("eval-guardrails", help="Red-team, neutrality and citation checks (Phase 6)")
+    sub.add_parser("atlas", help="Build the theme atlas (retrieval-only, zero LLM calls) (Phase 5)")
+    sub.add_parser("schemes", help="Build the cross-year scheme graph (Phase 5)")
+    srv = sub.add_parser("serve", help="Start the API server (Phase 5)")
+    srv.add_argument("--host", default="127.0.0.1")
+    srv.add_argument("--port", type=int, default=8000)
+    srv.add_argument("--no-llm", action="store_true", help="quotes-only: never call Groq")
 
     ev = sub.add_parser("eval-retrieval",
                         help="Calibrate the relevance gate and measure retrieval on the gold set (Phase 4)")
@@ -178,10 +187,9 @@ def _cmd_ask(args) -> int:
     if not args.theme:
         print("Give a theme, e.g.: policytrail ask \"Artificial Intelligence\" --retrieval-only")
         return 2
-    if not args.retrieval_only:
-        print("Generated answers arrive in Phase 5. Use --retrieval-only to see what retrieval finds.")
-        return 0
     cfg = load_settings()
+    if not args.retrieval_only:
+        return _ask_timeline(args, cfg)
     try:
         engine = make_engine(DATA_DIR, cfg, use_llm=not args.no_llm)
     except (IndexNotReady, ValueError) as exc:
@@ -211,6 +219,106 @@ def _cmd_ask(args) -> int:
     return 0
 
 
+def _print_timeline(tl: dict) -> None:
+    print(f"\nTheme: {tl['canonical_theme']}   [{tl['answer_mode']} mode, {tl['llm_calls']} LLM call(s), "
+          f"{tl['timings']['total_s']} s{', cached' if tl.get('cached') else ''}]")
+    print(f"Search terms ({tl['expansion_source']}): {', '.join(tl['expanded_terms'][:10])}")
+    print(tl["coverage"]["line"] + "\n")
+    for s in tl["speeches"]:
+        print(f"== {s['label']}  {s['status'].replace('_', ' ').upper()} (confidence {s['confidence']})")
+        for it in s["items"]:
+            print(f"   - {it['statement']}  {it['citation']}")
+            if it["source"] == "llm":
+                print(f"       quote: \"{it['quote'][:200]}\"")
+        if s["status"] == "no_mention":
+            print(f"   {s['reason']}")
+            for c in s["closest"]:
+                print(f"   closest: {c['citation']} ({c['score']}): {' '.join(c['text'].split())[:100]}")
+        for n in s["audit"][:3]:
+            print(f"   audit: {n}")
+        for r in s.get("removed", []):
+            print(f"   removed: {r['reason']}")
+    print("\n" + tl["disclaimer"])
+
+
+def _ask_timeline(args, cfg) -> int:
+    from .index.loader import IndexNotReady
+    from .online.factory import build_service
+    from .settings import DATA_DIR
+
+    try:
+        service = build_service(DATA_DIR, cfg, use_llm=not args.no_llm)
+    except (IndexNotReady, ValueError) as exc:
+        print(f"Refused: {exc}.")
+        return 2
+    try:
+        out = service.answer(args.theme, "extractive" if args.extractive else "auto")
+    finally:
+        service.handle.close()
+    if out["status"] in {"refused", "not_found"}:
+        print(out["message"])
+        return 0
+    if out["status"] == "paragraph":
+        p = out["paragraph"]
+        print(f"{p['citation']}  (pp. {p['page_start']}-{p['page_end']}, Part {p['part']})\n{p['text']}")
+        return 0
+    if out["status"] == "refused_with_timeline":
+        print(out["message"])
+    for tl in out["timelines"]:
+        _print_timeline(tl)
+    if out.get("intersection") is not None:
+        print(f"\nSpeeches mentioning all themes: {', '.join(out['intersection']) or 'none'}")
+    return 0
+
+
+def _cmd_atlas(args) -> int:
+    from .index.atlas import build_atlas, save_atlas
+    from .online.factory import make_engine
+    from .settings import DATA_DIR, load_settings
+
+    engine = make_engine(DATA_DIR, load_settings(), use_llm=False)
+    try:
+        atlas = build_atlas(engine, progress=print)
+        save_atlas(engine.handle, atlas)
+    finally:
+        engine.handle.close()
+    print(f"Atlas for {len(atlas['themes'])} themes x {len(atlas['speeches'])} speeches saved "
+          f"({atlas['seconds']} s, 0 LLM calls).")
+    return 0
+
+
+def _cmd_schemes(args) -> int:
+    from .index.loader import load_active_index
+    from .ingest.schemes import build_graph, save_graph
+    from .settings import DATA_DIR
+
+    handle = load_active_index(DATA_DIR)
+    try:
+        g = build_graph(handle.paragraphs)
+        save_graph(g, handle.path / "graph.json")
+    finally:
+        handle.close()
+    multi = sum(1 for by in g.mentions.values() if len(by) > 1)
+    print(f"{len(g.mentions)} schemes, {multi} appear in more than one speech -> graph.json")
+    return 0
+
+
+def _cmd_serve(args) -> int:
+    import uvicorn
+
+    from .api.main import create_app
+    from .online.factory import build_service
+    from .settings import DATA_DIR, load_settings
+
+    cfg = load_settings()
+    service = build_service(DATA_DIR, cfg, use_llm=not args.no_llm)
+    from .online.ratelimit import RateLimiter
+
+    app = create_app(service, RateLimiter(cfg.rate_limit.timeline_requests_per_minute))
+    uvicorn.run(app, host=args.host, port=args.port)
+    return 0
+
+
 def _cmd_eval_retrieval(args) -> int:
     from .evaluation.runner import run_eval
     from .settings import DATA_DIR, load_settings
@@ -220,6 +328,12 @@ def _cmd_eval_retrieval(args) -> int:
     print(report)
     print("\nReport: eval/retrieval_report.md" + ("   Config updated." if args.write_config else ""))
     return 0
+
+
+def load_settings_cached():
+    from .settings import load_settings
+
+    return load_settings()
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -238,6 +352,18 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_ask(args)
     if args.command == "eval-retrieval":
         return _cmd_eval_retrieval(args)
+    if args.command == "eval-guardrails":
+        from .evaluation.guardrails import run_guardrail_eval
+        from .settings import DATA_DIR
+
+        print(run_guardrail_eval(DATA_DIR, load_settings_cached()))
+        return 0
+    if args.command == "atlas":
+        return _cmd_atlas(args)
+    if args.command == "schemes":
+        return _cmd_schemes(args)
+    if args.command == "serve":
+        return _cmd_serve(args)
     print(f"'{args.command}' is not implemented yet ({PLACEHOLDERS[args.command]}).")
     return 0
 

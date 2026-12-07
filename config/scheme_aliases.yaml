@@ -1,0 +1,44 @@
+# Alias merging for scheme names (A9). Left side = canonical name, right side = other spellings.
+# Matching is case-insensitive. Add a line when two names in different speeches are the same scheme.
+schemes:
+  PM Awas Yojana:
+    - Pradhan Mantri Awas Yojana
+    - PMAY
+  PM Kisan:
+    - PM-KISAN
+    - Pradhan Mantri Kisan Samman Nidhi
+  PM Gati Shakti:
+    - PM GatiShakti
+    - Gati Shakti
+  Production Linked Incentive:
+    - PLI
+    - PLI scheme
+  Make in India:
+    - Make-in-India
+  Jal Jeevan Mission:
+    - Har Ghar Jal
+  Ayushman Bharat:
+    - PM-JAY
+    - Pradhan Mantri Jan Arogya Yojana
+  Startup India:
+    - Start-up India
+  Skill India:
+    - Skill India Mission
+  Digital India:
+    - Digital India Mission
+  Swachh Bharat:
+    - Swachh Bharat Mission
+  Mudra:
+    - Pradhan Mantri MUDRA Yojana
+    - PMMY
+  Stand-Up India:
+    - Stand Up India
+  Atmanirbhar Bharat:
+    - Aatmanirbhar Bharat
+    - Self-reliant India
+  National Mission on Natural Farming:
+    - Natural Farming Mission
+  Vibrant Villages Programme:
+    - Vibrant Villages
+  Agriculture Infrastructure Fund:
+    - AIF

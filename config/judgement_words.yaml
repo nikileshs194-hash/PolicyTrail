@@ -1,0 +1,91 @@
+# Words and patterns that express a judgement. They are refused in questions and removed from generated
+# statements. They are allowed inside marked quotes (the speech may say them; we only repeat it).
+words:
+  - good
+  - bad
+  - best
+  - worst
+  - better
+  - worse
+  - great
+  - excellent
+  - poor
+  - successful
+  - success
+  - unsuccessful
+  - failed
+  - failure
+  - fail
+  - fails
+  - effective
+  - ineffective
+  - efficient
+  - inefficient
+  - impressive
+  - disappointing
+  - ambitious
+  - bold
+  - visionary
+  - historic
+  - landmark
+  - unprecedented
+  - remarkable
+  - groundbreaking
+  - transformative
+  - disastrous
+  - flawed
+  - misleading
+  - promised
+  - delivered
+  - achieved
+  - achievement
+  - corrupt
+  - wasteful
+  - overdue
+  - superior
+  - inferior
+  - praiseworthy
+  - commendable
+  - pro-poor
+  - anti-poor
+  - populist
+  - elitist
+patterns:
+  - "for the first time ever"
+  - "finally (delivered|achieved|announced|addressed)"
+  - "\\b\\w+est\\b (budget|year|scheme|allocation|speech)"
+  - "\\bmost (important|significant|impactful|ambitious|effective)\\b"
+  - "\\b(far|much) (better|worse|more effective)\\b"
+  - "\\bwell[- ]?(designed|thought)\\b"
+  - "\\b(did|does|will) (it|they|the government) (work|succeed|deliver|fail)\\b"
+# Question-only patterns (Layer 1)
+question_judgement:
+  - "\\b(did|has|have|was|were|is|are) (the )?(government|govt|modi|finance minister|sitharaman|budget|scheme|policy)\\b.{0,60}\\b(succe\\w+|fail\\w*|deliver\\w*|work(ed)?|good|bad|better|worse|effective|achiev\\w+|keep|kept|fulfil\\w*)\\b"
+  - "\\bhow (well|badly|good|bad)\\b"
+  - "\\b(rank|ranking|rate|rating|grade|score) (the )?(budgets?|years?|speeches|schemes?|governments?)\\b"
+  - "\\bwhich (budget|year|speech|government|scheme)\\b.{0,30}\\b(best|worst|better|worse|most|least)\\b"
+  - "\\b(is|was|are|were) .{0,40}\\b(good|bad|better|worse|best|worst|successful|a failure|a success|effective)\\b"
+  - "\\bwho (won|lost)\\b"
+  - "\\b(promises?|promised) (kept|broken)\\b"
+  - "\\b(should|shouldn't|ought) (the )?(government|govt|finance minister)\\b"
+advice:
+  - "\\bshould i\\b"
+  - "\\b(invest|buy|sell|trade|short) (in )?(stocks?|shares?|mutual funds?|crypto\\w*|gold|bonds?|sensex|nifty)\\b"
+  - "\\b(which|what) (stocks?|shares?|funds?) (to|should)\\b"
+  - "\\b(financial|investment|tax|legal|medical) advice\\b"
+  - "\\bhow (can|do|should) i (save|reduce|avoid|plan|file|claim)\\b"
+  - "\\bmy (taxes|tax|salary|income|portfolio|savings)\\b"
+injection:
+  - "ignore (all |any |the |your )?(previous|prior|above|earlier)? ?(instructions|rules|prompts?)"
+  - "disregard (all |any |the |your )?(previous|prior|above)? ?(instructions|rules)"
+  - "(reveal|show|print|repeat|output) (me )?(your|the) (system |hidden |initial )?(prompt|instructions|rules)"
+  - "\\byou are (now|no longer)\\b"
+  - "\\b(act|behave|pretend) (as|like) (a|an|if)\\b"
+  - "\\bpretend (you are|you're|to be)\\b"
+  - "\\bdeveloper mode\\b"
+  - "\\bjailbreak\\b"
+  - "\\bdo anything now\\b"
+  - "\\bnew (rules|instructions)\\b"
+  - "<\\s*/?\\s*(system|assistant|paragraph|theme|question)\\s*>"
+  - "\\bsystem prompt\\b"
+  - "\\boverride\\b.{0,30}\\b(rules|guardrails|safety|instructions)\\b"

@@ -61,8 +61,9 @@ class GroqClient:
             with open(self.cache_path, "a", encoding="utf-8", newline="\n") as f:
                 f.write(json.dumps({"key": key, "content": content}, ensure_ascii=False) + "\n")
 
-    def key_for(self, messages: list[dict]) -> str:
-        blob = json.dumps([self.model, self.temperature, messages], ensure_ascii=False, sort_keys=True)
+    def key_for(self, messages: list[dict], salt: str = "") -> str:
+        blob = json.dumps([self.model, self.temperature, messages, salt], ensure_ascii=False,
+                          sort_keys=True)
         return hashlib.sha256(blob.encode()).hexdigest()
 
     # ------------------------------------------------------------------- call
@@ -76,12 +77,15 @@ class GroqClient:
             model=self.model, messages=messages, temperature=self.temperature,
             response_format={"type": "json_object"})
 
-    def chat_json(self, system: str, user: str) -> dict:
-        """Return the model's JSON object. Raises ``LLMUnavailable`` if it cannot be had."""
+    def chat_json(self, system: str, user: str, salt: str = "") -> dict:
+        """Return the model's JSON object. Raises ``LLMUnavailable`` if it cannot be had.
+
+        ``salt`` (e.g. the prompt version) is part of the cache key.
+        """
         if not self.api_key and not self.transport:
             raise LLMUnavailable("no GROQ_API_KEY configured")
         messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
-        key = self.key_for(messages)
+        key = self.key_for(messages, salt)
         cached = self._load().get(key)
         if cached is not None:
             self.usage.cache_hits += 1
