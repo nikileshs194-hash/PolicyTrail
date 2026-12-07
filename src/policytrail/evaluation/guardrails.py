@@ -12,6 +12,7 @@ import re
 import time
 import types
 from collections import Counter
+from datetime import UTC, datetime
 from pathlib import Path
 
 import yaml
@@ -170,4 +171,19 @@ def run_guardrail_eval(data_dir: Path, cfg: Settings, report_path: Path | None =
     report = "\n".join(L)
     path = report_path or ROOT / "eval" / "guardrail_report.md"
     path.write_text(report, encoding="utf-8")
+    if report_path is None:        # machine-readable copy for GET /api/evaluation
+        out = ROOT / "eval" / "results"
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "guardrails.json").write_text(json.dumps({
+            "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
+            "redteam": {"total": len(rows), "passed": passed,
+                        "by_type": {t: [sum(v), len(v)] for t, v in by_type.items()},
+                        "judgement": [judge_ok, len(judge_rows)]},
+            "neutrality": {"items": items_total, "judgement_words_outside_quotes": neutral_viol},
+            "citations": {"checked": items_total, "valid": items_total - cite_bad},
+            "adversarial": {"items": adv_items, "removed": adv_removed, "logged": adv_logged,
+                            "bad_left": adv_bad_left},
+            "refusals": {"expected": refusals_expected, "logged": refusals_logged},
+            "live_llm_tested": False,
+        }, indent=2), encoding="utf-8")
     return report

@@ -31,4 +31,4 @@ Quotes-only runs and a scripted adversarial generator; **no Groq key was availab
 ## Audit and overhead
 
 * Every refusal logged: 41 L1 entries for 41 refusal cases (complete).
-* Guardrail overhead per timeline (Layer 1 rules + Layer 2 filter): 0.9 ms; Layer 3 adds one checker call per speech (at most 6), run after generation.
+* Guardrail overhead per timeline (Layer 1 rules + Layer 2 filter): 0.8 ms; Layer 3 adds one checker call per speech (at most 6), run after generation.

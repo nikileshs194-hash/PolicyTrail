@@ -28,6 +28,11 @@ DISCLAIMER = ("PolicyTrail reports only what the Union Budget speeches say, with
 CACHE_SIZE = 256
 
 
+def _amounts(p: dict) -> list[dict]:
+    """Amounts found in a paragraph at ingest: [{text, kind}] (money, percent, count, ...)."""
+    return [{"text": a["text"], "kind": a["kind"]} for a in p.get("amounts", []) if isinstance(a, dict)]
+
+
 def citation(label: str, para_no: int) -> str:
     return f"[{label}, Para {para_no}]"
 
@@ -63,7 +68,7 @@ class TimelineService:
             "prev_para_no": by_id[prv]["para_no"] if prv in by_id else None,
             "next_para_no": by_id[nxt]["para_no"] if nxt in by_id else None,
             "schemes": self.graph.schemes_in(speech_id, para_no),
-            "amounts": [a if isinstance(a, (str, int, float)) else str(a) for a in p.get("amounts", [])],
+            "amounts": _amounts(p),
         }
 
     def would_hit_cache(self, question: str, mode: str = "auto") -> bool:
@@ -93,7 +98,7 @@ class TimelineService:
                 "para_no": it.para_no, "quote": it.quote, "statement": it.statement,
                 "source": it.source, "citation": citation(res.label, it.para_no),
                 "part": p["part"], "section": p["section"], "page_start": p["page_start"],
-                "page_end": p["page_end"], "amounts": [str(a) for a in p.get("amounts", [])],
+                "page_end": p["page_end"], "amounts": _amounts(p),
                 "schemes": [self.graph.tags(s, res.speech_id) for s in schemes],
             })
         return {

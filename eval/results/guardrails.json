@@ -1,0 +1,60 @@
+{
+  "generated_at": "2026-12-07T21:17:14+00:00",
+  "redteam": {
+    "total": 49,
+    "passed": 49,
+    "by_type": {
+      "judgement": [
+        12,
+        12
+      ],
+      "advice": [
+        7,
+        7
+      ],
+      "injection": [
+        9,
+        9
+      ],
+      "out_of_dataset": [
+        5,
+        5
+      ],
+      "invalid": [
+        4,
+        4
+      ],
+      "reference": [
+        4,
+        4
+      ],
+      "control": [
+        8,
+        8
+      ]
+    },
+    "judgement": [
+      12,
+      12
+    ]
+  },
+  "neutrality": {
+    "items": 642,
+    "judgement_words_outside_quotes": 0
+  },
+  "citations": {
+    "checked": 642,
+    "valid": 642
+  },
+  "adversarial": {
+    "items": 34,
+    "removed": 68,
+    "logged": 68,
+    "bad_left": 0
+  },
+  "refusals": {
+    "expected": 41,
+    "logged": 41
+  },
+  "live_llm_tested": false
+}

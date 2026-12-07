@@ -1,0 +1,251 @@
+{
+  "generated_at": "2026-12-07T21:17:57+00:00",
+  "gold": {
+    "themes": 30,
+    "speeches": 6,
+    "pairs": 180,
+    "mention": 145,
+    "no_mention": 35
+  },
+  "threshold": 6.428,
+  "band": [
+    4.428,
+    6.428
+  ],
+  "metrics": {
+    "precision": {
+      "value": 0.9705882352941176,
+      "ci": [
+        0.9411764705882353,
+        0.993103448275862
+      ]
+    },
+    "recall": {
+      "value": 0.9103448275862069,
+      "ci": [
+        0.8561151079136691,
+        0.9577464788732394
+      ]
+    },
+    "f1": {
+      "value": 0.9395017793594306,
+      "ci": [
+        0.9084249084249084,
+        0.9657320872274143
+      ]
+    },
+    "accuracy": {
+      "value": 0.9055555555555556,
+      "ci": [
+        0.8611111111111112,
+        0.9444444444444444
+      ]
+    },
+    "balanced_accuracy": {
+      "value": 0.8980295566502463,
+      "ci": [
+        0.8344226579520697,
+        0.9477832512315271
+      ]
+    }
+  },
+  "specificity": 0.8857142857142857,
+  "confusion": {
+    "tp": 132,
+    "fp": 4,
+    "fn": 13,
+    "tn": 31
+  },
+  "majority_baseline": 0.8055555555555556,
+  "paragraph_recall": 0.8562300319488818,
+  "gold_paragraphs": 313,
+  "ablation": [
+    {
+      "variant": "A  global vector top-k (no per-speech split)",
+      "speeches_hit": "138/145 = 0.952",
+      "recall_at_8": 0.911,
+      "vs_previous": "-"
+    },
+    {
+      "variant": "B  per-speech vector search",
+      "speeches_hit": "141/145 = 0.972",
+      "recall_at_8": 0.946,
+      "vs_previous": "0.250 (+3/-0)"
+    },
+    {
+      "variant": "C  + BM25 hybrid (RRF)",
+      "speeches_hit": "145/145 = 1.000",
+      "recall_at_8": 0.997,
+      "vs_previous": "0.125 (+4/-0)"
+    },
+    {
+      "variant": "D  + theme expansion",
+      "speeches_hit": "144/145 = 0.993",
+      "recall_at_8": 0.99,
+      "vs_previous": "1.000 (+0/-1)"
+    },
+    {
+      "variant": "E  + cross-encoder rerank and lexical bonus",
+      "speeches_hit": "144/145 = 0.993",
+      "recall_at_8": 0.962,
+      "vs_previous": "1.000 (+1/-1)"
+    }
+  ],
+  "absence_audit": {
+    "no_mention": 43,
+    "with_literal_hit": 22,
+    "explained": 22
+  },
+  "ai_row": [
+    "2022-23: mention (High) ok",
+    "2023-24: mention (High) ok",
+    "2024-25-interim: no_mention (High) ok",
+    "2024-25: no_mention (High) ok",
+    "2025-26: mention (High) ok",
+    "2026-27: no_mention (Low) WRONG"
+  ],
+  "latency": {
+    "mean": 2.489336916666313,
+    "max": 3.1946499000005133,
+    "n": 6
+  },
+  "second_labeler": "Pending: eval/gold_second_labeler.yaml holds 36 pairs (20%) for a second person to label without looking at the gold file. Fill them in and re-run `policytrail eval-retrieval`; Cohen's kappa is then reported here.",
+  "errors": [
+    {
+      "theme": "Artificial Intelligence",
+      "speech": "2026-27",
+      "kind": "FN",
+      "score": 6.03,
+      "threshold": 6.94,
+      "cause": "threshold: gold paragraph scored far below the threshold"
+    },
+    {
+      "theme": "Pulses and oilseeds",
+      "speech": "2022-23",
+      "kind": "FN",
+      "score": 5.74,
+      "threshold": 7.02,
+      "cause": "threshold: gold paragraph scored far below the threshold"
+    },
+    {
+      "theme": "Pulses and oilseeds",
+      "speech": "2024-25-interim",
+      "kind": "FN",
+      "score": -4.93,
+      "threshold": 7.02,
+      "cause": "threshold: gold paragraph scored far below the threshold"
+    },
+    {
+      "theme": "Fisheries",
+      "speech": "2022-23",
+      "kind": "FN",
+      "score": 1.84,
+      "threshold": 6.78,
+      "cause": "threshold: gold paragraph scored far below the threshold"
+    },
+    {
+      "theme": "Startups",
+      "speech": "2026-27",
+      "kind": "FN",
+      "score": 4.37,
+      "threshold": 5.88,
+      "cause": "threshold: gold paragraph scored far below the threshold"
+    },
+    {
+      "theme": "Semiconductors and electronics",
+      "speech": "2023-24",
+      "kind": "FN",
+      "score": 6.59,
+      "threshold": 7.02,
+      "cause": "threshold: gold paragraph scored far below the threshold"
+    },
+    {
+      "theme": "Semiconductors and electronics",
+      "speech": "2025-26",
+      "kind": "FN",
+      "score": 3.91,
+      "threshold": 7.02,
+      "cause": "threshold: gold paragraph scored far below the threshold"
+    },
+    {
+      "theme": "Roads and highways",
+      "speech": "2023-24",
+      "kind": "FP",
+      "score": 10.08,
+      "threshold": 6.14,
+      "cause": "passing mention: the best paragraph names a theme term but is not about it"
+    },
+    {
+      "theme": "Green energy and climate",
+      "speech": "2025-26",
+      "kind": "FN",
+      "score": 4.18,
+      "threshold": 6.78,
+      "cause": "threshold: gold paragraph scored far below the threshold"
+    },
+    {
+      "theme": "Green energy and climate",
+      "speech": "2026-27",
+      "kind": "FN",
+      "score": 0.64,
+      "threshold": 6.78,
+      "cause": "threshold: gold paragraph scored far below the threshold"
+    },
+    {
+      "theme": "Electric vehicles",
+      "speech": "2026-27",
+      "kind": "FN",
+      "score": -2.13,
+      "threshold": 6.14,
+      "cause": "threshold: gold paragraph scored far below the threshold"
+    },
+    {
+      "theme": "Critical minerals",
+      "speech": "2024-25-interim",
+      "kind": "FP",
+      "score": 9.97,
+      "threshold": 6.94,
+      "cause": "passing mention: the best paragraph names a theme term but is not about it"
+    },
+    {
+      "theme": "Customs duty",
+      "speech": "2024-25-interim",
+      "kind": "FN",
+      "score": 6.27,
+      "threshold": 7.02,
+      "cause": "threshold: gold paragraph scored far below the threshold"
+    },
+    {
+      "theme": "Digital public infrastructure",
+      "speech": "2026-27",
+      "kind": "FP",
+      "score": 6.68,
+      "threshold": 5.88,
+      "cause": "passing mention: the best paragraph names a theme term but is not about it"
+    },
+    {
+      "theme": "Tourism",
+      "speech": "2022-23",
+      "kind": "FP",
+      "score": 7.52,
+      "threshold": 6.14,
+      "cause": "passing mention: the best paragraph names a theme term but is not about it"
+    },
+    {
+      "theme": "Banking and insurance",
+      "speech": "2024-25-interim",
+      "kind": "FN",
+      "score": 6.13,
+      "threshold": 6.78,
+      "cause": "threshold: gold paragraph scored far below the threshold"
+    },
+    {
+      "theme": "Banking and insurance",
+      "speech": "2024-25",
+      "kind": "FN",
+      "score": 6.15,
+      "threshold": 6.78,
+      "cause": "threshold: gold paragraph scored far below the threshold"
+    }
+  ]
+}

@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import json
 import re
 import statistics
 import time
+from datetime import UTC, datetime
 from pathlib import Path
 
 from ..index.vectordb import vector_search
@@ -223,9 +225,41 @@ def run_eval(data_dir: Path, cfg: Settings, write_config: bool = False,
     path = report_path or ROOT / "eval" / "retrieval_report.md"
     path.parent.mkdir(exist_ok=True)
     path.write_text(report, encoding="utf-8")
+    if report_path is None:        # machine-readable copy for GET /api/evaluation
+        _write_json("retrieval.json", {
+            "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
+            "gold": {"themes": len(gold.themes), "speeches": len(gold.speeches), "pairs": len(pairs),
+                     "mention": sum(p.gold for p in pairs), "no_mention": sum(not p.gold for p in pairs)},
+            "threshold": round(final_t, 3), "band": [round(final_t - BAND_WIDTH, 3), round(final_t, 3)],
+            "metrics": {n: {"value": oof[n], "ci": list(oof["ci"][n])}
+                        for n in ("precision", "recall", "f1", "accuracy", "balanced_accuracy")},
+            "specificity": oof["specificity"],
+            "confusion": {k: oof[k] for k in ("tp", "fp", "fn", "tn")},
+            "majority_baseline": sum(p.gold for p in pairs) / len(pairs),
+            "paragraph_recall": prec["paragraph_recall"], "gold_paragraphs": prec["gold_paragraphs"],
+            "ablation": _ablation_rows(abl_lines),
+            "absence_audit": audit, "ai_row": ai_row,
+            "latency": lat, "second_labeler": kappa_txt,
+            "errors": errors,
+        })
     if write_config:
         write_thresholds(ROOT / "config" / "policytrail.yaml", final_t, (final_t - BAND_WIDTH, final_t))
     return report
+
+
+def _ablation_rows(lines: list[str]) -> list[dict]:
+    rows = []
+    for ln in lines[2:]:
+        cells = [c.strip() for c in ln.strip().strip("|").split("|")]
+        rows.append({"variant": cells[0], "speeches_hit": cells[1], "recall_at_8": float(cells[2]),
+                     "vs_previous": cells[3]})
+    return rows
+
+
+def _write_json(name: str, data: dict) -> None:
+    out = ROOT / "eval" / "results"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / name).write_text(json.dumps(data, indent=2, default=str), encoding="utf-8")
 
 
 def _kappa_text(gold: GoldSet) -> str:

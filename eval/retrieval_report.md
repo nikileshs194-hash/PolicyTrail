@@ -48,7 +48,7 @@ Top-8 paragraphs per speech for the 145 mentioned pairs. McNemar is exact, on th
 * Absence audit: of 43 "No mention" results, 22 still had a literal theme term in the speech; 22 of those list it in the audit notes.
 * Artificial Intelligence row: 2022-23: mention (High) ok; 2023-24: mention (High) ok; 2024-25-interim: no_mention (High) ok; 2024-25: no_mention (High) ok; 2025-26: mention (High) ok; 2026-27: no_mention (Low) WRONG
 
-* Latency (scan + gate, serving profile, excl. any Groq call): mean 2.5 s, max 2.9 s over 6 themes (target < 3 s).
+* Latency (scan + gate, serving profile, excl. any Groq call): mean 2.5 s, max 3.2 s over 6 themes (target < 3 s).
 
 ## Second labeler
 
