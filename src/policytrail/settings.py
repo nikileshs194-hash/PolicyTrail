@@ -37,6 +37,8 @@ class IngestionSettings(BaseModel):
     min_pages: int
     min_text_chars: int
     max_para_gap_warning: int
+    expected_tolerance: int = 2
+    expected_paragraphs: dict[str, int] = {}
     min_bytes: int = 100_000
     max_bytes: int = 20_000_000
 

@@ -24,6 +24,7 @@ _PUA_MAP = {"": "•", "": "▪", "": "•", "": "•"}
 _INVISIBLE = dict.fromkeys(map(ord, "­\u200b‌‍⁠﻿"))
 _HYPHENS = ("-", "‐")
 _BACKTICK_RUPEE = re.compile(r"(?<![A-Za-z])`(?![A-Za-z])")
+_ORDINAL = re.compile(r"(?<![\d.,])(\d{1,3}) (st|nd|rd|th)\b")
 _WORD = re.compile(r"[A-Za-z]+")
 _COMPOUND = re.compile(r"[A-Za-z]+-[A-Za-z]+")
 
@@ -53,6 +54,7 @@ class CleanStats:
     empty_removed: int = 0
     dangling_hyphens: int = 0
     rupee_glyphs_repaired: int = 0
+    ordinals_joined: int = 0
     header_footer_patterns: list[str] = field(default_factory=list)
     join_examples: list[str] = field(default_factory=list)
 
@@ -77,7 +79,12 @@ def normalise_text(text: str, stats: CleanStats | None = None) -> str:
     text, n = _BACKTICK_RUPEE.subn("₹", text)
     if stats and n:
         stats.rupee_glyphs_repaired += n
-    return " ".join(text.split())
+    text = " ".join(text.split())
+    # Superscript ordinals are separate text objects: "1 st April", "75 th year" -> "1st", "75th"
+    text, n = _ORDINAL.subn(r"\1\2", text)
+    if stats and n:
+        stats.ordinals_joined += n
+    return text
 
 
 def normalise_currency(text: str) -> str:

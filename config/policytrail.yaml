@@ -17,6 +17,14 @@ ingestion:
   min_pages: 20
   min_text_chars: 20000
   max_para_gap_warning: 3
+  expected_tolerance: 2
+  expected_paragraphs:   # last paragraph number printed in each speech (problem statement 7.2)
+    "2022-23": 157
+    "2023-24": 155
+    "2024-25-interim": 97
+    "2024-25": 165
+    "2025-26": 161
+    "2026-27": 177
   min_bytes: 100000
   max_bytes: 20000000
 

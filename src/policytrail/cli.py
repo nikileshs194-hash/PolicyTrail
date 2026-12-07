@@ -30,7 +30,7 @@ def build_parser() -> argparse.ArgumentParser:
     sync.add_argument("--import-local", action="store_true",
                       help="register PDFs loose in data/raw/ into the manifest layout")
 
-    ing = sub.add_parser("ingest", help="Clean speeches into lines (Phase 1; paragraphs in Phase 2)")
+    ing = sub.add_parser("ingest", help="Clean speeches (Phase 1) and split them into paragraphs (Phase 2)")
     ing.add_argument("--speech", action="append", help="only this speech id (repeatable)")
     ing.add_argument("--force", action="store_true", help="re-clean even if unchanged")
     ing.add_argument("--all", action="store_true", help="include speeches outside the window")
@@ -75,7 +75,24 @@ def _cmd_ingest(args) -> int:
                   f"{r.hyphen_joined + r.hyphen_kept}, rupee signs repaired "
                   f"{r.rupee_glyphs_repaired})")
     print("Report: data/processed/clean_report.md")
-    return 0
+
+    from .ingest.paragraphs import run_segment
+
+    outcomes = run_segment(
+        DATA_DIR, cfg.window.financial_years, cfg.ingestion.expected_paragraphs,
+        cfg.ingestion.expected_tolerance, cfg.ingestion.max_para_gap_warning,
+        args.speech, args.all)
+    failed = 0
+    for sid, o in outcomes.items():
+        if o.status == "skipped":
+            print(f"{sid}: paragraphs skipped ({o.detail})")
+            continue
+        failed += o.status == "failed"
+        print(f"{sid}: {o.status}, {o.paragraphs} paragraphs (last no. {o.last_para_no}), "
+              f"{o.multi_page} across a page break, {o.headings} headings, {o.amounts} amounts"
+              + (f"  ERRORS: {o.detail}" if o.status == "failed" else ""))
+    print("Paragraphs: data/processed/paragraphs.jsonl   Report: data/processed/ingest_report.md")
+    return 1 if failed else 0
 
 
 def main(argv: list[str] | None = None) -> int:

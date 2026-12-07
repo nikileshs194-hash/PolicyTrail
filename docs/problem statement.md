@@ -80,7 +80,7 @@ Two problem statements were offered; different students take different ones. The
 | Implementation plan, phases 0–9 (`docs/implementation.md`) | Done (v1.1) |
 | Edge-case catalogue with test IDs (`docs/edgecases.md`) | Done (v1.1) |
 | Phase 0 setup and Phase 1 load/clean (sync, manifest, parse, clean) | Done 8 Dec 2026, see `docs/phase1-summary.md` |
-| Segmentation into numbered paragraphs (rest of M1) | Not started (Phase 2) |
+| Segmentation into numbered paragraphs (rest of M1) | Done 8 Dec 2026 (Phase 2): 912 paragraphs, all six speeches pass the structural checks, see `docs/phase2-summary.md` |
 | Retrieval, generation, guardrails, UI, evaluation | Not started (M2–M11) |
 
 Build order is set by the project owner step by step; this document is the reference for every step.

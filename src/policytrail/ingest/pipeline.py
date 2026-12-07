@@ -15,6 +15,7 @@ from ..sync.manifest import Manifest, Speech, active_file, load_manifest
 from .clean import CleanStats, clean_lines
 from .parse import parse_pdf
 
+CLEAN_VERSION = 2  # bump when cleaning rules change: stored lines are then rebuilt (2 = ordinals)
 STATE_FILE = "_state.json"
 STATS_FILE = "_stats.json"
 
@@ -65,13 +66,14 @@ def run_clean(
         if not speech.active_sha256:
             results[speech.speech_id] = "skipped (no PDF yet)"
             continue
-        if not force and state.get(speech.speech_id) == speech.active_sha256 and (
+        stamp = f"{speech.active_sha256}:v{CLEAN_VERSION}"
+        if not force and state.get(speech.speech_id) == stamp and (
             processed / f"{speech.speech_id}.lines.jsonl"
         ).exists():
             results[speech.speech_id] = "unchanged (already cleaned)"
             continue
         results[speech.speech_id] = clean_speech(data_dir, m, speech)
-        state[speech.speech_id] = speech.active_sha256
+        state[speech.speech_id] = stamp
     processed.mkdir(parents=True, exist_ok=True)
     (processed / STATE_FILE).write_text(
         json.dumps(state, indent=2, sort_keys=True) + "\n", encoding="utf-8")
