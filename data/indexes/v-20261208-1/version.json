@@ -1,0 +1,36 @@
+{
+  "content_digest": "63eea77d90b00afa641a4a4f30fcd9461413a9eff17326147510fbf8feee1a58",
+  "counts": {
+    "2022-23": 157,
+    "2023-24": 155,
+    "2024-25": 165,
+    "2024-25-interim": 97,
+    "2025-26": 161,
+    "2026-27": 177
+  },
+  "created_at": "2026-12-08T01:16:29+05:30",
+  "embedded_this_build": 912,
+  "models": {
+    "dimension": 384,
+    "embedding": "BAAI/bge-small-en-v1.5"
+  },
+  "paragraph_hashes": {
+    "2022-23": "b6787cd1b190a4e1ac7e816f341fb76aa2e7d03c9ec7f7272d9d9bac47e3296f",
+    "2023-24": "14abf78b39a0d3c9414bfb933c2c03b39b2fedccf2c7ed54382df8fd7b8b363f",
+    "2024-25": "0a4ab5a5f68297a816862561a0d1b9158b8b0aa0dd306d46130048b02e136a59",
+    "2024-25-interim": "39b226c2d91fb3175f3af85416a46b7242c8bea2a62c3e98f8fb3ec3663d74e2",
+    "2025-26": "a59e72473ccc7434f177f9fdafd33b4af2cbac548a60aec99a693f8808494450",
+    "2026-27": "5488496e3548ca0a579571971a4806e6883cc879b4d53393930872a3d83414ea"
+  },
+  "served_from_cache": 0,
+  "speech_pdf_sha256": {
+    "2022-23": "9767a916bdc0596577659767b50da5c92929d1b9f5f835ae3769b954fcee8b84",
+    "2023-24": "6e432b14989d83526ffff6dfae3571e19f9a4507522bca248ac33757ebcef245",
+    "2024-25": "c50ea76c25d361c6854c26c013f0c96051c92d496bc0bcafdc19547271e85e0a",
+    "2024-25-interim": "7eac22566244da39dd171d8655616247c15f9fe6424067e0ef9bec5304d23f62",
+    "2025-26": "6448cfdea5152338a1134cae3cc98ca8941e8ebc1bfa8479e091e5a803a356b0",
+    "2026-27": "f874eeb4f4e6c1a3e50340c31ac76815d72a8777cc08c5ac4845701006fcc8fc"
+  },
+  "total_paragraphs": 912,
+  "version": "v-20261208-1"
+}

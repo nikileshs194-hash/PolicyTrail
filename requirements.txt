@@ -5,6 +5,9 @@ fastembed
 qdrant-client
 rank-bm25
 rapidfuzz
+pyarrow
+psutil
+numpy
 groq
 pydantic
 fastapi

@@ -9,7 +9,6 @@ import sys
 from . import __version__
 
 PLACEHOLDERS = {
-    "index": "Build and publish the search index (Phase 3)",
     "ask": "Ask for a theme timeline (Phases 4-5)",
     "eval": "Run the evaluation and ablation (Phase 8)",
 }
@@ -34,6 +33,14 @@ def build_parser() -> argparse.ArgumentParser:
     ing.add_argument("--speech", action="append", help="only this speech id (repeatable)")
     ing.add_argument("--force", action="store_true", help="re-clean even if unchanged")
     ing.add_argument("--all", action="store_true", help="include speeches outside the window")
+
+    idx = sub.add_parser("index", help="Embed paragraphs and build the versioned index (Phase 3)")
+    idx.add_argument("--no-publish", action="store_true", help="build only; ACTIVE is not changed")
+    idx.add_argument("--force", action="store_true", help="build a new version even if nothing changed")
+    idx.add_argument("--rollback", action="store_true", help="point ACTIVE at the previous version")
+    idx.add_argument("--status", action="store_true", help="show versions and the active one")
+    idx.add_argument("--memory", action="store_true",
+                     help="measure memory with index + models loaded, write eval/memory_report.md")
 
     for name, help_text in PLACEHOLDERS.items():
         sub.add_parser(name, help=help_text)
@@ -95,6 +102,61 @@ def _cmd_ingest(args) -> int:
     return 1 if failed else 0
 
 
+def _cmd_index(args) -> int:
+    from .index import versions
+    from .settings import DATA_DIR, ROOT, load_settings
+
+    cfg = load_settings()
+    if args.status:
+        active = versions.active_version(DATA_DIR)
+        for v in versions.list_versions(DATA_DIR):
+            print(f"{'*' if v == active else ' '} {v}")
+        print(f"active: {active or 'none'}")
+        return 0
+    if args.rollback:
+        try:
+            print(f"ACTIVE is now {versions.rollback(DATA_DIR)}")
+        except versions.VersionError as exc:
+            print(f"Refused: {exc}.")
+            return 2
+        return 0
+    if args.memory:
+        from .index.loader import IndexNotReady
+        from .index.memory import measure
+
+        try:
+            rep = measure(DATA_DIR, cfg.models.embedding, cfg.models.reranker)
+        except IndexNotReady as exc:
+            print(f"Refused: {exc}.")
+            return 2
+        out = ROOT / "eval" / "memory_report.md"
+        out.parent.mkdir(exist_ok=True)
+        out.write_text(rep.render(), encoding="utf-8")
+        print(rep.render())
+        return 0 if rep.ok else 1
+
+    from .index.build import IndexBuildError, build_index
+
+    try:
+        res = build_index(DATA_DIR, cfg, publish_new=not args.no_publish, force=args.force)
+    except IndexBuildError as exc:
+        print(f"Index build failed: {exc}. The active version is unchanged.")
+        return 1
+    total = sum(res.counts.values())
+    if res.status == "unchanged":
+        print(f"Unchanged: {res.version} already matches the paragraphs ({total} paragraphs, "
+              "0 embedded). Use --force to build a new version anyway.")
+        return 0
+    print(f"Built {res.version}: {total} paragraphs, {res.stats.embedded} embedded, "
+          f"{res.stats.cached} from cache; "
+          + ("published (ACTIVE updated)." if res.published else "NOT published (--no-publish)."))
+    for sid, n in res.counts.items():
+        print(f"  {sid}: {n}")
+    if res.pruned:
+        print(f"Removed old versions: {', '.join(res.pruned)}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
@@ -105,6 +167,8 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_sync(args)
     if args.command == "ingest":
         return _cmd_ingest(args)
+    if args.command == "index":
+        return _cmd_index(args)
     print(f"'{args.command}' is not implemented yet ({PLACEHOLDERS[args.command]}).")
     return 0
 

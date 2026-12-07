@@ -81,7 +81,8 @@ Two problem statements were offered; different students take different ones. The
 | Edge-case catalogue with test IDs (`docs/edgecases.md`) | Done (v1.1) |
 | Phase 0 setup and Phase 1 load/clean (sync, manifest, parse, clean) | Done 8 Dec 2026, see `docs/phase1-summary.md` |
 | Segmentation into numbered paragraphs (rest of M1) | Done 8 Dec 2026 (Phase 2): 912 paragraphs, all six speeches pass the structural checks, see `docs/phase2-summary.md` |
-| Retrieval, generation, guardrails, UI, evaluation | Not started (M2–M11) |
+| Embedding index (Phase 3): Qdrant vectors + per-speech BM25, versioned, publish/rollback | Done 8 Dec 2026: 912 vectors, 10/10 sanity queries, peak memory 398 MB, see `docs/phase3-summary.md` |
+| Retrieval, generation, guardrails, UI, evaluation | Not started (M2 onward) |
 
 Build order is set by the project owner step by step; this document is the reference for every step.
 

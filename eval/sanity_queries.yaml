@@ -1,0 +1,16 @@
+# Phase 3 sanity queries: the expected paragraph must be in the top 5 of its own speech.
+# mode "bm25"   = an exact scheme / institution name, found by the keyword index
+# mode "vector" = a paraphrase with few shared words, found by the embedding index
+# Paragraph numbers were read off the PDFs. Used by tests/test_phase3_real.py.
+top_k: 5
+queries:
+  - {mode: bm25, speech: "2025-26", query: "Makhana Board", para: 18}
+  - {mode: bm25, speech: "2024-25", query: "Bharat Small Reactors", para: 75}
+  - {mode: bm25, speech: "2023-24", query: "Data Embassies", para: 102}
+  - {mode: bm25, speech: "2022-23", query: "Mission Shakti", para: 53}
+  - {mode: vector, speech: "2024-25", query: "venture capital for the space sector", para: 94}
+  - {mode: vector, speech: "2026-27", query: "tax holiday for cloud services", para: 130}
+  - {mode: vector, speech: "2023-24", query: "digital continuity for foreign governments' data", para: 102}
+  - {mode: vector, speech: "2025-26", query: "cover for loans to small businesses", para: 29}
+  - {mode: vector, speech: "2022-23", query: "design-led manufacturing ecosystem for 5G", para: 83}
+  - {mode: vector, speech: "2024-25-interim", query: "support for farmers insurance", para: 14}

@@ -23,9 +23,13 @@ ui/dist/
 data/staging/*
 !data/staging/.gitkeep
 data/audit.jsonl
+data/cache/models/
+data/indexes/.building-*
+data/indexes/*.tmp
 
 # Editors / OS
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
+data/indexes/**/.lock

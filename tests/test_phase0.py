@@ -25,7 +25,7 @@ def test_cli_lists_all_subcommands():
 
 
 def test_cli_placeholder_runs(capsys):
-    assert main(["index"]) == 0
+    assert main(["ask"]) == 0
     assert "not implemented yet" in capsys.readouterr().out
 
 
