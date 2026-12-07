@@ -1,0 +1,131 @@
+{
+  "2022-23": {
+    "clean_lines": 1115,
+    "dangling_hyphens": 11,
+    "empty_removed": 0,
+    "header_footer_patterns": [],
+    "header_footer_removed": 0,
+    "hyphen_joined": 0,
+    "hyphen_kept": 8,
+    "join_examples": [
+      "...wn in the Budget of 2021- | 22. -> ...in the Budget of 2021-22.",
+      "...anganga-Pinjal, Par-Tapi- | Narmada, -> ...Pinjal, Par-Tapi-Narmada,",
+      "...ihood \u2013 the DESH-Stack e- | portal -> ...\u2013 the DESH-Stack e-portal",
+      "...or North East Region (PM- | DevINE) -> ...h East Region (PM-DevINE)",
+      "...ent Initiative for North- | East, -> ...nitiative for North-East,",
+      "...al areas, enabling inter- | operability -> ...nabling inter-operability"
+    ],
+    "page_numbers_removed": 31,
+    "private_use_dropped": 0,
+    "private_use_mapped": 47,
+    "raw_lines": 1148,
+    "rupee_glyphs_repaired": 45
+  },
+  "2023-24": {
+    "clean_lines": 1624,
+    "dangling_hyphens": 3,
+    "empty_removed": 0,
+    "header_footer_patterns": [],
+    "header_footer_removed": 0,
+    "hyphen_joined": 0,
+    "hyphen_kept": 13,
+    "join_examples": [
+      "...y and provides for large- | scale -> ... provides for large-scale",
+      "...set-up to encourage agri- | startups -> ...o encourage agri-startups",
+      "...rovide and replenish non- | curricular -> ... replenish non-curricular",
+      "... and job creation, crowd- | in -> ...nd job creation, crowd-in",
+      "... the outlay made in 2013- | 14. -> ...e outlay made in 2013-14.",
+      "...For furthering the trust- | based -> ...urthering the trust-based"
+    ],
+    "page_numbers_removed": 53,
+    "private_use_dropped": 0,
+    "private_use_mapped": 59,
+    "raw_lines": 1679,
+    "rupee_glyphs_repaired": 120
+  },
+  "2024-25": {
+    "clean_lines": 1748,
+    "dangling_hyphens": 2,
+    "empty_removed": 0,
+    "header_footer_patterns": [],
+    "header_footer_removed": 0,
+    "hyphen_joined": 0,
+    "hyphen_kept": 11,
+    "join_examples": [
+      "...get. Core inflation (non- | food, -> ...Core inflation (non-food,",
+      "...d, all-pervasive and all- | inclusive -> ...rvasive and all-inclusive",
+      "...will be set up in public- | private-partnership -> ...ublic-private-partnership",
+      "...nd regulations. A market- | based -> ...gulations. A market-based",
+      "...st fiscal, more than two- | thirds -> ...cal, more than two-thirds",
+      "...ropose to abolish the so- | called -> ... to abolish the so-called"
+    ],
+    "page_numbers_removed": 57,
+    "private_use_dropped": 0,
+    "private_use_mapped": 16,
+    "raw_lines": 1805,
+    "rupee_glyphs_repaired": 63
+  },
+  "2024-25-interim": {
+    "clean_lines": 692,
+    "dangling_hyphens": 0,
+    "empty_removed": 0,
+    "header_footer_patterns": [],
+    "header_footer_removed": 0,
+    "hyphen_joined": 0,
+    "hyphen_kept": 3,
+    "join_examples": [
+      "...a Yojana provides end-to- | end -> ...ojana provides end-to-end",
+      "...rong and exemplary track- | record -> ...nd exemplary track-record",
+      "...fforts for reducing post- | harvest -> ...for reducing post-harvest"
+    ],
+    "page_numbers_removed": 28,
+    "private_use_dropped": 0,
+    "private_use_mapped": 2,
+    "raw_lines": 720,
+    "rupee_glyphs_repaired": 14
+  },
+  "2025-26": {
+    "clean_lines": 1785,
+    "dangling_hyphens": 21,
+    "empty_removed": 0,
+    "header_footer_patterns": [],
+    "header_footer_removed": 0,
+    "hyphen_joined": 0,
+    "hyphen_kept": 19,
+    "join_examples": [
+      "... This will address under- | employment -> ... address under-employment",
+      "...reat dynamism to the new- | age -> ...t dynamism to the new-age",
+      "...al measures will be fine- | tuned -> ...asures will be fine-tuned",
+      "...infrastructure, building- | byelaw -> ...tructure, building-byelaw",
+      "...treamlined and made user- | friendly. -> ...d and made user-friendly.",
+      "...nt returns being on self- | assessment, -> ...being on self-assessment,"
+    ],
+    "page_numbers_removed": 55,
+    "private_use_dropped": 0,
+    "private_use_mapped": 0,
+    "raw_lines": 1843,
+    "rupee_glyphs_repaired": 69
+  },
+  "2026-27": {
+    "clean_lines": 1898,
+    "dangling_hyphens": 7,
+    "empty_removed": 0,
+    "header_footer_patterns": [],
+    "header_footer_removed": 0,
+    "hyphen_joined": 0,
+    "hyphen_kept": 22,
+    "join_examples": [
+      "...d materials, design full- | stack -> ...erials, design full-stack",
+      "...l also focus on industry- | led -> ...lso focus on industry-led",
+      "...uction and reduce import- | dependency, -> ...reduce import-dependency,",
+      "...rowth, I propose a three- | pronged -> ...I propose a three-pronged",
+      "...is juncture, we are well- | placed -> ...cture, we are well-placed",
+      "...t of veterinary and para- | vet -> ...f veterinary and para-vet"
+    ],
+    "page_numbers_removed": 60,
+    "private_use_dropped": 0,
+    "private_use_mapped": 77,
+    "raw_lines": 1959,
+    "rupee_glyphs_repaired": 0
+  }
+}

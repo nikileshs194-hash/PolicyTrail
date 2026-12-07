@@ -1,0 +1,177 @@
+{
+  "version": 1,
+  "speeches": [
+    {
+      "speech_id": "2022-23",
+      "label": "Budget 2022-23",
+      "kind": "full",
+      "fiscal_year": "2022-23",
+      "date_presented": "2022-02-01",
+      "order": 1,
+      "known_urls": [
+        "https://www.indiabudget.gov.in/doc/bspeech/bs202223.pdf"
+      ],
+      "active_sha256": "9767a916bdc0596577659767b50da5c92929d1b9f5f835ae3769b954fcee8b84",
+      "inventory_sha256": "9767a916bdc0596577659767b50da5c92929d1b9f5f835ae3769b954fcee8b84",
+      "last_checked_at": "2026-12-08T00:50:10+05:30",
+      "in_window": true
+    },
+    {
+      "speech_id": "2023-24",
+      "label": "Budget 2023-24",
+      "kind": "full",
+      "fiscal_year": "2023-24",
+      "date_presented": "2023-02-01",
+      "order": 2,
+      "known_urls": [
+        "https://www.indiabudget.gov.in/doc/bspeech/bs2023_24.pdf",
+        "https://www.indiabudget.gov.in/budget2023-24/doc/budget_speech.pdf"
+      ],
+      "active_sha256": "6e432b14989d83526ffff6dfae3571e19f9a4507522bca248ac33757ebcef245",
+      "inventory_sha256": "6e432b14989d83526ffff6dfae3571e19f9a4507522bca248ac33757ebcef245",
+      "last_checked_at": "2026-12-08T00:50:12+05:30",
+      "in_window": true
+    },
+    {
+      "speech_id": "2024-25-interim",
+      "label": "Interim Budget 2024-25",
+      "kind": "interim",
+      "fiscal_year": "2024-25",
+      "date_presented": "2024-02-01",
+      "order": 3,
+      "known_urls": [
+        "https://www.indiabudget.gov.in/doc/bspeech/bs2024_25(I).pdf"
+      ],
+      "active_sha256": "7eac22566244da39dd171d8655616247c15f9fe6424067e0ef9bec5304d23f62",
+      "inventory_sha256": "7eac22566244da39dd171d8655616247c15f9fe6424067e0ef9bec5304d23f62",
+      "last_checked_at": "2026-12-08T00:50:14+05:30",
+      "in_window": true
+    },
+    {
+      "speech_id": "2024-25",
+      "label": "Budget 2024-25",
+      "kind": "full",
+      "fiscal_year": "2024-25",
+      "date_presented": "2024-07-23",
+      "order": 4,
+      "known_urls": [
+        "https://www.indiabudget.gov.in/doc/bspeech/bs2024_25.pdf",
+        "https://www.indiabudget.gov.in/budget2024-25/doc/budget_speech.pdf"
+      ],
+      "active_sha256": "c50ea76c25d361c6854c26c013f0c96051c92d496bc0bcafdc19547271e85e0a",
+      "inventory_sha256": "c50ea76c25d361c6854c26c013f0c96051c92d496bc0bcafdc19547271e85e0a",
+      "last_checked_at": "2026-12-08T00:50:16+05:30",
+      "in_window": true
+    },
+    {
+      "speech_id": "2025-26",
+      "label": "Budget 2025-26",
+      "kind": "full",
+      "fiscal_year": "2025-26",
+      "date_presented": "2025-02-01",
+      "order": 5,
+      "known_urls": [
+        "https://www.indiabudget.gov.in/doc/bspeech/bs2025_26.pdf"
+      ],
+      "active_sha256": "6448cfdea5152338a1134cae3cc98ca8941e8ebc1bfa8479e091e5a803a356b0",
+      "inventory_sha256": "6448cfdea5152338a1134cae3cc98ca8941e8ebc1bfa8479e091e5a803a356b0",
+      "last_checked_at": "2026-12-08T00:50:18+05:30",
+      "in_window": true
+    },
+    {
+      "speech_id": "2026-27",
+      "label": "Budget 2026-27",
+      "kind": "full",
+      "fiscal_year": "2026-27",
+      "date_presented": "2026-02-01",
+      "order": 6,
+      "known_urls": [
+        "https://www.indiabudget.gov.in/doc/Budget_Speech.pdf"
+      ],
+      "active_sha256": "f874eeb4f4e6c1a3e50340c31ac76815d72a8777cc08c5ac4845701006fcc8fc",
+      "inventory_sha256": "f874eeb4f4e6c1a3e50340c31ac76815d72a8777cc08c5ac4845701006fcc8fc",
+      "last_checked_at": "2026-12-08T00:50:20+05:30",
+      "in_window": true
+    }
+  ],
+  "files": [
+    {
+      "sha256": "9767a916bdc0596577659767b50da5c92929d1b9f5f835ae3769b954fcee8b84",
+      "speech_id": "2022-23",
+      "source_url": null,
+      "bytes": 706427,
+      "http_last_modified": "Mon, 31 Jan 2022 19:35:44 GMT",
+      "http_etag": null,
+      "downloaded_at": "2026-12-07T22:26:52+05:30",
+      "pages": 38,
+      "text_chars": 68006,
+      "status": "active",
+      "path": "raw/2022-23/9767a916bdc0596577659767b50da5c92929d1b9f5f835ae3769b954fcee8b84.pdf"
+    },
+    {
+      "sha256": "6e432b14989d83526ffff6dfae3571e19f9a4507522bca248ac33757ebcef245",
+      "speech_id": "2023-24",
+      "source_url": null,
+      "bytes": 472415,
+      "http_last_modified": "Wed, 01 Feb 2023 02:58:22 GMT",
+      "http_etag": null,
+      "downloaded_at": "2026-12-07T22:26:53+05:30",
+      "pages": 58,
+      "text_chars": 89731,
+      "status": "active",
+      "path": "raw/2023-24/6e432b14989d83526ffff6dfae3571e19f9a4507522bca248ac33757ebcef245.pdf"
+    },
+    {
+      "sha256": "c50ea76c25d361c6854c26c013f0c96051c92d496bc0bcafdc19547271e85e0a",
+      "speech_id": "2024-25",
+      "source_url": null,
+      "bytes": 779225,
+      "http_last_modified": "Mon, 22 Jul 2024 19:00:42 GMT",
+      "http_etag": null,
+      "downloaded_at": "2026-12-07T22:26:54+05:30",
+      "pages": 62,
+      "text_chars": 95832,
+      "status": "active",
+      "path": "raw/2024-25/c50ea76c25d361c6854c26c013f0c96051c92d496bc0bcafdc19547271e85e0a.pdf"
+    },
+    {
+      "sha256": "7eac22566244da39dd171d8655616247c15f9fe6424067e0ef9bec5304d23f62",
+      "speech_id": "2024-25-interim",
+      "source_url": null,
+      "bytes": 1485022,
+      "http_last_modified": "Thu, 13 Jun 2024 09:32:07 GMT",
+      "http_etag": null,
+      "downloaded_at": "2026-12-07T22:26:53+05:30",
+      "pages": 32,
+      "text_chars": 35984,
+      "status": "active",
+      "path": "raw/2024-25-interim/7eac22566244da39dd171d8655616247c15f9fe6424067e0ef9bec5304d23f62.pdf"
+    },
+    {
+      "sha256": "6448cfdea5152338a1134cae3cc98ca8941e8ebc1bfa8479e091e5a803a356b0",
+      "speech_id": "2025-26",
+      "source_url": null,
+      "bytes": 724405,
+      "http_last_modified": "Mon, 24 Nov 2025 04:48:58 GMT",
+      "http_etag": null,
+      "downloaded_at": "2026-12-07T22:26:54+05:30",
+      "pages": 60,
+      "text_chars": 92656,
+      "status": "active",
+      "path": "raw/2025-26/6448cfdea5152338a1134cae3cc98ca8941e8ebc1bfa8479e091e5a803a356b0.pdf"
+    },
+    {
+      "sha256": "f874eeb4f4e6c1a3e50340c31ac76815d72a8777cc08c5ac4845701006fcc8fc",
+      "speech_id": "2026-27",
+      "source_url": null,
+      "bytes": 678384,
+      "http_last_modified": "Sun, 01 Feb 2026 00:41:42 GMT",
+      "http_etag": null,
+      "downloaded_at": "2026-12-07T22:26:55+05:30",
+      "pages": 65,
+      "text_chars": 102742,
+      "status": "active",
+      "path": "raw/2026-27/f874eeb4f4e6c1a3e50340c31ac76815d72a8777cc08c5ac4845701006fcc8fc.pdf"
+    }
+  ]
+}

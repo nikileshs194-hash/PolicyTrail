@@ -1,0 +1,52 @@
+# PolicyTrail configuration. Secrets come from environment variables (.env), never from here.
+sync:
+  schedule: "0 2 5 * *"
+  timezone: "Asia/Kolkata"
+  catch_up_if_older_than_days: 35
+  base_url: "https://www.indiabudget.gov.in"
+  discovery_pages: ["index.php", "bspeech.php"]
+  year_folder_pattern: "budget{fy}/doc/budget_speech.pdf"
+  request_delay_seconds: 2
+  max_retries: 3
+  user_agent: "PolicyTrail/1.0 (academic mini project)"
+
+window:
+  financial_years: 5
+
+ingestion:
+  min_pages: 20
+  min_text_chars: 20000
+  max_para_gap_warning: 3
+  min_bytes: 100000
+  max_bytes: 20000000
+
+retrieval:
+  bm25_top_k: 30
+  vector_top_k: 30
+  rrf_k: 60
+  rerank_top_n: 20
+  max_paragraphs_per_speech: 8
+  relevance_threshold: null   # set by cross-validated calibration (Phase 4)
+  borderline_band: null
+
+absence_audit:
+  enabled: true
+  fuzzy_min_term_length: 6
+  fuzzy_max_edits: 1
+
+models:
+  embedding: "BAAI/bge-small-en-v1.5"
+  reranker: "Xenova/ms-marco-MiniLM-L-6-v2"   # verify in Phase 3
+  llm_generate: "${POLICYTRAIL_LLM_GENERATE}"
+  llm_check: "${POLICYTRAIL_LLM_CHECK}"
+  temperature: 0
+
+quality_gate:
+  max_metric_drop_points: 2
+  spot_check_paragraphs: 20
+
+index:
+  keep_versions: 3
+
+rate_limit:
+  timeline_requests_per_minute: 10
