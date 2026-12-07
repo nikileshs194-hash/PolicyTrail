@@ -1,0 +1,129 @@
+"""One wrapper for every Groq call (free tier): model from config, temperature 0, JSON output,
+timeout, retry on HTTP 429 using ``retry-after``, request/token counting and a disk cache keyed by
+(model, prompt hash) so the same question is never paid for (in rate limit) twice.
+
+Nothing here is needed for the offline index. Retrieval uses it only for the optional theme
+expansion and the borderline yes/no check; if no key is configured both are simply skipped.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import time
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from pathlib import Path
+
+
+class LLMUnavailable(Exception):
+    """No API key, or the call kept failing: callers fall back to their non-LLM path."""
+
+
+@dataclass
+class Usage:
+    requests: int = 0
+    cache_hits: int = 0
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
+    retries: int = 0
+
+
+@dataclass
+class GroqClient:
+    model: str
+    api_key: str
+    cache_path: Path | None = None
+    timeout: float = 20.0
+    max_retries: int = 3
+    temperature: float = 0.0
+    usage: Usage = field(default_factory=Usage)
+    # injectable for tests: (model, messages, response_format, timeout) -> raw response object
+    transport: Callable | None = None
+    sleep: Callable[[float], None] = time.sleep
+    _cache: dict[str, str] | None = None
+
+    # ------------------------------------------------------------------ cache
+    def _load(self) -> dict[str, str]:
+        if self._cache is None:
+            self._cache = {}
+            if self.cache_path and self.cache_path.exists():
+                for line in self.cache_path.read_text(encoding="utf-8").splitlines():
+                    if line:
+                        row = json.loads(line)
+                        self._cache[row["key"]] = row["content"]
+        return self._cache
+
+    def _remember(self, key: str, content: str) -> None:
+        self._load()[key] = content
+        if self.cache_path:
+            self.cache_path.parent.mkdir(parents=True, exist_ok=True)
+            with open(self.cache_path, "a", encoding="utf-8", newline="\n") as f:
+                f.write(json.dumps({"key": key, "content": content}, ensure_ascii=False) + "\n")
+
+    def key_for(self, messages: list[dict]) -> str:
+        blob = json.dumps([self.model, self.temperature, messages], ensure_ascii=False, sort_keys=True)
+        return hashlib.sha256(blob.encode()).hexdigest()
+
+    # ------------------------------------------------------------------- call
+    def _send(self, messages: list[dict]):
+        if self.transport:
+            return self.transport(self.model, messages, {"type": "json_object"}, self.timeout)
+        from groq import Groq
+
+        client = Groq(api_key=self.api_key, timeout=self.timeout, max_retries=0)
+        return client.chat.completions.create(
+            model=self.model, messages=messages, temperature=self.temperature,
+            response_format={"type": "json_object"})
+
+    def chat_json(self, system: str, user: str) -> dict:
+        """Return the model's JSON object. Raises ``LLMUnavailable`` if it cannot be had."""
+        if not self.api_key and not self.transport:
+            raise LLMUnavailable("no GROQ_API_KEY configured")
+        messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
+        key = self.key_for(messages)
+        cached = self._load().get(key)
+        if cached is not None:
+            self.usage.cache_hits += 1
+            return json.loads(cached)
+
+        last: Exception | None = None
+        for attempt in range(self.max_retries + 1):
+            try:
+                self.usage.requests += 1
+                resp = self._send(messages)
+                content = resp.choices[0].message.content
+                data = json.loads(content)
+                if not isinstance(data, dict):
+                    raise ValueError("model did not return a JSON object")  # noqa: TRY004 - retried below
+                u = getattr(resp, "usage", None)
+                if u is not None:
+                    self.usage.prompt_tokens += getattr(u, "prompt_tokens", 0) or 0
+                    self.usage.completion_tokens += getattr(u, "completion_tokens", 0) or 0
+                self._remember(key, json.dumps(data, ensure_ascii=False))
+                return data
+            except Exception as exc:  # noqa: BLE001 - SDK raises many types; all handled the same
+                last = exc
+                status = getattr(exc, "status_code", None)
+                if isinstance(exc, ValueError):  # bad JSON: one more try may help, no waiting
+                    wait = 0.0
+                elif status == 429:
+                    headers = getattr(getattr(exc, "response", None), "headers", {}) or {}
+                    wait = float(headers.get("retry-after", 2 ** attempt))
+                elif status is None or status >= 500:
+                    wait = 2.0 ** attempt
+                else:  # 4xx other than 429: retrying will not help
+                    break
+                if attempt < self.max_retries:
+                    self.usage.retries += 1
+                    self.sleep(min(wait, 30.0))
+        raise LLMUnavailable(f"Groq call failed: {last}")
+
+
+def make_client(cfg, data_dir: Path, role: str = "check", transport=None) -> GroqClient | None:
+    """Client for the configured model, or None when no key is set (callers then skip LLM steps)."""
+    model = cfg.models.llm_check if role == "check" else cfg.models.llm_generate
+    if not (cfg.groq_api_key or transport) or not model or model.startswith("${"):
+        return None
+    return GroqClient(model=model, api_key=cfg.groq_api_key,
+                      cache_path=data_dir / "cache" / "llm_cache.jsonl", transport=transport)

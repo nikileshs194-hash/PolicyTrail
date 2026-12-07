@@ -49,6 +49,10 @@ class RetrievalSettings(BaseModel):
     rrf_k: int
     rerank_top_n: int
     max_paragraphs_per_speech: int
+    lexical_bonus: float = 6.0     # added to the re-ranker logit when a paragraph holds a literal term
+    lexical_count_weight: float = 4.0   # speech score = best + weight * log(1 + paragraphs naming a term)
+    paragraph_floor: float = -3.0       # a mention returns paragraphs scoring at or above this
+    rerank_threads: int = 4
     relevance_threshold: float | None = None
     borderline_band: list[float] | None = None
 

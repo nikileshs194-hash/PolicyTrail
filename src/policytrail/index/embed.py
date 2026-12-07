@@ -32,7 +32,7 @@ class Embedder(Protocol):
 # Keeps ONNX Runtime from reserving a large scratch-memory arena: matters on the free Render
 # instance (~512 MB). One thread is plenty for one query at a time.
 LOW_MEMORY = {"enable_cpu_mem_arena": False, "threads": 1}
-RERANK_BATCH = 4  # Phase 4 re-ranker: small batches keep peak memory down
+RERANK_BATCH = 4  # memory check: the re-ranker scores in small batches (see online/rerank.py)
 
 
 class FastEmbedder:

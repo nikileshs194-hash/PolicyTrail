@@ -1,0 +1,953 @@
+# Gold set for retrieval (implementation.md Phase 4): 30 themes x 6 speeches = 180 labelled pairs.
+version: 1
+labeler: 'Claude (AI-assisted, single labeler): candidates from BM25 + vector retrieval, then each candidate paragraph
+  was read; see docs/phase4-summary.md'
+rule: mentioned = at least one paragraph makes a specific statement about the theme (a proposal, scheme, allocation,
+  policy or review). A passing or list-only use of a word does not count. paras = the paragraph numbers that do.
+  Judged from the speech text only.
+limits: 'paras were chosen from the top retrieved candidates, so paragraph recall is measured against reviewed candidates,
+  not an exhaustive read. One labeler: Cohen''s kappa needs the second labeler''s file eval/gold_second_labeler.yaml.'
+themes:
+- theme: Artificial Intelligence
+  kind: medium
+  labels:
+    2022-23:
+      mentioned: true
+      paras:
+      - 89
+    2023-24:
+      mentioned: true
+      paras:
+      - 60
+    2024-25-interim:
+      mentioned: false
+      paras: []
+    2024-25:
+      mentioned: false
+      paras: []
+    2025-26:
+      mentioned: true
+      paras:
+      - 46
+    2026-27:
+      mentioned: true
+      paras:
+      - 12
+      - 48
+      - 49
+      - 50
+      - 51
+      - 83
+- theme: Agriculture
+  kind: frequent
+  labels:
+    2022-23:
+      mentioned: true
+      paras:
+      - 28
+      - 29
+      - 32
+      - 33
+    2023-24:
+      mentioned: true
+      paras:
+      - 16
+      - 17
+      - 19
+      - 20
+    2024-25-interim:
+      mentioned: true
+      paras:
+      - 14
+      - 15
+      - 50
+      - 51
+    2024-25:
+      mentioned: true
+      paras:
+      - 10
+      - 11
+      - 12
+      - 15
+    2025-26:
+      mentioned: true
+      paras:
+      - 10
+      - 13
+      - 17
+    2026-27:
+      mentioned: true
+      paras:
+      - 59
+      - 78
+      - 82
+      - 83
+- theme: Natural farming
+  kind: medium
+  labels:
+    2022-23:
+      mentioned: true
+      paras:
+      - 29
+      - 34
+    2023-24:
+      mentioned: true
+      paras:
+      - 84
+    2024-25-interim:
+      mentioned: false
+      paras: []
+    2024-25:
+      mentioned: true
+      paras:
+      - 12
+    2025-26:
+      mentioned: false
+      paras: []
+    2026-27:
+      mentioned: false
+      paras: []
+- theme: Pulses and oilseeds
+  kind: medium
+  labels:
+    2022-23:
+      mentioned: true
+      paras:
+      - 31
+    2023-24:
+      mentioned: false
+      paras: []
+    2024-25-interim:
+      mentioned: true
+      paras:
+      - 53
+    2024-25:
+      mentioned: true
+      paras:
+      - 13
+    2025-26:
+      mentioned: true
+      paras:
+      - 14
+      - 15
+      - 16
+    2026-27:
+      mentioned: false
+      paras: []
+- theme: Fisheries
+  kind: frequent
+  labels:
+    2022-23:
+      mentioned: true
+      paras:
+      - 154
+    2023-24:
+      mentioned: true
+      paras:
+      - 23
+      - 24
+    2024-25-interim:
+      mentioned: true
+      paras:
+      - 55
+      - 70
+    2024-25:
+      mentioned: true
+      paras:
+      - 16
+      - 124
+    2025-26:
+      mentioned: true
+      paras:
+      - 20
+      - 129
+    2026-27:
+      mentioned: true
+      paras:
+      - 76
+      - 147
+      - 174
+- theme: Cooperatives
+  kind: frequent
+  labels:
+    2022-23:
+      mentioned: true
+      paras:
+      - 123
+      - 124
+      - 125
+    2023-24:
+      mentioned: true
+      paras:
+      - 25
+      - 135
+      - 138
+    2024-25-interim:
+      mentioned: false
+      paras: []
+    2024-25:
+      mentioned: true
+      paras:
+      - 17
+    2025-26:
+      mentioned: true
+      paras:
+      - 26
+    2026-27:
+      mentioned: true
+      paras:
+      - 121
+      - 122
+      - 123
+- theme: Education
+  kind: frequent
+  labels:
+    2022-23:
+      mentioned: true
+      paras:
+      - 46
+      - 48
+      - 49
+      - 50
+    2023-24:
+      mentioned: true
+      paras:
+      - 32
+      - 34
+      - 89
+    2024-25-interim:
+      mentioned: true
+      paras:
+      - 17
+    2024-25:
+      mentioned: true
+      paras:
+      - 26
+    2025-26:
+      mentioned: true
+      paras:
+      - 43
+      - 46
+    2026-27:
+      mentioned: true
+      paras:
+      - 51
+      - 62
+      - 63
+- theme: Skilling and employment
+  kind: frequent
+  labels:
+    2022-23:
+      mentioned: true
+      paras:
+      - 43
+      - 44
+      - 45
+    2023-24:
+      mentioned: true
+      paras:
+      - 90
+      - 91
+      - 92
+    2024-25-interim:
+      mentioned: true
+      paras:
+      - 18
+    2024-25:
+      mentioned: true
+      paras:
+      - 19
+      - 21
+      - 24
+      - 101
+    2025-26:
+      mentioned: true
+      paras:
+      - 33
+      - 44
+      - 76
+    2026-27:
+      mentioned: true
+      paras:
+      - 51
+      - 72
+      - 85
+- theme: Healthcare
+  kind: frequent
+  labels:
+    2022-23:
+      mentioned: true
+      paras:
+      - 51
+      - 52
+    2023-24:
+      mentioned: true
+      paras:
+      - 27
+      - 29
+      - 31
+    2024-25-interim:
+      mentioned: true
+      paras:
+      - 45
+      - 46
+      - 48
+      - 49
+    2024-25:
+      mentioned: true
+      paras:
+      - 119
+      - 120
+    2025-26:
+      mentioned: true
+      paras:
+      - 78
+      - 118
+      - 119
+    2026-27:
+      mentioned: true
+      paras:
+      - 16
+      - 53
+      - 55
+      - 160
+- theme: Women empowerment
+  kind: frequent
+  labels:
+    2022-23:
+      mentioned: true
+      paras:
+      - 53
+    2023-24:
+      mentioned: true
+      paras:
+      - 13
+    2024-25-interim:
+      mentioned: true
+      paras:
+      - 21
+      - 22
+      - 23
+      - 56
+    2024-25:
+      mentioned: true
+      paras:
+      - 23
+      - 38
+    2025-26:
+      mentioned: true
+      paras:
+      - 12
+      - 40
+    2026-27:
+      mentioned: true
+      paras:
+      - 84
+- theme: MSME
+  kind: frequent
+  labels:
+    2022-23:
+      mentioned: true
+      paras:
+      - 39
+      - 40
+      - 41
+      - 42
+    2023-24:
+      mentioned: true
+      paras:
+      - 66
+      - 97
+      - 134
+    2024-25-interim:
+      mentioned: true
+      paras:
+      - 37
+    2024-25:
+      mentioned: true
+      paras:
+      - 43
+      - 44
+      - 45
+      - 48
+    2025-26:
+      mentioned: true
+      paras:
+      - 27
+      - 28
+      - 29
+    2026-27:
+      mentioned: true
+      paras:
+      - 26
+      - 27
+      - 30
+- theme: Startups
+  kind: frequent
+  labels:
+    2022-23:
+      mentioned: true
+      paras:
+      - 108
+      - 129
+    2023-24:
+      mentioned: true
+      paras:
+      - 17
+      - 140
+    2024-25-interim:
+      mentioned: true
+      paras:
+      - 16
+      - 19
+    2024-25:
+      mentioned: true
+      paras:
+      - 153
+    2025-26:
+      mentioned: true
+      paras:
+      - 31
+      - 32
+      - 80
+      - 152
+    2026-27:
+      mentioned: true
+      paras:
+      - 76
+      - 175
+- theme: Manufacturing and PLI
+  kind: frequent
+  labels:
+    2022-23:
+      mentioned: true
+      paras:
+      - 83
+      - 93
+    2023-24:
+      mentioned: true
+      paras:
+      - 121
+      - 136
+    2024-25-interim:
+      mentioned: true
+      paras:
+      - 68
+      - 69
+    2024-25:
+      mentioned: true
+      paras:
+      - 21
+      - 42
+    2025-26:
+      mentioned: true
+      paras:
+      - 37
+    2026-27:
+      mentioned: true
+      paras:
+      - 15
+      - 18
+      - 21
+- theme: Semiconductors and electronics
+  kind: frequent
+  labels:
+    2022-23:
+      mentioned: true
+      paras:
+      - 89
+      - 149
+    2023-24:
+      mentioned: true
+      paras:
+      - 121
+      - 122
+    2024-25-interim:
+      mentioned: false
+      paras: []
+    2024-25:
+      mentioned: true
+      paras:
+      - 130
+    2025-26:
+      mentioned: true
+      paras:
+      - 122
+      - 123
+      - 150
+    2026-27:
+      mentioned: true
+      paras:
+      - 17
+      - 18
+      - 157
+- theme: Railways
+  kind: frequent
+  labels:
+    2022-23:
+      mentioned: true
+      paras:
+      - 21
+      - 22
+      - 23
+    2023-24:
+      mentioned: true
+      paras:
+      - 50
+    2024-25-interim:
+      mentioned: true
+      paras:
+      - 62
+      - 63
+      - 64
+    2024-25:
+      mentioned: false
+      paras: []
+    2025-26:
+      mentioned: true
+      paras:
+      - 130
+    2026-27:
+      mentioned: true
+      paras:
+      - 36
+      - 40
+- theme: Roads and highways
+  kind: rare
+  labels:
+    2022-23:
+      mentioned: true
+      paras:
+      - 18
+      - 26
+    2023-24:
+      mentioned: false
+      paras: []
+    2024-25-interim:
+      mentioned: false
+      paras: []
+    2024-25:
+      mentioned: true
+      paras:
+      - 31
+    2025-26:
+      mentioned: false
+      paras: []
+    2026-27:
+      mentioned: false
+      paras: []
+- theme: Infrastructure and capital expenditure
+  kind: frequent
+  labels:
+    2022-23:
+      mentioned: true
+      paras:
+      - 17
+      - 102
+      - 114
+    2023-24:
+      mentioned: true
+      paras:
+      - 43
+      - 46
+    2024-25-interim:
+      mentioned: true
+      paras:
+      - 61
+    2024-25:
+      mentioned: true
+      paras:
+      - 79
+      - 80
+      - 81
+    2025-26:
+      mentioned: true
+      paras:
+      - 39
+    2026-27:
+      mentioned: true
+      paras:
+      - 32
+- theme: Housing and urban development
+  kind: frequent
+  labels:
+    2022-23:
+      mentioned: true
+      paras:
+      - 55
+      - 56
+      - 68
+    2023-24:
+      mentioned: true
+      paras:
+      - 53
+      - 54
+      - 55
+    2024-25-interim:
+      mentioned: true
+      paras:
+      - 44
+    2024-25:
+      mentioned: true
+      paras:
+      - 67
+      - 68
+    2025-26:
+      mentioned: true
+      paras:
+      - 57
+      - 72
+    2026-27:
+      mentioned: true
+      paras:
+      - 39
+      - 40
+- theme: Defence
+  kind: medium
+  labels:
+    2022-23:
+      mentioned: true
+      paras:
+      - 87
+      - 88
+    2023-24:
+      mentioned: false
+      paras: []
+    2024-25-interim:
+      mentioned: true
+      paras:
+      - 60
+    2024-25:
+      mentioned: false
+      paras: []
+    2025-26:
+      mentioned: false
+      paras: []
+    2026-27:
+      mentioned: true
+      paras:
+      - 155
+      - 156
+- theme: Space economy
+  kind: rare
+  labels:
+    2022-23:
+      mentioned: true
+      paras:
+      - 89
+    2023-24:
+      mentioned: false
+      paras: []
+    2024-25-interim:
+      mentioned: false
+      paras: []
+    2024-25:
+      mentioned: true
+      paras:
+      - 94
+    2025-26:
+      mentioned: false
+      paras: []
+    2026-27:
+      mentioned: false
+      paras: []
+- theme: Nuclear energy
+  kind: medium
+  labels:
+    2022-23:
+      mentioned: false
+      paras: []
+    2023-24:
+      mentioned: false
+      paras: []
+    2024-25-interim:
+      mentioned: false
+      paras: []
+    2024-25:
+      mentioned: true
+      paras:
+      - 75
+    2025-26:
+      mentioned: true
+      paras:
+      - 61
+      - 62
+    2026-27:
+      mentioned: true
+      paras:
+      - 152
+- theme: Green energy and climate
+  kind: frequent
+  labels:
+    2022-23:
+      mentioned: true
+      paras:
+      - 91
+      - 96
+    2023-24:
+      mentioned: true
+      paras:
+      - 76
+      - 77
+      - 78
+    2024-25-interim:
+      mentioned: true
+      paras:
+      - 38
+      - 67
+    2024-25:
+      mentioned: true
+      paras:
+      - 72
+      - 123
+    2025-26:
+      mentioned: true
+      paras:
+      - 38
+    2026-27:
+      mentioned: true
+      paras:
+      - 150
+- theme: Electric vehicles
+  kind: frequent
+  labels:
+    2022-23:
+      mentioned: true
+      paras:
+      - 72
+      - 73
+    2023-24:
+      mentioned: true
+      paras:
+      - 120
+    2024-25-interim:
+      mentioned: true
+      paras:
+      - 68
+    2024-25:
+      mentioned: false
+      paras: []
+    2025-26:
+      mentioned: true
+      paras:
+      - 124
+    2026-27:
+      mentioned: true
+      paras:
+      - 150
+- theme: Critical minerals
+  kind: medium
+  labels:
+    2022-23:
+      mentioned: false
+      paras: []
+    2023-24:
+      mentioned: false
+      paras: []
+    2024-25-interim:
+      mentioned: false
+      paras: []
+    2024-25:
+      mentioned: true
+      paras:
+      - 56
+      - 122
+    2025-26:
+      mentioned: true
+      paras:
+      - 71
+      - 120
+    2026-27:
+      mentioned: true
+      paras:
+      - 19
+      - 153
+- theme: Income tax relief
+  kind: frequent
+  labels:
+    2022-23:
+      mentioned: true
+      paras:
+      - 121
+    2023-24:
+      mentioned: true
+      paras:
+      - 145
+      - 146
+      - 147
+    2024-25-interim:
+      mentioned: true
+      paras:
+      - 87
+      - 88
+    2024-25:
+      mentioned: true
+      paras:
+      - 161
+      - 162
+    2025-26:
+      mentioned: true
+      paras:
+      - 157
+      - 159
+    2026-27:
+      mentioned: true
+      paras:
+      - 102
+      - 112
+      - 122
+- theme: Customs duty
+  kind: frequent
+  labels:
+    2022-23:
+      mentioned: true
+      paras:
+      - 149
+      - 150
+      - 151
+    2023-24:
+      mentioned: true
+      paras:
+      - 119
+      - 127
+      - 130
+    2024-25-interim:
+      mentioned: true
+      paras:
+      - 91
+      - 92
+    2024-25:
+      mentioned: true
+      paras:
+      - 116
+      - 117
+      - 118
+    2025-26:
+      mentioned: true
+      paras:
+      - 115
+      - 116
+      - 118
+    2026-27:
+      mentioned: true
+      paras:
+      - 145
+      - 153
+      - 156
+- theme: Cryptocurrency and virtual digital assets
+  kind: rare
+  labels:
+    2022-23:
+      mentioned: true
+      paras:
+      - 111
+      - 131
+    2023-24:
+      mentioned: false
+      paras: []
+    2024-25-interim:
+      mentioned: false
+      paras: []
+    2024-25:
+      mentioned: false
+      paras: []
+    2025-26:
+      mentioned: false
+      paras: []
+    2026-27:
+      mentioned: false
+      paras: []
+- theme: Digital public infrastructure
+  kind: frequent
+  labels:
+    2022-23:
+      mentioned: true
+      paras:
+      - 61
+    2023-24:
+      mentioned: true
+      paras:
+      - 16
+      - 71
+      - 107
+    2024-25-interim:
+      mentioned: true
+      paras:
+      - 28
+    2024-25:
+      mentioned: true
+      paras:
+      - 15
+      - 58
+    2025-26:
+      mentioned: true
+      paras:
+      - 87
+    2026-27:
+      mentioned: false
+      paras: []
+- theme: Tourism
+  kind: frequent
+  labels:
+    2022-23:
+      mentioned: false
+      paras: []
+    2023-24:
+      mentioned: true
+      paras:
+      - 93
+      - 94
+    2024-25-interim:
+      mentioned: true
+      paras:
+      - 71
+      - 72
+      - 73
+    2024-25:
+      mentioned: true
+      paras:
+      - 88
+      - 91
+      - 92
+    2025-26:
+      mentioned: true
+      paras:
+      - 75
+      - 76
+      - 78
+    2026-27:
+      mentioned: true
+      paras:
+      - 55
+      - 68
+      - 71
+- theme: Banking and insurance
+  kind: frequent
+  labels:
+    2022-23:
+      mentioned: true
+      paras:
+      - 60
+      - 61
+    2023-24:
+      mentioned: true
+      paras:
+      - 103
+    2024-25-interim:
+      mentioned: true
+      paras:
+      - 39
+    2024-25:
+      mentioned: true
+      paras:
+      - 40
+      - 103
+    2025-26:
+      mentioned: true
+      paras:
+      - 95
+    2026-27:
+      mentioned: true
+      paras:
+      - 41
+      - 42

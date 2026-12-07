@@ -24,6 +24,8 @@ data/staging/*
 !data/staging/.gitkeep
 data/audit.jsonl
 data/cache/models/
+data/cache/retrieval_scans.json
+data/cache/llm_cache.jsonl
 data/indexes/.building-*
 data/indexes/*.tmp
 

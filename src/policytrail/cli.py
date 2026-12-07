@@ -9,7 +9,6 @@ import sys
 from . import __version__
 
 PLACEHOLDERS = {
-    "ask": "Ask for a theme timeline (Phases 4-5)",
     "eval": "Run the evaluation and ablation (Phase 8)",
 }
 
@@ -41,6 +40,19 @@ def build_parser() -> argparse.ArgumentParser:
     idx.add_argument("--status", action="store_true", help="show versions and the active one")
     idx.add_argument("--memory", action="store_true",
                      help="measure memory with index + models loaded, write eval/memory_report.md")
+
+    ask = sub.add_parser("ask", help="Find where a theme appears in every speech (Phase 4; answers: Phase 5)")
+    ask.add_argument("theme", nargs="?", help="the theme, e.g. 'Artificial Intelligence'")
+    ask.add_argument("--retrieval-only", action="store_true",
+                     help="print the retrieved paragraphs and decisions, no generated answer")
+    ask.add_argument("--no-llm", action="store_true", help="skip Groq (expansion and borderline checks)")
+    ask.add_argument("--why", action="store_true", help="show the closest paragraphs and audit notes")
+
+    ev = sub.add_parser("eval-retrieval",
+                        help="Calibrate the relevance gate and measure retrieval on the gold set (Phase 4)")
+    ev.add_argument("--write-config", action="store_true",
+                    help="write the calibrated threshold and band into config/policytrail.yaml")
+    ev.add_argument("--no-latency", action="store_true", help="skip the timing runs")
 
     for name, help_text in PLACEHOLDERS.items():
         sub.add_parser(name, help=help_text)
@@ -157,6 +169,59 @@ def _cmd_index(args) -> int:
     return 0
 
 
+def _cmd_ask(args) -> int:
+    from .index.loader import IndexNotReady
+    from .online.expand import expand_theme, load_themes
+    from .online.factory import expansion_client, make_engine
+    from .settings import DATA_DIR, load_settings
+
+    if not args.theme:
+        print("Give a theme, e.g.: policytrail ask \"Artificial Intelligence\" --retrieval-only")
+        return 2
+    if not args.retrieval_only:
+        print("Generated answers arrive in Phase 5. Use --retrieval-only to see what retrieval finds.")
+        return 0
+    cfg = load_settings()
+    try:
+        engine = make_engine(DATA_DIR, cfg, use_llm=not args.no_llm)
+    except (IndexNotReady, ValueError) as exc:
+        print(f"Refused: {exc}.")
+        return 2
+    try:
+        client = None if args.no_llm else expansion_client(cfg, DATA_DIR)
+        ex = expand_theme(args.theme, load_themes(), client)
+        res = engine.run(ex)
+    finally:
+        engine.handle.close()
+    print(f"Theme: {res.canonical}  (terms from {res.expansion_source}: {', '.join(res.terms[:8])}"
+          f"{'...' if len(res.terms) > 8 else ''})")
+    print(f"Index {res.index_version}; threshold {res.threshold:.2f}; {res.seconds:.1f} s"
+          f"{f'; {res.judge_calls} borderline check(s)' if res.judge_calls else ''}\n")
+    for s in res.speeches:
+        print(f"== {s.label} [{s.speech_id}]  {s.status.replace('_', ' ').upper()}  (confidence {s.confidence})")
+        for p in s.paragraphs:
+            print(f"   para {p.para_no} (p.{p.page_start}) score {p.fused:.1f}: "
+                  f"{' '.join(p.text.split())[:160]}")
+        if s.status == "no_mention" or args.why:
+            print(f"   {s.reason}")
+            for p in s.closest:
+                print(f"   closest: para {p.para_no} ({p.fused:.1f}): {' '.join(p.text.split())[:110]}")
+            for n in s.audit[:4]:
+                print(f"   audit: {n.text}")
+    return 0
+
+
+def _cmd_eval_retrieval(args) -> int:
+    from .evaluation.runner import run_eval
+    from .settings import DATA_DIR, load_settings
+
+    report = run_eval(DATA_DIR, load_settings(), write_config=args.write_config,
+                      latency=not args.no_latency)
+    print(report)
+    print("\nReport: eval/retrieval_report.md" + ("   Config updated." if args.write_config else ""))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
@@ -169,6 +234,10 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_ingest(args)
     if args.command == "index":
         return _cmd_index(args)
+    if args.command == "ask":
+        return _cmd_ask(args)
+    if args.command == "eval-retrieval":
+        return _cmd_eval_retrieval(args)
     print(f"'{args.command}' is not implemented yet ({PLACEHOLDERS[args.command]}).")
     return 0
 

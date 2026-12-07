@@ -1,0 +1,97 @@
+# Theme dictionary for query expansion and the absence audit (implementation.md, Phase 4).
+#   name     the canonical theme name (what the timeline is titled)
+#   aliases  other ways a user may type the theme; they map to this entry
+#   terms    synonyms, scheme names and abbreviations that the speeches use for it.
+#            Matched as whole words (case-insensitive); multi-word terms match as phrases.
+# A theme that is not listed here is expanded from its own words (and from Groq, if a key is set).
+themes:
+  - name: Artificial Intelligence
+    aliases: [AI, "artificial intelligence", "machine intelligence"]
+    terms: [artificial intelligence, AI, machine learning, generative AI, Bhashini, IndiaAI, large language model, deep learning]
+  - name: Agriculture
+    aliases: [farming, farmers, agri]
+    terms: [agriculture, farmers, farm, crop, crops, kisan, PM-KISAN, MSP, agri, cultivation, horticulture, Annadata]
+  - name: Natural farming
+    aliases: [organic farming, zero budget natural farming]
+    terms: [natural farming, organic, zero budget, bio-input, bio-inputs, chemical-free, Prakritik]
+  - name: Pulses and oilseeds
+    aliases: [pulses, oilseeds, edible oil]
+    terms: [pulses, oilseeds, oilseed, edible oil, edible oils, tur, urad, masoor, atmanirbharta in pulses]
+  - name: Fisheries
+    aliases: [fishing, fishermen, aquaculture]
+    terms: [fisheries, fishermen, fish, fishing, aquaculture, shrimp, marine, Matsya Sampada, seaweed]
+  - name: Cooperatives
+    aliases: [cooperative sector, sahkar]
+    terms: [cooperative, cooperatives, PACS, Sahkar, cooperative societies]
+  - name: Education
+    aliases: [schools, universities, learning]
+    terms: [education, school, schools, students, teachers, NEP, university, universities, learning, Vidya, curriculum, textbooks]
+  - name: Skilling and employment
+    aliases: [jobs, skill development, employment, skilling]
+    terms: [skilling, skill, skills, employment, jobs, apprenticeship, internship, ITI, PMKVY, employment linked incentive, livelihood, unemployed]
+  - name: Healthcare
+    aliases: [health, medical care, hospitals]
+    terms: [health, healthcare, hospital, hospitals, medical, Ayushman, medicines, cancer, AIIMS, vaccination, pharmaceutical]
+  - name: Women empowerment
+    aliases: [women, nari shakti, gender]
+    terms: [women, woman, Nari Shakti, self-help groups, SHG, Mahila, girls, Mission Shakti, Beti, Anganwadi, Lakhpati Didi]
+  - name: MSME
+    aliases: [small businesses, micro small and medium enterprises, small industry]
+    terms: [MSME, MSMEs, micro, small and medium, Udyam, credit guarantee, small businesses, small industries, cluster, clusters]
+  - name: Startups
+    aliases: [start-ups, startup, entrepreneurs]
+    terms: [startup, startups, start-up, start-ups, venture capital, angel tax, fund of funds, entrepreneurs, entrepreneurship, deep tech]
+  - name: Manufacturing and PLI
+    aliases: [make in india, production linked incentive, industrial policy]
+    terms: [manufacturing, Production Linked Incentive, PLI, Make in India, Atmanirbhar, electronics manufacturing, industrial, factory]
+  - name: Semiconductors and electronics
+    aliases: [semiconductor, chips, electronics]
+    terms: [semiconductor, semiconductors, chips, electronics, electronic components, display fab, ISM]
+  - name: Railways
+    aliases: [rail, trains, railway]
+    terms: [railway, railways, rail, Vande Bharat, freight corridor, trains, locomotives, metro]
+  - name: Roads and highways
+    aliases: [highways, roads, expressways]
+    terms: [highway, highways, road, roads, expressway, expressways, NHAI, Bharatmala, connectivity]
+  - name: Infrastructure and capital expenditure
+    aliases: [infrastructure, capex, capital expenditure, capital investment]
+    terms: [infrastructure, capital expenditure, capex, capital investment, PM GatiShakti, GatiShakti, infrastructure investment, logistics]
+  - name: Housing and urban development
+    aliases: [housing, urban development, affordable housing, cities]
+    terms: [housing, PMAY, affordable housing, urban, cities, city, slum, homes, rental housing]
+  - name: Defence
+    aliases: [defense, armed forces, military]
+    terms: [defence, defense, armed forces, military, soldiers, ex-servicemen, aerospace, border]
+  - name: Space economy
+    aliases: [space, satellites, ISRO]
+    terms: [space, satellite, satellites, ISRO, launch vehicle, space economy, IN-SPACe]
+  - name: Nuclear energy
+    aliases: [nuclear power, atomic energy, small reactors]
+    terms: [nuclear, atomic, small modular reactors, Bharat Small Reactors, NPCIL, nuclear power, nuclear energy]
+  - name: Green energy and climate
+    aliases: [climate change, renewable energy, green growth, solar]
+    terms: [renewable, solar, green hydrogen, climate, net zero, green growth, wind, clean energy, carbon, green energy, sustainability]
+  - name: Electric vehicles
+    aliases: [EV, e-mobility, electric mobility]
+    terms: [electric vehicle, electric vehicles, EV, EVs, battery, lithium-ion, charging, e-mobility, electric bus, electric buses]
+  - name: Critical minerals
+    aliases: [rare earth, mining, minerals]
+    terms: [critical minerals, rare earth, mining, lithium, cobalt, minerals, mineral, recycling of critical]
+  - name: Income tax relief
+    aliases: [income tax, direct taxes, personal income tax, tax relief, tax slabs]
+    terms: [income tax, personal income tax, rebate, slab, slabs, tax relief, new tax regime, TDS, direct tax, direct taxes, tax payers, taxpayers]
+  - name: Customs duty
+    aliases: [import duty, tariff, tariffs, customs]
+    terms: [customs duty, basic customs duty, customs, tariff, tariffs, BCD, import duty, duty, duties]
+  - name: Cryptocurrency and virtual digital assets
+    aliases: [crypto, cryptocurrency, virtual digital assets, VDA, bitcoin]
+    terms: [virtual digital asset, virtual digital assets, crypto, cryptocurrency, VDA, blockchain, digital rupee, CBDC, bitcoin]
+  - name: Digital public infrastructure
+    aliases: [DPI, digital payments, UPI, fintech, e-governance]
+    terms: [digital public infrastructure, DPI, digital payments, UPI, e-governance, DigiLocker, fintech, digital, Aadhaar, JAM, account aggregator]
+  - name: Tourism
+    aliases: [tourist, tourists, travel, hospitality]
+    terms: [tourism, tourist, tourists, pilgrimage, heritage, hospitality, medical value tourism, destinations, homestays]
+  - name: Banking and insurance
+    aliases: [banks, insurance, financial sector, NBFC]
+    terms: [bank, banks, banking, insurance, NBFC, IBC, financial sector, deposit insurance, insolvency, Jan Dhan]

@@ -9,8 +9,9 @@ def test_config_loads_and_is_valid():
     assert s.window.financial_years == 5
     assert s.retrieval.rrf_k == 60
     assert s.models.embedding == "BAAI/bge-small-en-v1.5"
-    # threshold is deliberately unset until calibration (Phase 4)
-    assert s.retrieval.relevance_threshold is None
+    # calibrated by `policytrail eval-retrieval` (Phase 4)
+    assert s.retrieval.relevance_threshold is not None
+    assert s.retrieval.borderline_band[0] < s.retrieval.relevance_threshold
 
 
 def test_env_reference_is_expanded(monkeypatch):
@@ -25,7 +26,7 @@ def test_cli_lists_all_subcommands():
 
 
 def test_cli_placeholder_runs(capsys):
-    assert main(["ask"]) == 0
+    assert main(["eval"]) == 0
     assert "not implemented yet" in capsys.readouterr().out
 
 

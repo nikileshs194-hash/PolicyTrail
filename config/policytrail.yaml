@@ -32,10 +32,14 @@ retrieval:
   bm25_top_k: 30
   vector_top_k: 30
   rrf_k: 60
-  rerank_top_n: 20
+  rerank_top_n: 12
   max_paragraphs_per_speech: 8
-  relevance_threshold: null   # set by cross-validated calibration (Phase 4)
-  borderline_band: null
+  lexical_bonus: 6.0          # chosen on the gold set (see eval/retrieval_report.md)
+  lexical_count_weight: 4.0   # chosen on the gold set (see eval/retrieval_report.md)
+  paragraph_floor: -3.0       # paragraph recall vs speech decision are tuned separately
+  rerank_threads: 8           # laptop; lower it on a small host (memory and CPU)
+  relevance_threshold: 6.43   # calibrated (eval-retrieval)
+  borderline_band: [4.43, 6.43]
 
 absence_audit:
   enabled: true

@@ -54,11 +54,11 @@ def open_qdrant(path: Path) -> QdrantClient:
 
 
 def vector_search(
-    client: QdrantClient, query_vec: np.ndarray, speech_id: str, top_k: int = 30
+    client: QdrantClient, query_vec: np.ndarray, speech_id: str | None, top_k: int = 30
 ) -> list[tuple[str, float]]:
-    """Nearest paragraphs inside one speech (payload filter on ``speech_id``)."""
+    """Nearest paragraphs inside one speech (payload filter); ``speech_id=None`` searches all."""
+    flt = None if speech_id is None else models.Filter(must=[models.FieldCondition(
+        key="speech_id", match=models.MatchValue(value=speech_id))])
     res = client.query_points(
-        COLLECTION, query=query_vec.tolist(), limit=top_k, with_payload=True,
-        query_filter=models.Filter(must=[models.FieldCondition(
-            key="speech_id", match=models.MatchValue(value=speech_id))]))
+        COLLECTION, query=query_vec.tolist(), limit=top_k, with_payload=True, query_filter=flt)
     return [(p.payload["id"], float(p.score)) for p in res.points]

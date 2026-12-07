@@ -1,0 +1,114 @@
+# Fill in `mentioned` for each pair, then run: policytrail eval-retrieval --kappa
+instructions: 'Open the speech PDF (or data/processed/paragraphs.jsonl). For each
+  pair set mentioned: true if at least one paragraph makes a specific statement about
+  the theme (a proposal, scheme, allocation, policy or review); a passing word does
+  not count. Do NOT look at eval/gold.yaml first.'
+pairs:
+- theme: Agriculture
+  speech: 2022-23
+  mentioned: null
+- theme: Artificial Intelligence
+  speech: 2026-27
+  mentioned: null
+- theme: Critical minerals
+  speech: 2024-25-interim
+  mentioned: null
+- theme: Education
+  speech: 2024-25
+  mentioned: null
+- theme: Electric vehicles
+  speech: 2023-24
+  mentioned: null
+- theme: Electric vehicles
+  speech: 2026-27
+  mentioned: null
+- theme: Fisheries
+  speech: 2024-25
+  mentioned: null
+- theme: Fisheries
+  speech: 2024-25-interim
+  mentioned: null
+- theme: Green energy and climate
+  speech: 2024-25
+  mentioned: null
+- theme: Healthcare
+  speech: 2023-24
+  mentioned: null
+- theme: Housing and urban development
+  speech: 2022-23
+  mentioned: null
+- theme: Infrastructure and capital expenditure
+  speech: 2024-25
+  mentioned: null
+- theme: Infrastructure and capital expenditure
+  speech: 2026-27
+  mentioned: null
+- theme: MSME
+  speech: 2022-23
+  mentioned: null
+- theme: MSME
+  speech: 2024-25
+  mentioned: null
+- theme: Manufacturing and PLI
+  speech: 2024-25-interim
+  mentioned: null
+- theme: Manufacturing and PLI
+  speech: 2026-27
+  mentioned: null
+- theme: Natural farming
+  speech: 2024-25
+  mentioned: null
+- theme: Natural farming
+  speech: 2026-27
+  mentioned: null
+- theme: Nuclear energy
+  speech: 2024-25-interim
+  mentioned: null
+- theme: Pulses and oilseeds
+  speech: 2025-26
+  mentioned: null
+- theme: Pulses and oilseeds
+  speech: 2026-27
+  mentioned: null
+- theme: Railways
+  speech: 2024-25-interim
+  mentioned: null
+- theme: Roads and highways
+  speech: 2024-25-interim
+  mentioned: null
+- theme: Roads and highways
+  speech: 2026-27
+  mentioned: null
+- theme: Semiconductors and electronics
+  speech: 2023-24
+  mentioned: null
+- theme: Skilling and employment
+  speech: 2022-23
+  mentioned: null
+- theme: Skilling and employment
+  speech: 2024-25
+  mentioned: null
+- theme: Skilling and employment
+  speech: 2024-25-interim
+  mentioned: null
+- theme: Startups
+  speech: 2022-23
+  mentioned: null
+- theme: Startups
+  speech: 2023-24
+  mentioned: null
+- theme: Startups
+  speech: 2024-25
+  mentioned: null
+- theme: Startups
+  speech: 2025-26
+  mentioned: null
+- theme: Tourism
+  speech: 2022-23
+  mentioned: null
+- theme: Women empowerment
+  speech: 2022-23
+  mentioned: null
+- theme: Women empowerment
+  speech: 2024-25-interim
+  mentioned: null

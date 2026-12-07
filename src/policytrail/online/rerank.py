@@ -1,0 +1,45 @@
+"""Cross-encoder re-ranking: reads the theme and a paragraph *together* and scores how well the
+paragraph is about the theme. Local ONNX model (fastembed), no API, no cost.
+
+Scores are raw model logits: higher is more relevant, and the relevance gate compares them with a
+threshold calibrated on the gold set. They are only comparable within one model.
+
+Two memory profiles (the scores are identical, only speed and memory differ):
+* serving (default): no scratch-memory arena, small batches - fits the free 512 MB instance;
+* ``fast=True``: arena on, larger batches - about 2x faster, +80 MB, for offline evaluation.
+"""
+
+from __future__ import annotations
+
+from typing import Protocol
+
+RERANK_BATCH = 4
+FAST_BATCH = 16
+
+
+class Reranker(Protocol):
+    model_name: str
+
+    def score(self, query: str, documents: list[str]) -> list[float]: ...
+
+
+class CrossEncoderReranker:
+    def __init__(self, model_name: str, cache_dir=None, threads: int = 4, fast: bool = False):
+        from fastembed.rerank.cross_encoder import TextCrossEncoder
+
+        self.model_name = model_name
+        self._batch = FAST_BATCH if fast else RERANK_BATCH
+        self._model = TextCrossEncoder(
+            model_name=model_name, cache_dir=str(cache_dir) if cache_dir else None,
+            threads=threads, enable_cpu_mem_arena=fast)
+
+    def score(self, query: str, documents: list[str]) -> list[float]:
+        if not documents:
+            return []
+        return [float(s) for s in self._model.rerank(query, documents, batch_size=self._batch)]
+
+
+def rerank_text(record: dict) -> str:
+    """What the cross-encoder reads for a paragraph: its section heading and its text."""
+    section = record.get("section")
+    return f"{section}. {record['text']}" if section else record["text"]

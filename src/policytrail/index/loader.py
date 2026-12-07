@@ -7,6 +7,7 @@ looks at a version that is not the active one.
 from __future__ import annotations
 
 import json
+import threading
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -28,12 +29,14 @@ class IndexHandle:
     keyword: KeywordIndex
     by_id: dict[str, dict] = field(default_factory=dict)
     _qdrant: object | None = None
+    _lock: threading.Lock = field(default_factory=threading.Lock, repr=False)
 
     def qdrant(self):
         """Embedded Qdrant client (opened on first use; call ``close`` when done)."""
-        if self._qdrant is None:
-            self._qdrant = open_qdrant(self.path / "qdrant")
-        return self._qdrant
+        with self._lock:  # several speeches are searched in parallel threads
+            if self._qdrant is None:
+                self._qdrant = open_qdrant(self.path / "qdrant")
+            return self._qdrant
 
     def close(self) -> None:
         if self._qdrant is not None:

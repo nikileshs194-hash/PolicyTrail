@@ -24,3 +24,6 @@ testpaths = ["tests"]
 [tool.ruff]
 line-length = 100
 src = ["src", "tests"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/policytrail/evaluation/runner.py" = ["ISC004", "C408"]   # report text is built from many string pieces
