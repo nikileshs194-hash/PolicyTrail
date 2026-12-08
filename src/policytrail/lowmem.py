@@ -10,7 +10,7 @@ import os
 
 
 def lazy_models() -> bool:
-    return os.environ.get("POLICYTRAIL_LAZY_MODELS", "") == "1"
+    return os.environ.get("POLICYTRAIL_LAZY_MODELS", "1" if "PORT" in os.environ else "") == "1"
 
 
 def give_memory_back() -> None:

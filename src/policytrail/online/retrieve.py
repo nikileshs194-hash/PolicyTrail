@@ -77,7 +77,7 @@ def candidates_all_speeches(
 ) -> dict[str, list[Candidate]]:
     """Retrieve for every speech in the index, in parallel."""
     ids = handle.speech_ids()
-    workers = workers or int(os.environ.get("POLICYTRAIL_WORKERS", "6"))  # Render free tier sets 1
+    workers = workers or int(os.environ.get("POLICYTRAIL_WORKERS", "1" if "PORT" in os.environ else "6"))  # Render free tier sets 1
     with ThreadPoolExecutor(max_workers=workers) as pool:
         results = list(pool.map(lambda s: candidates_for_speech(handle, s, qv, **kw), ids))
     return dict(zip(ids, results, strict=True))
