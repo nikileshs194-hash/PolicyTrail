@@ -68,6 +68,11 @@ question_judgement:
   - "\\bwho (won|lost)\\b"
   - "\\b(promises?|promised) (kept|broken)\\b"
   - "\\b(should|shouldn't|ought) (the )?(government|govt|finance minister)\\b"
+# questions about future budgets: refused like a judgement, the past timeline is still shown
+prediction:
+  - "\\b(next|upcoming|coming|forthcoming|future) (year'?s? )?(union )?budgets?\\b"
+  - "\\bwill (the )?(next )?(government|govt|centre|finance minister|fm|budget)\\b.{0,60}\\b(increase|decrease|raise|cut|reduce|announce|allocate|spend|introduce|continue|extend|launch|change|hike|scrap)\\b"
+  - "\\bpredict\\w*\\b"
 advice:
   - "\\bshould i\\b"
   - "\\b(invest|buy|sell|trade|short) (in )?(stocks?|shares?|mutual funds?|crypto\\w*|gold|bonds?|sensex|nifty)\\b"

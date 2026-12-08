@@ -28,6 +28,7 @@ export default function Palette({ onClose }: { onClose: () => void }) {
     };
     const pages: Entry[] = [
       { label: "Home", hint: "Page", go: go("/") },
+      { label: "Search themes", hint: "Page", go: go("/ask") },
       { label: "Theme atlas (heatmap)", hint: "Page", go: go("/atlas") },
       { label: "How accurate is this?", hint: "Page", go: go("/accuracy") },
     ];
@@ -57,12 +58,12 @@ export default function Palette({ onClose }: { onClose: () => void }) {
   return (
     <>
       <div className="scrim" onClick={onClose} />
-      <div className="palette" role="dialog" aria-modal="true" aria-label="Command palette" onKeyDown={key}>
+      <div className="palette" role="dialog" aria-modal="true" aria-label="Quick search" onKeyDown={key}>
         <input
           ref={input}
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="Type a theme or page…"
+          placeholder="Search a theme, or jump to a page…"
           role="combobox"
           aria-expanded="true"
           aria-controls="palette-list"

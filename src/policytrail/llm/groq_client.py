@@ -20,6 +20,18 @@ class LLMUnavailable(Exception):
     """No API key, or the call kept failing: callers fall back to their non-LLM path."""
 
 
+# model -> monotonic time until which it is rate-limited. Shared by every client in the process, so once
+# one call learns that the daily quota is spent, the other speeches' calls skip Groq at once instead of
+# each waiting through its own retries (measured before this: ~100 s to reach the quotes-only answer).
+_BLOCKED: dict[str, float] = {}
+DAILY_LIMIT_MARKERS = ("per day", "(tpd)", "(rpd)")
+
+
+def blocked_for(model: str, clock: Callable[[], float] = time.monotonic) -> float:
+    """Seconds left before ``model`` may be called again (0 when it is free)."""
+    return max(0.0, _BLOCKED.get(model, 0.0) - clock())
+
+
 @dataclass
 class Usage:
     requests: int = 0
@@ -41,6 +53,9 @@ class GroqClient:
     # injectable for tests: (model, messages, response_format, timeout) -> raw response object
     transport: Callable | None = None
     sleep: Callable[[float], None] = time.sleep
+    clock: Callable[[], float] = time.monotonic
+    # a 429 asking for a longer wait than this is not worth holding a user's request for
+    max_wait: float = 8.0
     _cache: dict[str, str] | None = None
 
     # ------------------------------------------------------------------ cache
@@ -73,9 +88,15 @@ class GroqClient:
         from groq import Groq
 
         client = Groq(api_key=self.api_key, timeout=self.timeout, max_retries=0)
+        extra = {}
+        if self.model.startswith("openai/gpt-oss"):
+            # Reasoning model: the summaries are short and fully grounded in a given quote, so long hidden
+            # reasoning only burns the free-tier token budget (measured: ~130k tokens, 190 rate-limit
+            # retries and ~52 s per theme at the default effort).
+            extra = {"reasoning_effort": "low", "include_reasoning": False}
         return client.chat.completions.create(
             model=self.model, messages=messages, temperature=self.temperature,
-            response_format={"type": "json_object"})
+            response_format={"type": "json_object"}, **extra)
 
     def chat_json(self, system: str, user: str, salt: str = "") -> dict:
         """Return the model's JSON object. Raises ``LLMUnavailable`` if it cannot be had.
@@ -90,6 +111,9 @@ class GroqClient:
         if cached is not None:
             self.usage.cache_hits += 1
             return json.loads(cached)
+        left = blocked_for(self.model, self.clock)
+        if left > 0:
+            raise LLMUnavailable(f"{self.model} is rate-limited for another {left:.0f} s")
 
         last: Exception | None = None
         for attempt in range(self.max_retries + 1):
@@ -113,7 +137,17 @@ class GroqClient:
                     wait = 0.0
                 elif status == 429:
                     headers = getattr(getattr(exc, "response", None), "headers", {}) or {}
-                    wait = float(headers.get("retry-after", 2 ** attempt))
+                    try:
+                        wait = float(headers.get("retry-after", 2 ** attempt))
+                    except (TypeError, ValueError):
+                        wait = 2.0 ** attempt
+                    daily = any(m in str(exc).lower() for m in DAILY_LIMIT_MARKERS)
+                    if daily or wait > self.max_wait:
+                        # quota spent: fail now so the caller shows the quotes-only answer, and tell
+                        # the other clients (a daily limit with no retry-after: back off 10 minutes)
+                        hold = wait if wait > self.max_wait or "retry-after" in headers else 600.0
+                        _BLOCKED[self.model] = self.clock() + hold
+                        break
                 elif status is None or status >= 500:
                     wait = 2.0 ** attempt
                 else:  # 4xx other than 429: retrying will not help

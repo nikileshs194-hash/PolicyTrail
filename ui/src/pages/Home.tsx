@@ -77,20 +77,19 @@ export default function Home() {
       if (reduced) return;
       gsap.from(".wordmark span", { yPercent: 105, duration: 1.4, ease: "expo.out", stagger: 0.035, delay: 0.1 });
       gsap.from(".hero-copy > *", { opacity: 0, y: 24, filter: "blur(6px)", duration: 1, ease: "expo.out", stagger: 0.12, delay: 0.45 });
-      gsap.from(".hero-search", { opacity: 0, y: 24, duration: 1, ease: "expo.out", delay: 0.8 });
-      gsap.from(plate.current, { scale: 0.94, opacity: 0, duration: 1.2, ease: "expo.out" });
-      gsap.to(plate.current, {
-        scale: 0.9, opacity: 0, borderRadius: 48, ease: "none",
-        scrollTrigger: { trigger: el, start: "2% top", end: "11% top", scrub: true },
-      });
-      gsap.to(wordmark.current, {
-        yPercent: -14, opacity: 0, ease: "none",
-        scrollTrigger: { trigger: el, start: "top top", end: "12% top", scrub: true },
-      });
-      gsap.to([heroCopy.current, ".hero-search"], {
-        opacity: 0, y: -40, ease: "none", pointerEvents: "none",
-        scrollTrigger: { trigger: el, start: "1% top", end: "9% top", scrub: true },
-      });
+      // entrances animate children / clip-path only, so they never fight the scroll tweens below
+      gsap.from(".hero-search > *", { opacity: 0, y: 24, duration: 1, ease: "expo.out", stagger: 0.08, delay: 0.8 });
+      gsap.fromTo(plate.current, { clipPath: "inset(6% 4% 6% 4% round 40px)" },
+        { clipPath: "inset(0% 0% 0% 0% round 28px)", duration: 1.3, ease: "expo.out", clearProps: "clipPath" });
+
+      // scroll tweens: explicit start AND end values, so scrolling back up always restores the full hero
+      const st = (start: string, end: string) => ({ trigger: el, start, end, scrub: true, invalidateOnRefresh: true });
+      gsap.fromTo(plate.current, { scale: 1, opacity: 1, borderRadius: 28 },
+        { scale: 0.9, opacity: 0, borderRadius: 48, ease: "none", immediateRender: false, scrollTrigger: st("2% top", "11% top") });
+      gsap.fromTo(wordmark.current, { yPercent: 0, opacity: 1 },
+        { yPercent: -14, opacity: 0, ease: "none", immediateRender: false, scrollTrigger: st("top top", "12% top") });
+      gsap.fromTo([heroCopy.current, ".hero-search"], { opacity: 1, y: 0, pointerEvents: "auto" },
+        { opacity: 0, y: -40, pointerEvents: "none", ease: "none", immediateRender: false, scrollTrigger: st("1% top", "9% top") });
     }, wrap);
 
     return () => {
@@ -232,10 +231,6 @@ export default function Home() {
           </Link>
         </div>
       </section>
-      <footer className="foot">
-        PolicyTrail reports only what the Union Budget speeches say, with the paragraph cited. It does not judge whether
-        an announcement was carried out or whether it worked.
-      </footer>
     </main>
   );
 }

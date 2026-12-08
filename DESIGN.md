@@ -49,9 +49,26 @@ self-hosted through `@fontsource`; no external font requests.
 - 3D is progressive: no WebGL or reduced motion shows the Blender still of the folder instead.
 - The speech number buttons appear only once the story starts, so they never sit on the wordmark.
 
+## Inner pages: the editorial system
+- **Masthead** on every inner page: a vermilion folio (01 Ask, 02 Atlas, 03 Evaluation, 404), an uppercase
+  kicker, a display title with one italic kumkum phrase, a lede, and an ink rule with a marigold lead.
+- **Speech strip** under every result: the six speeches on the marigold thread, a filled peacock bead with the
+  paragraph count for a mention, a hollow dashed bead for "No mention", a marigold dot for low confidence.
+  Each bead jumps to its card and moves focus to the card heading.
+- **Cards**: numbered statements (01, 02…), a provenance line on each ("The speech's own words" or
+  "Summary, AI-written and checked against the quote"), a marigold edge on low-confidence cards.
+- **Atlas**: live filter, sort (most speeches, most paragraphs, A to Z), sticky header and theme column, a
+  coverage column with six pips, an empty state that offers to search the typed text anyway.
+- **Evaluation**: headline stat band with 95% rails, confusion matrices (out-of-fold, and the live AI run),
+  guardrail tiles, numbered limits.
+- **Footer** on every page: what PolicyTrail does not do, links, and the live index version and summary mode.
+- Route changes rise in over 420 ms; the drawer carries a vermilion spine, the palette a marigold lead.
+
 ## UX flows
 1. Home: search (combobox of 30 themes), examples, scroll story through the six speeches.
-2. `/ask?q=…&m=extractive`: skeleton, then the timeline; filters, Why? disclosures, receipt, Markdown export, print.
+2. `/ask` with no query: masthead and an index of the 30 curated themes.
+   `/ask?q=…&m=extractive`: skeleton, then the result header, speech strip and timeline; filters, Why?
+   disclosures, amounts ledger, receipt, Markdown export, print.
 3. Citation drawer: Esc closes, focus is trapped and restored, previous/next paragraph, copy citation.
 4. Command palette: Ctrl or ⌘ K. Slash focuses search.
 5. Failure states: server down, cold start (after 6 s), 429 with Retry-After, 4xx, refused, not found.

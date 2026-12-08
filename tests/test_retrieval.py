@@ -107,6 +107,58 @@ def test_groq_cache_retry_and_usage(tmp_path):
     assert len(calls) == 2
 
 
+def test_groq_daily_limit_fails_fast_and_blocks_other_clients():
+    from policytrail.llm import groq_client
+
+    now = [1000.0]
+    calls = []
+
+    class TPD(Exception):
+        status_code = 429
+        response = types.SimpleNamespace(headers={"retry-after": "120"})
+
+        def __str__(self):
+            return "Rate limit reached for model on tokens per day (TPD): Limit 200000"
+
+    def transport(*a):
+        calls.append(1)
+        raise TPD()
+
+    waits = []
+    a = GroqClient("tpd-model", "k", transport=transport, sleep=waits.append, clock=lambda: now[0])
+    with pytest.raises(LLMUnavailable):
+        a.chat_json("s", "u")
+    assert len(calls) == 1 and waits == []  # no retries, no sleeping
+    b = GroqClient("tpd-model", "k", transport=transport, sleep=waits.append, clock=lambda: now[0])
+    with pytest.raises(LLMUnavailable, match="rate-limited"):
+        b.chat_json("s", "other")
+    assert len(calls) == 1  # second client never called Groq
+    now[0] += 121
+    with pytest.raises(LLMUnavailable):
+        b.chat_json("s", "other")
+    assert len(calls) == 2  # tried again after the hold
+    groq_client._BLOCKED.pop("tpd-model", None)
+
+
+def test_groq_long_retry_after_fails_fast():
+    from policytrail.llm import groq_client
+
+    class Slow(Exception):
+        status_code = 429
+        response = types.SimpleNamespace(headers={"retry-after": "45"})
+
+    n = []
+
+    def t(*a):
+        n.append(1)
+        raise Slow()
+
+    with pytest.raises(LLMUnavailable):
+        GroqClient("slow-model", "k", transport=t, sleep=lambda s: None).chat_json("s", "u")
+    assert len(n) == 1
+    groq_client._BLOCKED.pop("slow-model", None)
+
+
 def test_groq_without_key_raises():
     with pytest.raises(LLMUnavailable):
         GroqClient("m", "").chat_json("s", "u")

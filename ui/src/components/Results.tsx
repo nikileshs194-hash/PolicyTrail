@@ -3,6 +3,7 @@ import type { Item, SpeechResult, Timeline } from "../api";
 import { useApp } from "../ctx";
 import { fmtDate, SHORT } from "../lib";
 import { IconCheck, IconDash } from "./Icons";
+import { SpeechStrip } from "./Editorial";
 
 const conf = (c: string) => (c === "High" ? "High confidence" : c === "Medium" ? "Medium confidence" : "Low confidence, check the paragraph");
 
@@ -22,7 +23,8 @@ function Cite({ item, speechId }: { item: Item; speechId: string }) {
 
 function ItemView({ item, speechId }: { item: Item; speechId: string }) {
   return (
-    <li className="item">
+    <li className={`item ${item.source === "llm" ? "ai" : "quote"}`}>
+      <span className="src">{item.source === "llm" ? "Summary, AI-written and checked against the quote" : "The speech’s own words"}</span>
       <p className="statement">{item.statement}</p>
       {item.source === "llm" && item.quote && <blockquote>{item.quote}</blockquote>}
       <div className="row">
@@ -49,11 +51,11 @@ export function SpeechCard({ s, index }: { s: SpeechResult; index: number }) {
   const { openCitation } = useApp();
   const none = s.status === "no_mention";
   return (
-    <article className={`speech ${none ? "none" : ""}`} style={{ ["--i" as string]: index }} aria-labelledby={`sp-${s.speech_id}`}>
+    <article id={`card-${s.speech_id}`} className={`speech ${none ? "none" : ""} ${s.confidence === "Low" ? "low" : ""}`} style={{ ["--i" as string]: index }} aria-labelledby={`sp-${s.speech_id}`}>
       <span className="bead" aria-hidden="true" />
       <header>
         <div>
-          <h3 id={`sp-${s.speech_id}`}>{SHORT[s.speech_id] ?? s.label}</h3>
+          <h3 id={`sp-${s.speech_id}`} tabIndex={-1}>{SHORT[s.speech_id] ?? s.label}</h3>
           <span className="date">{s.date ? `Presented ${fmtDate(s.date)}` : s.label}</span>
         </div>
         <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
@@ -127,6 +129,7 @@ export function TimelineView({ t, one }: { t: Timeline; one?: boolean }) {
     <section aria-label={`Timeline for ${t.canonical_theme}`}>
       {!one && <h2 style={{ fontSize: "2rem", marginTop: 40 }}>{t.canonical_theme}</h2>}
       <p className="coverage">{t.coverage.line}</p>
+      <SpeechStrip speeches={t.speeches} />
       {t.expanded_terms.length > 0 && (
         <p className="terms" style={{ marginTop: 10 }}>
           <span>Also searched for:</span>
@@ -178,22 +181,22 @@ export function AmountsTable({ t }: { t: Timeline }) {
   return (
     <details className="receipt">
       <summary>Amounts stated in these paragraphs</summary>
-      <div style={{ overflowX: "auto", paddingBottom: 18 }}>
-        <table style={{ borderCollapse: "collapse", width: "100%", fontSize: "0.92rem" }}>
+      <div className="table-wrap">
+        <table className="ledger">
           <caption className="sr-only">Money and quantity figures quoted in the cited paragraphs</caption>
           <thead>
             <tr>
-              <th scope="col" style={{ textAlign: "left", padding: "6px 10px 6px 0" }}>Speech</th>
-              <th scope="col" style={{ textAlign: "left", padding: "6px 10px" }}>Amount as written</th>
-              <th scope="col" style={{ textAlign: "left", padding: "6px 0 6px 10px" }}>Paragraph</th>
+              <th scope="col">Speech</th>
+              <th scope="col" className="num">Amount as written</th>
+              <th scope="col">Paragraph</th>
             </tr>
           </thead>
           <tbody>
             {rows.slice(0, 60).map(({ s, it, a }, i) => (
               <tr key={i}>
-                <td style={{ padding: "6px 10px 6px 0" }}>{SHORT[s.speech_id]}</td>
-                <td style={{ padding: "6px 10px" }}>{a.text}</td>
-                <td style={{ padding: "6px 0 6px 10px" }}>
+                <td>{SHORT[s.speech_id]}</td>
+                <td className="num">{a.text}</td>
+                <td>
                   <button type="button" className="cite" onClick={() => openCitation({ speechId: s.speech_id, paraNo: it.para_no, quote: it.quote })}>
                     Para {it.para_no}
                   </button>

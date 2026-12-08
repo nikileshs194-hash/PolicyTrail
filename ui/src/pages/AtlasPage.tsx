@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { Masthead } from "../components/Editorial";
 import { Link, useNavigate } from "react-router-dom";
 import { api, type Atlas } from "../api";
 import { SHORT } from "../lib";
@@ -7,18 +8,36 @@ export default function AtlasPage() {
   const nav = useNavigate();
   const [atlas, setAtlas] = useState<Atlas | null>(null);
   const [err, setErr] = useState("");
+  const [q, setQ] = useState("");
+  const [sort, setSort] = useState<"az" | "cover" | "volume">("cover");
   useEffect(() => {
     document.title = "Theme atlas · PolicyTrail";
     api.atlas().then(setAtlas, (e) => setErr(e.message));
   }, []);
 
   const max = Math.max(1, ...(atlas?.themes ?? []).flatMap((t) => Object.values(t.cells).map((c) => c.paragraphs)));
+  const rows = useMemo(() => {
+    if (!atlas || atlas.error) return [];
+    const score = (t: (typeof atlas.themes)[number]) => {
+      const cells = Object.values(t.cells);
+      return {
+        cover: cells.filter((c) => c.status === "mention").length,
+        volume: cells.reduce((a, c) => a + (c.status === "mention" ? c.paragraphs : 0), 0),
+      };
+    };
+    const n = q.trim().toLowerCase();
+    return atlas.themes
+      .filter((t) => !n || t.theme.toLowerCase().includes(n))
+      .map((t) => ({ t, ...score(t) }))
+      .sort((a, b) =>
+        sort === "az" ? a.t.theme.localeCompare(b.t.theme)
+          : sort === "cover" ? b.cover - a.cover || b.volume - a.volume || a.t.theme.localeCompare(b.t.theme)
+            : b.volume - a.volume || a.t.theme.localeCompare(b.t.theme));
+  }, [atlas, q, sort]);
   return (
     <main id="main" className="page">
-      <div className="page-head">
-        <h1>Theme atlas</h1>
-        <p>Every theme against every speech. The number is how many paragraphs matched; a dash means the speech does not cover the theme. Select a cell to open that theme’s full timeline.</p>
-      </div>
+      <Masthead no="02" kicker="Theme atlas" title={<>Every theme, <em>every speech.</em></>}
+        lede="The number is how many paragraphs matched; a dash means the speech does not cover the theme. Select a cell or a theme to open its full timeline." />
       {err && <p role="alert" className="banner alert" style={{ marginTop: 28 }}>{err}</p>}
       {atlas?.error && (
         <p role="status" className="banner" style={{ marginTop: 28 }}>
@@ -28,6 +47,18 @@ export default function AtlasPage() {
       {!atlas && !err && <p className="note" style={{ marginTop: 28 }} role="status">Loading the atlas…</p>}
       {atlas && !atlas.error && (
         <>
+          <div className="atlas-tools no-print">
+            <label className="field">
+              <span className="sr-only">Filter themes</span>
+              <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Filter themes, e.g. rail" />
+            </label>
+            <div className="seg" role="radiogroup" aria-label="Sort themes">
+              {([["cover", "Most speeches"], ["volume", "Most paragraphs"], ["az", "A to Z"]] as const).map(([k, label]) => (
+                <button key={k} type="button" role="radio" aria-checked={sort === k} onClick={() => setSort(k)}>{label}</button>
+              ))}
+            </div>
+            <span className="note" role="status">{rows.length} of {atlas.themes.length} themes</span>
+          </div>
           <div className="heat">
             <table>
               <caption className="sr-only">Paragraphs matched per theme and speech</caption>
@@ -37,10 +68,11 @@ export default function AtlasPage() {
                   {atlas.speeches.map((s) => (
                     <th key={s.speech_id} scope="col">{SHORT[s.speech_id] ?? s.label}</th>
                   ))}
+                  <th scope="col" className="cov-h">Speeches</th>
                 </tr>
               </thead>
               <tbody>
-                {atlas.themes.map((t) => (
+                {rows.map(({ t, cover }) => (
                   <tr key={t.theme}>
                     <th scope="row" className="row">
                       <Link to={`/ask?q=${encodeURIComponent(t.theme)}`}>{t.theme}</Link>
@@ -62,8 +94,17 @@ export default function AtlasPage() {
                         </td>
                       );
                     })}
+                    <td className="cov">
+                      <span className="pips" aria-label={`${cover} of ${atlas.speeches.length} speeches`}>
+                        {atlas.speeches.map((s, i) => <i key={s.speech_id} className={i < cover ? "on" : ""} />)}
+                      </span>
+                      {cover}/{atlas.speeches.length}
+                    </td>
                   </tr>
                 ))}
+                {rows.length === 0 && (
+                  <tr><td colSpan={atlas.speeches.length + 2} className="note" style={{ padding: 18 }}>No theme matches “{q}”. <Link to={`/ask?q=${encodeURIComponent(q)}`}>Search the speeches for it anyway</Link>.</td></tr>
+                )}
               </tbody>
             </table>
           </div>

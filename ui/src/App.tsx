@@ -6,6 +6,8 @@ import Home from "./pages/Home";
 import Ask from "./pages/Ask";
 import AtlasPage from "./pages/AtlasPage";
 import Accuracy from "./pages/Accuracy";
+import SearchBox from "./components/SearchBox";
+import { Footer, Masthead } from "./components/Editorial";
 
 function NotFound() {
   useEffect(() => {
@@ -13,11 +15,15 @@ function NotFound() {
   }, []);
   return (
     <main id="main" className="page">
-      <div className="empty">
-        <h1 style={{ fontSize: "3rem" }}>That page is not in the speech.</h1>
-        <p>The address may be mistyped. Start again from the home page, or look up a theme.</p>
-        <p><Link className="btn" to="/">Back to the start</Link></p>
+      <Masthead no="404" kicker="Page not found" title={<>That page is not <em>in the speech.</em></>}
+        lede="The address may be mistyped or the link may be old. Look up a theme instead, or go back to the start." />
+      <div style={{ maxWidth: 720, marginTop: 36 }}>
+        <SearchBox id="q-404" />
       </div>
+      <p style={{ marginTop: 28, display: "flex", gap: 12, flexWrap: "wrap" }}>
+        <Link className="btn" to="/">Back to the start</Link>
+        <Link className="btn ghost" to="/atlas">Browse the theme atlas</Link>
+      </p>
     </main>
   );
 }
@@ -31,6 +37,22 @@ function ScrollReset() {
   return null;
 }
 
+function Page() {
+  const location = useLocation();
+  return (
+    <div key={location.pathname} className="route">
+      <Routes location={location}>
+        <Route path="/" element={<Home />} />
+        <Route path="/ask" element={<Ask />} />
+        <Route path="/atlas" element={<AtlasPage />} />
+        <Route path="/accuracy" element={<Accuracy />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+      <Footer />
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <AppProvider>
@@ -38,13 +60,7 @@ export default function App() {
       <div className="grain" aria-hidden="true" />
       <Nav />
       <ScrollReset />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/ask" element={<Ask />} />
-        <Route path="/atlas" element={<AtlasPage />} />
-        <Route path="/accuracy" element={<Accuracy />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
+      <Page />
     </AppProvider>
   );
 }

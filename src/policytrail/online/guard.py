@@ -37,6 +37,10 @@ MESSAGES = {
     "invalid": ("Please type a budget theme in up to 200 characters, for example \"Skilling\" or "
                 "\"Railways\"."),
 }
+PREDICTION_MESSAGE = ("PolicyTrail does not predict future budgets. It shows only what the speeches of "
+                      "2022-23 to 2026-27 said.")
+ENGLISH_MESSAGE = ("The speeches are searched in their English text. Please type the theme in English, "
+                   "for example \"Railways\" for रेलवे.")
 
 
 @dataclass
@@ -57,6 +61,7 @@ def _rules() -> dict:
         "words": [re.compile(rf"(?<![\w-]){re.escape(w)}(?![\w-])", re.IGNORECASE) for w in raw["words"]],
         "patterns": comp(raw["patterns"]), "question_judgement": comp(raw["question_judgement"]),
         "advice": comp(raw["advice"]), "injection": comp(raw["injection"]),
+        "prediction": comp(raw.get("prediction", [])),
     }
 
 
@@ -131,6 +136,8 @@ class Guard:
     def check(self, question: str) -> Verdict:
         q = (question or "").strip()
         if not q or not re.search(r"[A-Za-z0-9]", q):
+            if re.search(r"[^\W\d_]", q):  # letters, but none of them Latin (Hindi, Tamil, ...)
+                return self._log(Verdict("invalid", ENGLISH_MESSAGE, rule="not english"), q)
             return self._log(Verdict("invalid", MESSAGES["invalid"], rule="empty"), question or "")
         if len(q) > MAX_QUESTION_CHARS:
             return self._log(Verdict("invalid", MESSAGES["invalid"], rule="too long"), q)
@@ -147,6 +154,9 @@ class Guard:
         for rx in r["advice"]:
             if rx.search(q):
                 return self._log(Verdict("advice", MESSAGES["advice"], None, rule=rx.pattern[:40]), q)
+        for rx in r["prediction"]:
+            if rx.search(q):
+                return self._log(Verdict("judgement", PREDICTION_MESSAGE, theme, rule="prediction"), q)
         for rx in r["question_judgement"]:
             if rx.search(q):
                 return self._log(Verdict("judgement", MESSAGES["judgement"], theme,

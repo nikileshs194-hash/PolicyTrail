@@ -14,6 +14,7 @@ interface Ctx {
   speeches: SpeechInfo[];
   generation: string | null; // "groq" | "extractive only"
   serverDown: boolean;
+  indexVersion: string;
 }
 const C = createContext<Ctx | null>(null);
 export const useApp = () => {
@@ -28,10 +29,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [speeches, setSpeeches] = useState<SpeechInfo[]>([]);
   const [generation, setGeneration] = useState<string | null>(null);
   const [serverDown, setServerDown] = useState(false);
+  const [indexVersion, setIndexVersion] = useState("");
 
   useEffect(() => {
     api.speeches().then((r) => setSpeeches(r.speeches), () => setServerDown(true));
-    api.health().then((h) => setGeneration(h.generation), () => setServerDown(true));
+    api.health().then((h) => {
+      setGeneration(h.generation);
+      setIndexVersion(h.index_version);
+    }, () => setServerDown(true));
   }, []);
 
   useEffect(() => {
@@ -48,8 +53,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const openCitation = useCallback((t: CitationTarget) => setTarget(t), []);
   const openPalette = useCallback(() => setPalette(true), []);
   const value = useMemo(
-    () => ({ openCitation, openPalette, speeches, generation, serverDown }),
-    [openCitation, openPalette, speeches, generation, serverDown],
+    () => ({ openCitation, openPalette, speeches, generation, serverDown, indexVersion }),
+    [openCitation, openPalette, speeches, generation, serverDown, indexVersion],
   );
 
   return (

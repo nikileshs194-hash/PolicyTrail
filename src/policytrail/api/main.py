@@ -67,7 +67,8 @@ def create_app(service: TimelineService, limiter=None, data_dir: Path = DATA_DIR
     def evaluation() -> dict:
         """Last measured accuracy and guardrail results, read from eval/results/*.json (never invented)."""
         out: dict = {"index_version": service.handle.version}
-        for key, name in (("retrieval", "retrieval.json"), ("guardrails", "guardrails.json")):
+        for key, name in (("retrieval", "retrieval.json"), ("guardrails", "guardrails.json"),
+                          ("live_llm", "live_llm.json")):
             f = ROOT / "eval" / "results" / name
             out[key] = json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
         return out

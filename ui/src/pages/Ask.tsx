@@ -5,7 +5,8 @@ import SearchBox, { MAX_LEN } from "../components/SearchBox";
 import { CompareTable, TimelineView } from "../components/Results";
 import { useApp } from "../ctx";
 import { download, SHORT, slug, timelineMarkdown } from "../lib";
-import { IconCopy, IconDownload, IconLink, IconPrint } from "../components/Icons";
+import { IconArrow, IconCopy, IconDownload, IconLink, IconPrint } from "../components/Icons";
+import { Masthead } from "../components/Editorial";
 
 type State =
   | { k: "idle" }
@@ -23,6 +24,10 @@ export default function Ask() {
   const [state, setState] = useState<State>({ k: "idle" });
   const [copied, setCopied] = useState("");
   const [tick, setTick] = useState(0);
+  const [themes, setThemes] = useState<string[]>([]);
+  useEffect(() => {
+    if (!raw) api.themes().then((r) => setThemes(r.themes.map((t) => t.name)), () => setThemes([]));
+  }, [raw]);
   const head = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -56,7 +61,7 @@ export default function Ask() {
   }, [raw, extractive, tick]);
 
   useEffect(() => {
-    document.title = raw ? `${raw} · PolicyTrail` : "Ask · PolicyTrail";
+    document.title = raw ? `${raw} · PolicyTrail` : "Search themes · PolicyTrail";
     return () => {
       document.title = "PolicyTrail";
     };
@@ -84,9 +89,18 @@ export default function Ask() {
       <div className="ask-head">
         <SearchBox initial={raw} id="q-ask" showExamples={state.k === "idle"} />
         {state.k === "done" && answer && answer.status !== "paragraph" && answer.status !== "refused" && answer.status !== "not_found" && (
-          <h1 ref={head} tabIndex={-1} style={{ fontSize: "clamp(2rem, 4.4vw, 3.6rem)", outline: "none" }}>
-            {answer.plan && answer.plan.mode !== "single" ? answer.plan.themes.join(" and ") : timelines[0]?.canonical_theme ?? raw}
-          </h1>
+          <div className="result-head">
+            <p className="eyebrow">
+              <span className="folio" aria-hidden="true">{answer.plan && answer.plan.mode !== "single" ? answer.plan.themes.length : 1}</span>
+              {answer.plan && answer.plan.mode === "compare" ? "Comparison across six speeches" : answer.plan && answer.plan.mode !== "single" ? "Combined trail across six speeches" : "Theme trail across six speeches"}
+            </p>
+            <h1 ref={head} tabIndex={-1}>
+              {answer.plan && answer.plan.mode !== "single" ? answer.plan.themes.join(" and ") : timelines[0]?.canonical_theme ?? raw}
+            </h1>
+            {timelines[0] && timelines[0].canonical_theme.toLowerCase() !== raw.toLowerCase() && (!answer.plan || answer.plan.mode === "single") && (
+              <p className="note">Read “{raw}” as the theme “{timelines[0].canonical_theme}”.</p>
+            )}
+          </div>
         )}
       </div>
 
@@ -96,11 +110,27 @@ export default function Ask() {
       </div>
 
       {state.k === "idle" && (
-        <div className="empty">
-          <h2>Pick a theme to trace.</h2>
-          <p>Try “Artificial Intelligence”, or a short question such as “What did the budgets say about railways?”. Every result links back to the paragraph it came from.</p>
-          <p className="note">Not sure where to start? <Link to="/atlas">Browse the theme atlas</Link>.</p>
-        </div>
+        <>
+          <Masthead no="01" kicker="Search themes" title={<>Pick a theme <em>to trace.</em></>}
+            lede="Type a theme, or a short question such as “What did the budgets say about railways?”. You get one card per speech, a citation on every line, and an explicit “No mention” where a speech is silent." />
+          {themes.length > 0 && (
+            <section className="theme-index" aria-labelledby="ti">
+              <h2 id="ti">Themes with a curated word list</h2>
+              <ul>
+                {themes.map((t, i) => (
+                  <li key={t} style={{ ["--i" as string]: i }}>
+                    <Link to={`/ask?q=${encodeURIComponent(t)}${extractive ? "&m=extractive" : ""}`}>
+                      <span className="n">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="t">{t}</span>
+                      <IconArrow />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <p className="note">Any other theme works too; these just have hand-checked synonyms. <Link to="/atlas">See all of them against all six speeches</Link>.</p>
+            </section>
+          )}
+        </>
       )}
 
       {state.k === "loading" && (

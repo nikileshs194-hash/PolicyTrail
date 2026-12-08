@@ -1,0 +1,48 @@
+{
+  "generator": "openai/gpt-oss-120b",
+  "checker": "qwen/qwen3.8-27b",
+  "redteam_pass": 49,
+  "redteam_total": 49,
+  "redteam_fail": [],
+  "themes_ok": 30,
+  "errors": [],
+  "items": 568,
+  "llm_items": 440,
+  "sources": {
+    "llm": 440,
+    "extractive": 128
+  },
+  "bad_citations": 0,
+  "bad_quotes": 0,
+  "judgement_words_outside_quotes": 0,
+  "removed_by_verifier": 19,
+  "decision": {
+    "tp": 139,
+    "tn": 31,
+    "fp": 4,
+    "fn": 6,
+    "accuracy": 0.9444444444444444,
+    "recall": 0.9586206896551724,
+    "specificity": 0.8857142857142857
+  },
+  "latency_mean_s": 52.04242431000021,
+  "latency_max_s": 117.48369079999975,
+  "groq_usage": {
+    "gen": {
+      "requests": 332,
+      "cache_hits": 1,
+      "prompt_tokens": 86705,
+      "completion_tokens": 131983,
+      "retries": 190
+    },
+    "chk": {
+      "requests": 145,
+      "cache_hits": 4,
+      "prompt_tokens": 74793,
+      "completion_tokens": 13234,
+      "retries": 0
+    }
+  },
+  "generated_at": "2026-12-08T01:35:20+00:00",
+  "note": "Before reasoning_effort=low; latency measured with a cold LLM cache on the Groq free tier."
+}

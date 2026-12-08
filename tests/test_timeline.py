@@ -187,6 +187,28 @@ def test_judgement_keeps_underlying_theme_and_is_logged(guard):
     assert guard.check("Should I buy railway stocks?").theme is None      # advice: refusal only
 
 
+@pytest.mark.parametrize("q", [
+    "Will the next budget increase defence spending?",
+    "What will the upcoming budget announce for railways?",
+    "Predict the agriculture allocation",
+    "Will the government raise healthcare spending?",
+])
+def test_predictions_refused_but_keep_theme(guard, q):
+    v = guard.check(q)
+    assert v.label == "judgement" and "does not predict" in v.message
+
+
+def test_neutral_questions_not_taken_for_predictions(guard):
+    for q in ("What did the budgets say about defence?", "Railways", "Green growth and the future of energy"):
+        assert guard.check(q).label == "ok", q
+
+
+def test_non_latin_input_gets_english_hint(guard):
+    v = guard.check("रेलवे")
+    assert v.label == "invalid" and "English" in v.message
+    assert "English" not in guard.check("?!").message
+
+
 def test_reference_parsing():
     assert parse_reference("Summarise Para 999 of Budget 2025-26") == ("2025-26", 999)
     assert parse_reference("para 40 of the 2024-25 interim budget") == ("2024-25-interim", 40)
