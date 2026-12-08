@@ -1773,6 +1773,12 @@ details.why[open] summary::before {
   border: 1px solid var(--ink);
   background: var(--card);
   color: var(--ink);
+  font-family: var(--font-ui);
+}
+.field input::placeholder {
+  color: var(--ink-3);
+  font-family: var(--font-read);
+  font-style: italic;
 }
 .field input:focus-visible {
   outline: 2.5px solid var(--focus);

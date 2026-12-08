@@ -50,7 +50,7 @@ export default function AtlasPage() {
           <div className="atlas-tools no-print">
             <label className="field">
               <span className="sr-only">Filter themes</span>
-              <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Filter themes, e.g. rail" />
+              <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Filter themes" />
             </label>
             <div className="seg" role="radiogroup" aria-label="Sort themes">
               {([["cover", "Most speeches"], ["volume", "Most paragraphs"], ["az", "A to Z"]] as const).map(([k, label]) => (
