@@ -55,7 +55,8 @@ def build_parser() -> argparse.ArgumentParser:
     srv = sub.add_parser("serve", help="Start the API server (Phase 5)")
     srv.add_argument("--host", default=os.environ.get("POLICYTRAIL_HOST", "127.0.0.1"))
     srv.add_argument("--port", type=int, default=int(os.environ.get("PORT", "8000")))  # Render sets PORT
-    srv.add_argument("--no-llm", action="store_true", help="quotes-only: never call Groq")
+    srv.add_argument("--no-llm", action="store_true", help="quotes-only: never call Groq",
+                     default=os.environ.get("POLICYTRAIL_NO_LLM", "") == "1")
 
     ev = sub.add_parser("eval-retrieval",
                         help="Calibrate the relevance gate and measure retrieval on the gold set (Phase 4)")

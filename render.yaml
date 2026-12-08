@@ -6,6 +6,8 @@ services:
     healthCheckPath: /api/health
     autoDeploy: true
     envVars:
+      - key: POLICYTRAIL_NO_LLM
+        value: "1"          # quotes-only: fast answers on the free CPU; set to 0 to use Groq summaries
       - key: GROQ_API_KEY
         sync: false        # paste your key in the Render dashboard; never commit it
       - key: POLICYTRAIL_LLM_GENERATE
