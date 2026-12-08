@@ -7,6 +7,8 @@ layers of Phase 6 plugged in through ``guard`` / ``verifier`` / ``audit`` when t
 
 from __future__ import annotations
 
+import json
+import os
 import threading
 import time
 from collections import OrderedDict
@@ -16,8 +18,8 @@ from dataclasses import asdict
 from ..index.loader import IndexHandle
 from ..ingest.schemes import SchemeGraph, build_graph
 from ..llm.groq_client import GroqClient
-from ..settings import Settings
-from .expand import ExpandedTheme, expand_theme, load_themes
+from ..settings import DATA_DIR, Settings
+from .expand import ExpandedTheme, expand_theme, load_themes, norm
 from .generate import SpeechGeneration, generate_speech
 from .planner import Plan, make_plan
 from .provenance import make_receipt
@@ -26,6 +28,7 @@ from .search import RetrievalEngine, SpeechResult, ThemeResult
 DISCLAIMER = ("PolicyTrail reports only what the Union Budget speeches say, with the paragraph cited. "
               "It does not judge whether an announcement was carried out or whether it worked.")
 CACHE_SIZE = 256
+PREWARM_FILE = DATA_DIR / "cache" / "prewarmed.json"   # answers computed ahead of time (scripts/prewarm.py)
 
 
 def _amounts(p: dict) -> list[dict]:
@@ -52,6 +55,27 @@ class TimelineService:
         self._by_id = {p["id"]: p for p in self.handle.paragraphs}
         self._cache: OrderedDict[tuple, dict] = OrderedDict()
         self._lock = threading.Lock()
+        # On a weak host (Render free tier) live AI summaries take minutes, so "auto" falls back to
+        # quotes-only for themes that have no precomputed answer.
+        self._prefer_fast = os.environ.get("POLICYTRAIL_PREFER_FAST", "1" if "PORT" in os.environ else "") == "1"
+        self._prewarmed: dict[tuple[str, str], dict] = {}
+        self._load_prewarmed()
+
+    def _load_prewarmed(self) -> None:
+        if not PREWARM_FILE.exists():
+            return
+        try:
+            entries = json.loads(PREWARM_FILE.read_text(encoding="utf-8"))["entries"]
+        except (OSError, ValueError, KeyError):
+            return
+        for e in entries:
+            if e.get("index_version") == self.handle.version:  # never serve answers from an older index
+                self._prewarmed[(e["canonical"], e["mode"])] = e["value"]
+
+    def _prewarmed_hit(self, theme: str, mode_key: str) -> dict | None:
+        entry = self.themes.get(norm(theme))
+        hit = self._prewarmed.get((entry.name, mode_key)) if entry else None
+        return {**hit, "cached": True, "prewarmed": True} if hit is not None else None
 
     # ------------------------------------------------------------- lookups
     def paragraph(self, speech_id: str, para_no: int) -> dict | None:
@@ -77,6 +101,8 @@ class TimelineService:
             plan = make_plan(question, None)
             extractive = mode == "extractive" or self.gen_client is None
             for t in plan.themes:
+                if self._prewarmed_hit(t, "extractive") or self._prewarmed_hit(t, "llm"):
+                    continue
                 ex = expand_theme(t, self.themes, None)
                 if (self.handle.version, ex.canonical, tuple(ex.terms),
                         "extractive" if extractive else "llm") not in self._cache:
@@ -115,7 +141,18 @@ class TimelineService:
 
     def theme_timeline(self, theme: str, mode: str = "auto") -> dict:
         extractive = mode == "extractive" or self.gen_client is None
-        ex = self._expand(theme)
+        degraded = False
+        if not extractive:
+            hit = self._prewarmed_hit(theme, "llm")
+            if hit is not None:
+                return hit
+            if mode == "auto" and self._prefer_fast:
+                extractive, degraded = True, True
+        if extractive:
+            hit = self._prewarmed_hit(theme, "extractive")
+            if hit is not None:
+                return hit
+        ex = expand_theme(theme, self.themes, None) if degraded else self._expand(theme)
         key = (self.handle.version, ex.canonical, tuple(ex.terms), "extractive" if extractive else "llm")
         with self._lock:
             hit = self._cache.get(key)
