@@ -494,43 +494,170 @@ Machine-readable form (JSON) is also produced for the UI:
 12. SYSTEM DESIGN - HOW THE PROBLEM WILL BE SOLVED
 ================================================================================
 
-  [Speech PDFs]
-       |
-       v
-  (1) INGESTION -------- PDF -> clean numbered paragraphs + metadata
-       |
-       v
-  (2) INDEXING --------- BM25 keyword index + embedding vector index
-       |
-  User theme
-       |
-       v
-  (3) QUERY GUARD ------ judgement-seeking question? -> polite refusal
-       |
-       v
-  (4) QUERY EXPANSION -- theme -> related terms, scheme names, abbreviations
-       |
-       v
-  (5) PER-SPEECH HYBRID RETRIEVAL (repeated for each of the 6 speeches)
-         BM25 results + vector results -> Reciprocal Rank Fusion
-       |
-       v
-  (6) RE-RANKING ------- cross-encoder score for each candidate
-       |
-       v
-  (7) RELEVANCE GATE --- score >= threshold (+ LLM yes/no for borderline)
-       |                  no paragraph passes -> "No mention" for that speech
-       v
-  (8) GENERATION ------- LLM writes neutral points, quote-first, with
-       |                  [Speech, Para N] citations, from retrieved text only
-       v
-  (9) VERIFICATION ----- claim check vs cited paragraph; citation check;
-       |                  judgement-word filter; neutrality check
-       v
-  (10) CROSS-YEAR LINKING - same scheme across speeches -> factual tags
-       |
-       v
-  (11) USER INTERFACE --- timeline, heatmap, citation viewer, compare, export
+PolicyTrail is a Retrieval-Augmented Generation (RAG) system with two
+pipelines:
+
+  * OFFLINE (indexing) pipeline - runs once per speech, and again only when a
+    speech PDF changes. Turns PDFs into chunks, embeddings and indexes.
+  * ONLINE (query) pipeline - runs for every user question. Retrieves chunks,
+    decides "mentioned / no mention" per speech, generates a cited answer and
+    verifies it.
+
+12.1 ARCHITECTURE OVERVIEW
+
+  +---------------------------------------------------------------------------+
+  |                    OFFLINE PIPELINE (indexing, run once)                  |
+  |                                                                           |
+  |  [6 Speech PDFs] -> (1) LOAD & PARSE -> (2) CLEAN -> (3) CHUNK            |
+  |   + manifest          PyMuPDF, text     headers,     structure-aware,     |
+  |   (URL, checksum)     + bold/page info  footers,     1 chunk = 1 numbered |
+  |                                         hyphens      paragraph            |
+  |                                                          |                |
+  |        (6) INDEX  <-  (5) EMBED  <-  (4) CONTEXTUALISE  <-+                |
+  |        BM25 (per      bge-small-en   prefix: speech | Part |              |
+  |        speech) +      -v1.5, 384-d,  section | Para N                     |
+  |        Qdrant vector  cached by hash                                      |
+  |        store (cosine)                                                     |
+  |              |                                                            |
+  |              +--> paragraphs.jsonl (chunk store + metadata)               |
+  |              +--> scheme graph + amounts (extracted from chunks)          |
+  +---------------------------------------------------------------------------+
+                                     |
+                                     | indexes loaded at server start
+                                     v
+  +---------------------------------------------------------------------------+
+  |                    ONLINE PIPELINE (per question)                         |
+  |                                                                           |
+  |  User question                                                            |
+  |       |                                                                   |
+  |       v                                                                   |
+  |  (7)  QUERY GUARD (Layer 1) - injection / advice / judgement /            |
+  |       |                       prediction / out-of-dataset -> refusal      |
+  |       v                                                                   |
+  |  (8)  QUERY PLANNING + EXPANSION - split "A vs B", "A in B", filters;     |
+  |       |   theme dictionary (30 themes) + LLM -> related terms             |
+  |       v                                                                   |
+  |  (9)  PER-SPEECH HYBRID RETRIEVAL  (x 6 speeches, in parallel)            |
+  |       |   BM25 top-30 + vector top-30 -> Reciprocal Rank Fusion (k=60)    |
+  |       v                                                                   |
+  |  (10) RE-RANKING - cross-encoder (ms-marco-MiniLM-L-6-v2), top 12         |
+  |       v                                                                   |
+  |  (11) RELEVANCE GATE - calibrated threshold (6.43) + LLM yes/no for the   |
+  |       |   borderline band -> "Mentioned" (max 8 chunks) or "No mention"   |
+  |       |   + confidence (High / Medium / Low) + closest chunks for "Why?"  |
+  |       v                                                                   |
+  |  (12) AUGMENT - build one short prompt per speech: only that speech's     |
+  |       |   gated chunks, inside delimiters, with their paragraph numbers   |
+  |       v                                                                   |
+  |  (13) GENERATION - LLM (temperature 0, JSON output): quote first, then a  |
+  |       |   neutral statement, each with [Speech, Para N]                   |
+  |       |   (extractive fallback if the LLM is unavailable)                 |
+  |       v                                                                   |
+  |  (14) VERIFICATION - quote must appear in the cited chunk; citation must  |
+  |       |   be a retrieved chunk; numbers must match; Layer 2 word filter;  |
+  |       |   Layer 3 claim / neutrality check by a second LLM                |
+  |       v                                                                   |
+  |  (15) ASSEMBLE - every speech in order, "No mention" cards, cross-year    |
+  |       |   scheme tags, coverage summary, disclaimer; result cached        |
+  |       v                                                                   |
+  |  (16) USER INTERFACE - timeline, atlas heatmap, citation viewer,          |
+  |           compare, export  (FastAPI backend + React frontend)             |
+  +---------------------------------------------------------------------------+
+
+12.2 CHUNKING STRATEGY
+
+  Method: STRUCTURE-AWARE (document-structure) CHUNKING - one chunk per
+  numbered speech paragraph - followed by CONTEXTUAL CHUNK HEADERS.
+  It is not fixed-size (token-count) chunking, not sliding-window chunking
+  and not embedding-based semantic chunking.
+
+  How the chunker works (a single-pass, rule-based state machine over the
+  cleaned lines of one speech):
+
+    Step  Rule
+    ----  -------------------------------------------------------------------
+    1     Skip everything before paragraph 1 (cover page, contents, title
+          block, "Hon'ble Speaker Sir" salutation).
+    2     Start a new chunk at a line whose bold lead is "N." where N is the
+          previous paragraph number + 1 (a small gap is accepted with a
+          warning).
+    3     Numbered or lettered list items inside a paragraph ("1)", "a)",
+          or "3." that is not the next number) stay inside the parent chunk
+          (edge case E11).
+    4     A paragraph that runs across a page break stays one chunk;
+          page_start and page_end are both kept (edge case E10).
+    5     A short bold line followed by a paragraph start is a section
+          heading; it is attached to every following chunk as metadata.
+    6     "PART A" / "PART B" lines switch the Part attached to each chunk.
+    7     The first annexure marker ends the speech; annexure tables are not
+          chunked (FR1.6).
+    8     Validation: the last chunk number must match the last printed
+          paragraph number of the speech (within a tolerance), and gaps or
+          repeats are reported. A speech that fails is not published.
+
+  Contextual chunk header (feature A2): before embedding, each chunk is
+  prefixed with its context, so a short paragraph still carries its topic:
+
+    Budget 2025-26 | Part A | Agriculture | Para 63 | <paragraph text>
+
+  The BM25 index uses the section heading + paragraph text. The original,
+  unprefixed text is what the user sees and what quotes are checked against.
+
+  Chunk record (stored in paragraphs.jsonl; see 7.4):
+    id (2025-26_p063), speech_id, label, date, order, para_no, part,
+    section, text, context_text, text_hash, page_start, page_end,
+    prev_id / next_id (neighbouring chunks), amounts.
+
+  Result: about 900 chunks across the six speeches (97 to 177 per speech).
+
+  Why this chunking method:
+    * The citation unit IS the chunk. Guardrail G1 needs [Speech, Para N];
+      a fixed-size chunk could split a paragraph or merge two, and the
+      citation would then be wrong or ambiguous.
+    * Budget paragraphs are already self-contained announcements of a
+      suitable size for the embedding model (most are well under its
+      512-token limit), so no further splitting is needed.
+    * Per-speech retrieval (G2) needs every chunk to belong to exactly one
+      speech; paragraph chunks guarantee this.
+    * The contextual header fixes the known weakness of small chunks
+      (missing topic words) - see F10.
+    * prev_id / next_id let the citation viewer open neighbouring
+      paragraphs (window retrieval) without making chunks larger.
+
+12.3 EMBEDDING AND INDEXING
+
+  Component       Choice                              Notes
+  --------------  ----------------------------------  ------------------------
+  Embedding model BAAI/bge-small-en-v1.5 (384-d)       runs locally (fastembed)
+  Vector store    Qdrant (embedded), cosine distance  one collection, filtered
+                                                      by speech_id
+  Keyword index   BM25, one index per speech          tokeniser keeps
+                                                      abbreviations (PMKVY,
+                                                      ITI, 5G) as one token
+  Embedding cache SHA-256 of (model + context text)   an unchanged chunk is
+                                                      never embedded twice
+  Index versions  versioned folders, last 3 kept      a failed rebuild never
+                                                      replaces a working index
+
+12.4 RETRIEVAL, AUGMENTATION AND GENERATION (the R, A and G of RAG)
+
+  RETRIEVE  For each speech separately: BM25 and vector search over that
+            speech's chunks using the expanded terms, merged with RRF, then
+            re-scored by the cross-encoder. A literal-term bonus favours
+            chunks that actually name a theme term. The relevance gate turns
+            the scores into "Mentioned" or "No mention" for that speech.
+
+  AUGMENT   Only the gated chunks of ONE speech go into each prompt (short
+            prompts, see F15), wrapped in delimiters and marked as data, with
+            their paragraph numbers. The LLM never sees chunks it may not
+            cite and never sees other speeches in the same call.
+
+  GENERATE  The generator LLM returns JSON items {para_no, quote,
+            statement}. Every item is checked against its chunk before it
+            is shown; anything unsupported is removed and logged. If the LLM
+            is unavailable or rate-limited, an extractive fallback shows the
+            matching sentences directly from the chunks, so the timeline is
+            always produced.
 
 WHY PER-SPEECH RETRIEVAL MATTERS
   Basic RAG takes the top-k paragraphs from the whole collection. If one
@@ -1134,6 +1261,9 @@ STRETCH is added if time allows.
   Faithfulness       How well the answer sticks to the source text.
   Ablation study     Testing the system with layers removed one by one to show
                      how much each layer helps.
+  Chunking           Splitting a document into the units that are indexed
+                     and retrieved. PolicyTrail uses structure-aware
+                     chunking: one chunk per numbered speech paragraph.
   Contextual chunk   A paragraph stored together with its year, Part and
                      section heading so that short paragraphs can be found.
   Knowledge graph    A network of schemes, sectors and speech paragraphs
