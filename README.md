@@ -34,3 +34,10 @@ ruff check .
    For AI-written summaries set `POLICYTRAIL_NO_LLM=0` and add `GROQ_API_KEY` (slower; limited by Groq's free quota).
 4. `POLICYTRAIL_LAZY_MODELS=1` keeps one model in memory at a time (measured peak 322 MB of the free plan's 512 MB).
 5. Health check: `/api/health`. The free plan sleeps when idle; the first search after a pause is slower.
+
+## Deploy on Hugging Face Spaces (free, recommended)
+
+The `deploy/huggingface/` folder holds the two files a Space needs (`Dockerfile`, `README.md`). The Dockerfile clones this
+repository at build time, installs the packages and downloads the models. A free CPU Space has 2 vCPU and 16 GB of memory.
+Tested locally: first search about 4.6 s, repeat searches instant. Add `GROQ_API_KEY` under the Space's Settings > Secrets
+for AI-written summaries; without it the app runs in quotes-only mode.
