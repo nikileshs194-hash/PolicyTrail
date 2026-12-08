@@ -19,7 +19,7 @@ from ..index.loader import IndexHandle
 from ..ingest.schemes import SchemeGraph, build_graph
 from ..llm.groq_client import GroqClient
 from ..settings import DATA_DIR, Settings
-from .expand import ExpandedTheme, expand_theme, load_themes, norm
+from .expand import ExpandedTheme, expand_theme, load_themes, lookup
 from .generate import SpeechGeneration, generate_speech
 from .planner import Plan, make_plan
 from .provenance import make_receipt
@@ -58,6 +58,7 @@ class TimelineService:
         # On a weak host (Render free tier) live AI summaries take minutes, so "auto" falls back to
         # quotes-only for themes that have no precomputed answer.
         self._prefer_fast = os.environ.get("POLICYTRAIL_PREFER_FAST", "1" if "PORT" in os.environ else "") == "1"
+        self._quick = type(engine.reranker).__name__ == "QuickScorer"
         self._prewarmed: dict[tuple[str, str], dict] = {}
         self._load_prewarmed()
 
@@ -73,7 +74,7 @@ class TimelineService:
                 self._prewarmed[(e["canonical"], e["mode"])] = e["value"]
 
     def _prewarmed_hit(self, theme: str, mode_key: str) -> dict | None:
-        entry = self.themes.get(norm(theme))
+        entry = lookup(self.themes, theme)
         hit = self._prewarmed.get((entry.name, mode_key)) if entry else None
         return {**hit, "cached": True, "prewarmed": True} if hit is not None else None
 
@@ -182,7 +183,9 @@ class TimelineService:
             "expanded_terms": ex.terms, "expansion_source": ex.source,
             "coverage": {"speeches": len(speeches), "with_mentions": with_mentions,
                          "line": f"Searched all {len(speeches)} speeches: {with_mentions} mention "
-                                 f"this theme, {len(speeches) - with_mentions} do not."},
+                                 f"this theme, {len(speeches) - with_mentions} do not."
+                                 + (" Quick mode on this host: a speech counts only when a paragraph "
+                                    "literally names the theme." if self._quick else "")},
             "speeches": speeches, "disclaimer": DISCLAIMER, "index_version": self.handle.version,
             "receipt": make_receipt(self.cfg, self.handle.meta, mode_used, result.threshold,
                                     result.band_lo),

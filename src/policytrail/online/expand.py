@@ -36,6 +36,23 @@ def norm(text: str) -> str:
     return re.sub(r"\s+", " ", text.strip().lower())
 
 
+def lookup(themes: dict, theme: str):
+    """Curated entry for a theme, also matching a simple plural / singular spelling."""
+    key = norm(theme)
+    for k in (key, key[:-1] if key.endswith("s") else key + "s"):
+        if k in themes:
+            return themes[k]
+    return None
+
+
+def _variants(theme: str) -> list[str]:
+    """Plural / singular form of a one-word theme (a whole-word match would miss it)."""
+    w = theme.strip()
+    if len(w) >= 5 and w.isalpha():
+        return [w[:-1] if w.lower().endswith("s") else w + "s"]
+    return []
+
+
 @dataclass
 class ThemeEntry:
     name: str
@@ -98,9 +115,9 @@ def expand_theme(
     if not theme:
         raise ValueError("theme is empty")
     themes = load_themes() if themes is None else themes
-    entry = themes.get(norm(theme))
+    entry = lookup(themes, theme)
     extra = llm_terms(client, entry.name if entry else theme)
-    base = [theme] + (entry.terms if entry else [])
+    base = [theme] + (entry.terms if entry else _variants(theme))
     terms = _clean_terms(base + extra)
     if entry and extra:
         source = "dictionary+llm"

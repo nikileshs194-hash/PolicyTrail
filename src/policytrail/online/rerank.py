@@ -58,6 +58,28 @@ class CrossEncoderReranker:
         return [float(s) for s in self._model.rerank(query, documents, batch_size=self._batch)]
 
 
+class QuickScorer:
+    """Stand-in for the cross-encoder on very weak hosts (Render free tier: 0.1 CPU, where the real
+    re-ranker needs minutes per search). It scores a candidate by its search rank only; the gate then
+    adds the literal-term bonus, so a speech counts as a mention only when a retrieved paragraph
+    literally names a theme term. Conservative, instant, and labelled as quick mode in the answer."""
+
+    model_name = "quick-rank-only"
+
+    def score(self, query: str, documents: list[str]) -> list[float]:
+        return [max(2.0 - 0.5 * i, -2.9) for i in range(len(documents))]
+
+    def release(self) -> None:
+        return
+
+
+def quick_mode() -> bool:
+    """On by default when the host sets PORT (Render); POLICYTRAIL_QUICK_MODE=0/1 overrides."""
+    import os
+
+    return os.environ.get("POLICYTRAIL_QUICK_MODE", "1" if "PORT" in os.environ else "") == "1"
+
+
 def rerank_text(record: dict) -> str:
     """What the cross-encoder reads for a paragraph: its section heading and its text."""
     section = record.get("section")

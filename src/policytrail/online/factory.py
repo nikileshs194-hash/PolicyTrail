@@ -10,7 +10,7 @@ from ..llm.groq_client import make_client
 from ..settings import Settings
 from .gate import Gate, gate_from_settings
 from .judge import LLMJudge
-from .rerank import CrossEncoderReranker
+from .rerank import CrossEncoderReranker, QuickScorer, quick_mode
 from .search import RetrievalEngine
 
 
@@ -20,8 +20,11 @@ def make_engine(data_dir: Path, cfg: Settings, *, calibrated: bool = True, fast:
     handle = load_active_index(data_dir)
     models = data_dir / "cache" / "models"
     embedder = FastEmbedder(cfg.models.embedding, models)
-    reranker = CrossEncoderReranker(cfg.models.reranker, models, threads=cfg.retrieval.rerank_threads,
-                                    fast=fast)
+    if quick_mode():
+        reranker = QuickScorer()
+    else:
+        reranker = CrossEncoderReranker(cfg.models.reranker, models,
+                                        threads=cfg.retrieval.rerank_threads, fast=fast)
     if gate is None and calibrated:
         gate = gate_from_settings(cfg.retrieval)
     client = make_client(cfg, data_dir, "check") if use_llm else None
