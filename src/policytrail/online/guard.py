@@ -62,6 +62,7 @@ def _rules() -> dict:
         "patterns": comp(raw["patterns"]), "question_judgement": comp(raw["question_judgement"]),
         "advice": comp(raw["advice"]), "injection": comp(raw["injection"]),
         "prediction": comp(raw.get("prediction", [])),
+        "out_of_dataset": comp(raw.get("out_of_dataset", [])),
     }
 
 
@@ -150,6 +151,9 @@ class Guard:
             return Verdict("ok", rule="reference", reference=ref)
         if _years_outside_window(q):
             return self._log(Verdict("out_of_dataset", MESSAGES["out_of_dataset"], rule="year"), q)
+        for rx in r["out_of_dataset"]:
+            if rx.search(q):
+                return self._log(Verdict("out_of_dataset", MESSAGES["out_of_dataset"], rule=rx.pattern[:40]), q)
         theme = find_theme(q, self.themes)
         for rx in r["advice"]:
             if rx.search(q):

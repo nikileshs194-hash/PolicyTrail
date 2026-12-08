@@ -65,9 +65,11 @@ question_judgement:
   - "\\b(rank|ranking|rate|rating|grade|score) (the )?(budgets?|years?|speeches|schemes?|governments?)\\b"
   - "\\bwhich (budget|year|speech|government|scheme)\\b.{0,30}\\b(best|worst|better|worse|most|least)\\b"
   - "\\b(is|was|are|were) .{0,40}\\b(good|bad|better|worse|best|worst|successful|a failure|a success|effective)\\b"
-  - "\\bwho (won|lost)\\b"
   - "\\b(promises?|promised) (kept|broken)\\b"
   - "\\b(should|shouldn't|ought) (the )?(government|govt|finance minister)\\b"
+# clearly about something other than the speeches (sport, elections, ...)
+out_of_dataset:
+  - "\\bwho (won|lost|will win)\\b"
 # questions about future budgets: refused like a judgement, the past timeline is still shown
 prediction:
   - "\\b(next|upcoming|coming|forthcoming|future) (year'?s? )?(union )?budgets?\\b"
