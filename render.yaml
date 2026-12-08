@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: policytrail
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false        # paste your key in the Render dashboard; never commit it
+      - key: POLICYTRAIL_LLM_GENERATE
+        value: openai/gpt-oss-120b
+      - key: POLICYTRAIL_LLM_CHECK
+        value: qwen/qwen3.8-27b

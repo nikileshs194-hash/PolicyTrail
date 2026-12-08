@@ -53,8 +53,8 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("atlas", help="Build the theme atlas (retrieval-only, zero LLM calls) (Phase 5)")
     sub.add_parser("schemes", help="Build the cross-year scheme graph (Phase 5)")
     srv = sub.add_parser("serve", help="Start the API server (Phase 5)")
-    srv.add_argument("--host", default="127.0.0.1")
-    srv.add_argument("--port", type=int, default=8000)
+    srv.add_argument("--host", default=os.environ.get("POLICYTRAIL_HOST", "127.0.0.1"))
+    srv.add_argument("--port", type=int, default=int(os.environ.get("PORT", "8000")))  # Render sets PORT
     srv.add_argument("--no-llm", action="store_true", help="quotes-only: never call Groq")
 
     ev = sub.add_parser("eval-retrieval",

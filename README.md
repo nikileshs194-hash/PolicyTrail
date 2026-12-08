@@ -25,3 +25,10 @@ ruff check .
 ```
 
 `.env` is git-ignored and must never be committed.
+
+## Deploy on Render
+
+1. Push the repo to GitHub, then in Render choose **New > Blueprint** and select it (`render.yaml` is read automatically).
+2. Set the secret `GROQ_API_KEY` in the service's Environment tab (without it the app runs in quotes-only mode).
+3. The Docker image bundles the index, the built UI and both models; the service listens on Render's `$PORT`.
+4. Health check: `/api/health`. Free plan: about 512 MB of memory (app peak measured at 398 MB); the service sleeps when idle.
