@@ -1,16 +1,26 @@
 services:
   - type: web
     name: policytrail
-    runtime: docker
+    runtime: python          # plain Python, no Docker
     plan: free
+    buildCommand: pip install -r requirements-render.txt && pip install --no-deps -e . && python scripts/download_models.py
+    startCommand: policytrail serve
     healthCheckPath: /api/health
     autoDeploy: true
     envVars:
-      - key: POLICYTRAIL_NO_LLM
-        value: "1"          # quotes-only: fast answers on the free CPU; set to 0 to use Groq summaries
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: POLICYTRAIL_HOST
+        value: 0.0.0.0
+      - key: POLICYTRAIL_LAZY_MODELS     # one model in memory at a time: peak 322 MB instead of 496 MB
+        value: "1"
+      - key: POLICYTRAIL_WORKERS
+        value: "1"
+      - key: MALLOC_ARENA_MAX
+        value: "2"
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: POLICYTRAIL_NO_LLM          # quotes-only: fast answers; set to 0 and add GROQ_API_KEY for AI summaries
+        value: "1"
       - key: GROQ_API_KEY
-        sync: false        # paste your key in the Render dashboard; never commit it
-      - key: POLICYTRAIL_LLM_GENERATE
-        value: openai/gpt-oss-120b
-      - key: POLICYTRAIL_LLM_CHECK
-        value: qwen/qwen3.8-27b
+        sync: false

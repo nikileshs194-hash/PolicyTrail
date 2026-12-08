@@ -1,0 +1,18 @@
+# Runtime (free, open source)
+pymupdf
+requests
+fastembed
+qdrant-client
+rank-bm25
+rapidfuzz
+pyarrow
+psutil
+numpy
+groq
+pydantic
+fastapi
+uvicorn
+pyyaml
+networkx
+python-dotenv
+

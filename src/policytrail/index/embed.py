@@ -39,12 +39,40 @@ class FastEmbedder:
     """Local ONNX embedding model (no PyTorch, no API, no cost)."""
 
     def __init__(self, model_name: str, cache_dir: Path | None = None):
-        from fastembed import TextEmbedding
+        from ..lowmem import lazy_models
 
         self.model_name = model_name
-        self._model = TextEmbedding(
-            model_name=model_name, cache_dir=str(cache_dir) if cache_dir else None, **LOW_MEMORY)
-        self.dim = len(next(iter(self._model.embed(["dimension probe"]))))
+        self._cache_dir = str(cache_dir) if cache_dir else None
+        self._lazy = lazy_models()
+        self._loaded = None
+        self._dim: int | None = None
+        if not self._lazy:
+            _ = self._model  # load now (normal mode: faster per query)
+
+    @property
+    def _model(self):
+        if self._loaded is None:
+            from fastembed import TextEmbedding
+
+            self._loaded = TextEmbedding(model_name=self.model_name, cache_dir=self._cache_dir,
+                                         **LOW_MEMORY)
+            if self._dim is None:
+                self._dim = len(next(iter(self._loaded.embed(["dimension probe"]))))
+        return self._loaded
+
+    @property
+    def dim(self) -> int:
+        if self._dim is None:
+            _ = self._model
+        return self._dim  # type: ignore[return-value]
+
+    def release(self) -> None:
+        """Free the model (low-memory mode only); it is reloaded on the next use."""
+        if self._lazy and self._loaded is not None:
+            from ..lowmem import give_memory_back
+
+            self._loaded = None
+            give_memory_back()
 
     def embed_passages(self, texts: list[str]) -> np.ndarray:
         if not texts:

@@ -26,9 +26,11 @@ ruff check .
 
 `.env` is git-ignored and must never be committed.
 
-## Deploy on Render
+## Deploy on Render (free plan, no Docker)
 
 1. Push the repo to GitHub, then in Render choose **New > Blueprint** and select it (`render.yaml` is read automatically).
-2. Set the secret `GROQ_API_KEY` in the service's Environment tab (without it the app runs in quotes-only mode).
-3. The Docker image bundles the index, the built UI and both models; the service listens on Render's `$PORT`.
-4. Health check: `/api/health`. Free plan: about 512 MB of memory (app peak measured at 398 MB); the service sleeps when idle.
+2. The build installs `requirements-render.txt` and downloads the two models; the service listens on Render's `$PORT`.
+3. It starts in quotes-only mode (`POLICYTRAIL_NO_LLM=1`): exact quotes with year and paragraph, no Groq call, no key needed.
+   For AI-written summaries set `POLICYTRAIL_NO_LLM=0` and add `GROQ_API_KEY` (slower; limited by Groq's free quota).
+4. `POLICYTRAIL_LAZY_MODELS=1` keeps one model in memory at a time (measured peak 322 MB of the free plan's 512 MB).
+5. Health check: `/api/health`. The free plan sleeps when idle; the first search after a pause is slower.

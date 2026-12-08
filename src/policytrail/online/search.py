@@ -133,6 +133,7 @@ class RetrievalEngine:
     def scan(self, ex: ExpandedTheme) -> list[SpeechScan]:
         r = self.cfg.retrieval
         qv = query_vectors(self.embedder, ex)
+        getattr(self.embedder, "release", lambda: None)()  # low-memory mode: free it before re-ranking
         cands = candidates_all_speeches(
             self.handle, qv, bm25_k=r.bm25_top_k, vector_k=r.vector_top_k, rrf_k=r.rrf_k,
             top_n=r.rerank_top_n)
@@ -215,10 +216,13 @@ class RetrievalEngine:
             raise ValueError("no gate: calibrate first or pass one")
         t0 = time.perf_counter()
         results, calls = [], 0
-        for scan in self.scan(ex):
-            res, n = self.decide(scan, ex.canonical, gate, judge)
-            results.append(res)
-            calls += n
+        try:
+            for scan in self.scan(ex):
+                res, n = self.decide(scan, ex.canonical, gate, judge)
+                results.append(res)
+                calls += n
+        finally:
+            getattr(self.reranker, "release", lambda: None)()
         results.sort(key=lambda r: r.order)
         return ThemeResult(
             ex.theme, ex.canonical, ex.terms, ex.source, results, self.handle.version,

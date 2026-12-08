@@ -25,13 +25,32 @@ class Reranker(Protocol):
 
 class CrossEncoderReranker:
     def __init__(self, model_name: str, cache_dir=None, threads: int = 4, fast: bool = False):
-        from fastembed.rerank.cross_encoder import TextCrossEncoder
+        from ..lowmem import lazy_models
 
         self.model_name = model_name
         self._batch = FAST_BATCH if fast else RERANK_BATCH
-        self._model = TextCrossEncoder(
-            model_name=model_name, cache_dir=str(cache_dir) if cache_dir else None,
-            threads=threads, enable_cpu_mem_arena=fast)
+        self._args = {"model_name": model_name, "cache_dir": str(cache_dir) if cache_dir else None,
+                      "threads": threads, "enable_cpu_mem_arena": fast}
+        self._lazy = lazy_models()
+        self._loaded = None
+        if not self._lazy:
+            _ = self._model
+
+    @property
+    def _model(self):
+        if self._loaded is None:
+            from fastembed.rerank.cross_encoder import TextCrossEncoder
+
+            self._loaded = TextCrossEncoder(**self._args)
+        return self._loaded
+
+    def release(self) -> None:
+        """Free the model (low-memory mode only); it is reloaded on the next use."""
+        if self._lazy and self._loaded is not None:
+            from ..lowmem import give_memory_back
+
+            self._loaded = None
+            give_memory_back()
 
     def score(self, query: str, documents: list[str]) -> list[float]:
         if not documents:
