@@ -339,7 +339,45 @@ p {
 .hero-search .toggle {
   color: var(--on-khata);
 }
+.hero-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  padding: 0 26px 0 30px;
+  border-radius: 999px;
+  background: var(--on-khata);
+  color: var(--khata-deep);
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  line-height: 1;
+  text-decoration: none;
+  box-shadow: 0 18px 40px -18px rgba(60, 10, 4, 0.55);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hero-cta svg {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hero-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 24px 48px -18px rgba(60, 10, 4, 0.6);
+}
+.hero-cta:hover svg {
+  transform: translateX(4px);
+}
+.hero-cta:active {
+  transform: translateY(0) scale(0.99);
+}
+.hero-cta:focus-visible {
+  outline: 3px solid var(--marigold-light);
+  outline-offset: 4px;
+}
+.hero-search .chips {
+  margin-top: 16px;
+}
 .hero-search .chip {
+  text-decoration: none;
   background: rgba(252, 241, 227, 0.12);
   border-color: rgba(252, 241, 227, 0.45);
   color: var(--on-khata);

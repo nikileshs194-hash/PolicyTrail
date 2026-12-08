@@ -65,7 +65,8 @@ self-hosted through `@fontsource`; no external font requests.
 - Route changes rise in over 420 ms; the drawer carries a vermilion spine, the palette a marigold lead.
 
 ## UX flows
-1. Home: search (combobox of 30 themes), examples, scroll story through the six speeches.
+1. Home: one "Search themes" button that opens `/ask` (the only search box lives there), four example
+   chips that open their result directly, scroll story through the six speeches.
 2. `/ask` with no query: masthead and an index of the 30 curated themes.
    `/ask?q=…&m=extractive`: skeleton, then the result header, speech strip and timeline; filters, Why?
    disclosures, amounts ledger, receipt, Markdown export, print.

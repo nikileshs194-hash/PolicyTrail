@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
-import SearchBox from "../components/SearchBox";
+import { EXAMPLES } from "../components/SearchBox";
 import Cursor from "../components/Cursor";
 import { useApp } from "../ctx";
 import { fmtDate, hasWebGL, prefersReducedMotion, SHORT } from "../lib";
@@ -151,7 +151,17 @@ export default function Home() {
             </p>
           </div>
           <div className="hero-search">
-            <SearchBox autoFocus={false} />
+            <Link to="/ask" className="hero-cta">
+              <span>Search themes</span>
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                <path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </Link>
+            <div className="chips" aria-label="Examples">
+              {EXAMPLES.map((e) => (
+                <Link key={e} to={`/ask?q=${encodeURIComponent(e)}`} className="chip">{e}</Link>
+              ))}
+            </div>
             {serverDown && (
               <p role="alert" className="banner alert" style={{ marginTop: 12 }}>
                 The PolicyTrail server is not reachable right now, so searches will fail. If it is waking up, wait a minute and try again.
