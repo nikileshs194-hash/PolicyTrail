@@ -500,6 +500,7 @@ p {
   border: 0;
   background: transparent;
   font: inherit;
+  font-family: var(--font-ui);
   font-size: 1.05rem;
   padding: 10px 0;
   color: var(--ink);
@@ -507,6 +508,10 @@ p {
 }
 .search input::placeholder {
   color: var(--ink-3);
+  font-family: var(--font-read);
+  font-style: italic;
+  font-size: 1.12rem;
+  letter-spacing: 0;
 }
 .search .count {
   font-size: 0.78rem;

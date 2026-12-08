@@ -118,7 +118,7 @@ export default function SearchBox({
           onFocus={() => setOpen(true)}
           onBlur={() => setTimeout(() => setOpen(false), 120)}
           onKeyDown={key}
-          placeholder="A theme, e.g. Artificial Intelligence"
+          placeholder="Railways, green energy, women-led growth…"
           autoComplete="off"
           spellCheck={false}
           role="combobox"
