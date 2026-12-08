@@ -2074,7 +2074,7 @@ details.why[open] summary::before {
     right: var(--gutter);
     width: auto;
     top: auto;
-    bottom: calc(30px + 2vh + 22vw); /* always clears the wordmark, whose size follows vw */
+    bottom: calc(44px + 2vh + 24vw); /* always clears the wordmark, whose size follows vw */
   }
   .hero-copy {
     top: 84px;
