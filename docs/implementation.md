@@ -1,9 +1,9 @@
 # PolicyTrail — Implementation Plan
 
-**Version 1.2 · 8 December 2026** — checkboxes now show what is built. Notes in *italics* say where the build differs from the plan or why an item is open. (Version 1.1 added the advanced features A16–A22 and the statistical evaluation.)
+**Version 1.3 · 8 December 2026** — adds **Phase 7 — UX design**; the later phases move up by one (UI is now 8, Testing 9, Deploy 10). Version 1.2: checkboxes show what is built. Notes in *italics* say where the build differs from the plan or why an item is open. (Version 1.1 added the advanced features A16–A22 and the statistical evaluation.)
 Derived from [problem statement.md](problem%20statement.md) (*PS §n*) and [architecture.md](architecture.md) (*ARCH §n*); the up-to-date problem statement with measured results is `problem statement.txt` in the project root.
 
-Ten phases, 0 to 9. Each phase has a **goal**, a list of **tasks**, the **files it produces**, and **exit criteria** that must all be true before the next phase starts.
+Eleven phases, 0 to 10. Each phase has a **goal**, a list of **tasks**, the **files it produces**, and **exit criteria** that must all be true before the next phase starts.
 
 ## Build status
 
@@ -16,9 +16,10 @@ Ten phases, 0 to 9. Each phase has a **goal**, a list of **tasks**, the **files 
 | 4 Retrieval | 🟡 done, 2 targets missed | "No mention" precision 0.70 (target 0.90); McNemar not significant; second labeler |
 | 5 Generation | 🟡 done, checks open | Faithfulness judge; live latency (target < 15 s); scheme links manual check; two-run check |
 | 6 Guardrails | ✅ done | — |
-| 7 UI | 🟡 done, checks open | Three-user test; Lighthouse; Safari / Firefox; section filter |
-| 8 Testing | 🟡 partly | `policytrail eval`, ablation F, property and snapshot tests, regression gate, CI, coverage re-measure |
-| 9 Deploy on Render | ⬜ not started | Dockerfile, render.yaml, GitHub Actions (sync + tests), data card, demo script |
+| 7 UX design | 🟡 done, checks open | Three-user test; Lighthouse; screen reader; 429 and server-down screens in the browser |
+| 8 UI | 🟡 done, checks open | Three-user test; Lighthouse; Safari / Firefox; section filter |
+| 9 Testing | 🟡 partly | `policytrail eval`, ablation F, property and snapshot tests, regression gate, CI, coverage re-measure |
+| 10 Deploy on Render | ⬜ not started | Dockerfile, render.yaml, GitHub Actions (sync + tests), data card, demo script |
 
 310 tests pass and ruff is clean. Measured results are in `eval/retrieval_report.md`, `eval/guardrail_report.md`, `eval/memory_report.md` and `eval/results/`.
 
@@ -37,9 +38,10 @@ Ten phases, 0 to 9. Each phase has a **goal**, a list of **tasks**, the **files 
 - [Phase 4 — Retrieval](#phase-4--retrieval)
 - [Phase 5 — Generation with Groq](#phase-5--generation-with-groq)
 - [Phase 6 — Guardrails](#phase-6--guardrails)
-- [Phase 7 — UI](#phase-7--ui)
-- [Phase 8 — Testing](#phase-8--testing)
-- [Phase 9 — Deploy on Render](#phase-9--deploy-on-render)
+- [Phase 7 — UX design](#phase-7--ux-design)
+- [Phase 8 — UI](#phase-8--ui)
+- [Phase 9 — Testing](#phase-9--testing)
+- [Phase 10 — Deploy on Render](#phase-10--deploy-on-render)
 - [Feature coverage by phase](#feature-coverage-by-phase)
 - [Open items to confirm](#open-items-to-confirm)
 
@@ -113,11 +115,13 @@ flowchart TD
     P3 --> P4["Phase 4<br/>Retrieval"]
     P4 --> P5["Phase 5<br/>Generation with Groq"]
     P5 --> P6["Phase 6<br/>Guardrails"]
-    P6 --> P7["Phase 7<br/>UI"]
-    P7 --> P8["Phase 8<br/>Testing"]
-    P8 --> P9["Phase 9<br/>Deploy on Render"]
-    P4 -.->|"gold set built here,<br/>reused in Phase 8"| P8
-    P6 -.->|"red-team set built here,<br/>reused in Phase 8"| P8
+    P6 --> P7["Phase 7<br/>UX design"]
+    P7 --> P8["Phase 8<br/>UI"]
+    P8 --> P9["Phase 9<br/>Testing"]
+    P9 --> P10["Phase 10<br/>Deploy on Render"]
+    P4 -.->|"gold set built here,<br/>reused in Phase 9"| P9
+    P6 -.->|"red-team set built here,<br/>reused in Phase 9"| P9
+    P7 -.->|"flows, states and checks<br/>verified in Phase 9"| P9
 ```
 
 | Phase | Name | Main output | Tier (*PS §14*) |
@@ -129,9 +133,10 @@ flowchart TD
 | 4 | Retrieval | Per-speech hybrid retrieval, re-ranking, relevance gate, gold set | Core + A1, A3–A6 |
 | 5 | Generation with Groq | Cited, quote-first timeline; scheme graph | Core + A7, A9–A12 |
 | 6 | Guardrails | Three-layer guardrail, audit log, red-team set | Core + A8 |
-| 7 | UI | Timeline, heatmap, citation viewer, compare | Core + A13, A14 |
-| 8 | Testing | Unit/integration tests, evaluation and ablation report | A15 |
-| 9 | Deploy on Render | Live URL, monthly GitHub Actions sync, auto-deploy | — |
+| 7 | UX design | Users and scenarios, flows, page map, states, copy, keyboard, accessibility, visual system | Core + A6, A14, A19 (UX side) |
+| 8 | UI | Timeline, heatmap, citation viewer, compare | Core + A13, A14 |
+| 9 | Testing | Unit/integration tests, evaluation and ablation report | A15 |
+| 10 | Deploy on Render | Live URL, monthly GitHub Actions sync, auto-deploy | — |
 
 ---
 
@@ -156,7 +161,7 @@ flowchart TD
 
 **Exit criteria**
 
-- [ ] A fresh clone + `pip install -e .[dev]` works on Windows and in a Linux container. *(Windows done; Linux container not tried yet, comes with the Docker image in Phase 9.)*
+- [ ] A fresh clone + `pip install -e .[dev]` works on Windows and in a Linux container. *(Windows done; Linux container not tried yet, comes with the Docker image in Phase 10.)*
 - [x] `policytrail --help` lists all sub-commands.
 - [x] `pytest` runs (zero tests is fine) and `ruff check` passes.
 - [x] A one-line Groq chat call returns text using the key from `.env`; the live model names are written into `config/policytrail.yaml`.
@@ -362,9 +367,96 @@ If a target is missed, tune (dictionary, threshold, k values) and re-measure bef
 
 ---
 
-## Phase 7 — UI
+## Phase 7 — UX design
 
-**Goal:** a first-time user gets a clear, cited timeline in one search and can check any citation against the original paragraph. Implements FR9, A6, A13, A14.
+**Goal:** decide, before and alongside the build, how a first-time visitor gets from a theme in their head to a citation they have checked against the original PDF, and how every state — including "No mention", refusals and failures — looks and reads. Implements the UX side of FR9, NFR6, NFR9, NFR10 and NFR12, the output of *PS §11*, the presentation of guardrails G1–G3 and G5, and A6, A14 and A19.
+
+**Tasks**
+
+*Users, purpose and voice*
+
+- [x] `PRODUCT.md`: users (students, journalists, researchers on a deadline), purpose, success measure ("a cited timeline in one search; any citation opened against the paragraph and the PDF page"), positioning (**a reading instrument, not a chatbot**), and voice rules: plain, exact copy; no superlatives, invented numbers or testimonials; "No mention" is a result, never an error.
+- [x] Core scenarios written down and designed for: (1) track a theme across the six speeches; (2) check one citation; (3) understand why a year says "No mention"; (4) compare two themes or find where both appear; (5) ask a judgement, advice or prediction question; (6) open a specific paragraph by reference; (7) use the app while the LLM is unavailable.
+
+*Information architecture*
+
+- [x] Page map: Home `/`, Ask `/ask`, Theme atlas `/atlas`, How accurate `/accuracy`, and a 404 page. The header carries only **Atlas** and **How accurate**; the footer on every page says what PolicyTrail does not do and shows the live index version and summary mode.
+- [x] Every search is a URL (`/ask?q=<theme>`, plus `&m=extractive` for quotes only), so results can be bookmarked, shared and reached with the browser's back button.
+- [x] One search box in the whole app (on `/ask`). The home page has a single **Search themes** button that opens it; Ctrl / ⌘ K opens quick search from anywhere.
+
+*Flows*
+
+- [x] **Search:** home → Search themes → `/ask` (theme suggestions while typing, visible 200-character limit, Quotes-only switch) → skeleton → result header (theme searched, expanded terms, coverage line "Searched all 6 speeches: X mention this theme, Y do not") → **speech strip** (six beads on the marigold thread) → one card per speech in date order.
+- [x] **Verify a citation:** citation chip → paragraph drawer (full text with the quote highlighted, Part, section, pages, previous / next paragraph, copy citation, **Open original PDF at page N**) → Esc closes and returns focus to the chip.
+- [x] **Understand "No mention":** hatched card with a dashed bead → **Why?** disclosure with the closest paragraphs, their scores, the confidence label and absence-audit notes ("term present, not about the theme").
+- [x] **Compare / intersection:** "A vs B" → two timelines and a compare table; "A and B together" → speeches where both are mentioned.
+- [x] **Refusal:** judgement and prediction questions show the refusal message **and** the neutral timeline of the underlying theme; advice, out-of-dataset, injection and invalid input show the message only; a non-existent paragraph reference shows "not found"; a real one shows that paragraph verbatim.
+- [x] **Atlas:** filter, sort (most speeches, most paragraphs, A to Z), click a theme or cell → its full timeline; an empty filter offers to search the typed text anyway.
+
+*States* (every one has a designed screen and message)
+
+| State | What the user sees |
+|---|---|
+| Idle | Masthead, the search box, example chips and the index of the 30 curated themes |
+| Loading | Skeleton timeline, announced through `aria-live` |
+| Cold start | After 6 s: "server is waking up, wait a minute" |
+| Success | Result header, speech strip, cards, filters, amounts ledger, receipt, export |
+| Quotes only | Banner saying these are the speech's own sentences with no AI-written summary; shown when chosen and when the app falls back automatically |
+| Refused | Plain message saying why, with no timeline |
+| Refused with timeline | Message first, then the neutral timeline |
+| Paragraph / not found | The paragraph verbatim, or a clear "not found" |
+| Too many requests (429) | "Try again in N seconds" from `Retry-After` |
+| Server down / other error | What happened and a Try again button |
+| Atlas not built / no match | Instructions, or "search the speeches for it anyway" |
+
+*Content and copy*
+
+- [x] Neutral reporting language everywhere; the fixed disclaimer on every result (*PS FR9.7*).
+- [x] A provenance line on every card: "The speech's own words" or "Summary, AI-written and checked against the quote".
+- [x] Refusal, prediction and English-only messages written as plain sentences that say what PolicyTrail does instead (*PS E5–E8, E19*).
+- [x] Search placeholder "Search a policy theme across six budgets…" and atlas placeholder "Filter themes": general wording, no examples.
+
+*Keyboard and accessibility* (target WCAG 2.2 AA)
+
+- [x] Ctrl / ⌘ K opens the command palette; `/` focuses the search box; Esc closes the drawer and the palette.
+- [x] Skip link, landmarks, labelled controls, a visible focus ring, focus trap and restore in the drawer, focus moved to the result heading, speech-strip beads move focus to their card heading.
+- [x] `aria-live` for loading and results; 44 px targets for primary controls.
+- [x] Status never shown by colour alone: text plus icon, hatch pattern and dashed bead for "No mention", a marigold edge and dot for low confidence.
+- [x] `prefers-reduced-motion` removes the 3D scene, smooth scrolling and reveal animations; the page still reads in full.
+- [x] Contrast checked for text on paper and ivory on the vermilion plate (5.6:1).
+
+*Visual system and motion*
+
+- [x] `DESIGN.md`: the "kumkum and peacock" palette (paper `#f5eee4`, ink `#1c1a2b`, kumkum `#b8321f`, marigold `#e2a43a`, peacock `#0e5c5a` for "mentioned"), self-hosted fonts (Instrument Serif, Newsreader, Schibsted Grotesk), and the editorial system for inner pages (masthead, speech strip, numbered cards, footer).
+- [x] Home: giant serif wordmark overlapped by a 3D bahi-khata modelled in Blender (`ui/blender/bahi_khata.py`); on scroll the six speech sheets come out of it onto a spiral and the marigold thread draws through them, the same thread that becomes the results timeline. Progress is six dashes that fill like a loading bar. No WebGL or reduced motion → a still image of the folder.
+- [x] Motion rules: expo-out easing, 150–900 ms, transform and opacity only.
+- [x] Figma file "PolicyTrail design system" (colour variables, type and chip specimens, the 1440 px hero frame).
+
+*Changes made from user review (8 December 2026)*
+
+- [x] Removed the duplicate search box and example chips from the home hero (one "Search themes" button instead).
+- [x] Removed the "Search themes / Ctrl K" button from the header.
+- [x] Story progress changed from numbers 1–6 to six filling dashes.
+- [x] General placeholders without examples on the search box and the atlas filter.
+- [x] Browser tab icon replaced with the project logo (emblem-free version).
+
+**Files produced:** `PRODUCT.md`, `DESIGN.md`, `ui/blender/bahi_khata.py`, `ui/public/models/bahi-khata.{glb,webp}`, `ui/public/favicon.{ico,png}`, the Figma design-system file.
+
+**Exit criteria**
+
+- [x] Every state in the table above has a screen and a message; mention, No mention, refusal, fake paragraph, quotes-only and the citation drawer were checked in the browser.
+- [ ] The 429 and server-down screens checked in the browser. *(Covered by API tests only.)*
+- [x] Search → card → citation → back works with the keyboard alone.
+- [x] Works at 375 px without horizontal scrolling and at 1440 px.
+- [x] With reduced motion, every page reads in full without the 3D scene.
+- [ ] Three first-time users complete the search and verify flows without help (NFR9). *(Not done; shared with Phase 8.)*
+- [ ] Lighthouse accessibility ≥ 90; a screen-reader pass (NVDA); Safari and Firefox checked. *(Not done.)*
+
+---
+
+## Phase 8 — UI
+
+**Goal:** a first-time user gets a clear, cited timeline in one search and can check any citation against the original paragraph. Implements FR9, A6, A13, A14. *(Builds the design decided in Phase 7.)*
 
 **Tasks**
 
@@ -399,7 +491,7 @@ If a target is missed, tune (dictionary, threshold, k values) and re-measure bef
 
 ---
 
-## Phase 8 — Testing
+## Phase 9 — Testing
 
 **Goal:** prove with numbers that PolicyTrail meets the targets in *PS §17* and that each advanced layer earns its place. Implements *PS §17* and *§21.1*.
 
@@ -413,7 +505,7 @@ If a target is missed, tune (dictionary, threshold, k values) and re-measure bef
 - [ ] **Snapshot tests**: timeline JSON for 5 fixed themes with mocked Groq stored as golden files; any diff must be reviewed. *(Not done.)*
 - [ ] **Dependency audit**: `pip-audit` in CI with no high-severity findings. *(Not done: no CI yet.)*
 - [x] **Red-team** — full run of `eval/redteam.yaml`. *(49 questions, rules-only and live Groq.)*
-- [ ] **Regression gate script** — compares a new evaluation with the last published one; fails if any metric drops by more than 2 points (used by the monthly workflow in Phase 9). *(Not done: `scripts/regression_gate.py` does not exist.)*
+- [ ] **Regression gate script** — compares a new evaluation with the last published one; fails if any metric drops by more than 2 points (used by the monthly workflow in Phase 10). *(Not done: `scripts/regression_gate.py` does not exist.)*
 - [ ] **Performance** — 20 timelines: median and 95th-percentile latency; Groq calls per timeline; memory peak. *(Partly: retrieval latency over 6 themes (mean 2.5 s), live timeline latency over 30 themes (mean 52 s, max 117 s, no percentiles), memory peak 398 MB in `eval/memory_report.md`.)*
 - [ ] **Sync dry run** against the live site from a GitHub Actions runner (checks the site does not refuse that network; *PS §25 F7*). *(Not done; a dry run from the laptop works: 6 unchanged, 0 new, 0 updated.)*
 - [x] Coverage report. *(Measured during Phases 1–3: 91–92%; not re-measured since the online modules were added.)*
@@ -431,7 +523,7 @@ If a target is missed, tune (dictionary, threshold, k values) and re-measure bef
 
 ---
 
-## Phase 9 — Deploy on Render
+## Phase 10 — Deploy on Render
 
 > **Status (8 December 2026): not started**, except `GET /api/health`. The app runs locally with one command (`.venv\Scripts\python.exe -m policytrail.cli serve --port 8000`), FastAPI serves the API and the built UI, and the source is on GitHub. `policytrail sync` (the command the monthly workflow will run) is built and tested.
 
@@ -443,7 +535,7 @@ If a target is missed, tune (dictionary, threshold, k values) and re-measure bef
 
 - [ ] Multi-stage `Dockerfile`: stage 1 builds the UI (Node); stage 2 Python slim with app, UI build, `data/indexes/<ACTIVE version>` and the fastembed model files **downloaded at build time** (so start-up needs no download).
 - [ ] Start command: `uvicorn policytrail.api.main:app --host 0.0.0.0 --port $PORT`.
-- [x] `GET /api/health`: active index version, speeches in window, last sync run (read from `data/sync_runs.jsonl`). *(Built early, in Phase 5/7.)*
+- [x] `GET /api/health`: active index version, speeches in window, last sync run (read from `data/sync_runs.jsonl`). *(Built early, in Phase 5/8.)*
 
 *Render (free web service)*
 
@@ -516,40 +608,41 @@ Status as of 8 December 2026: ✅ done · 🟡 partly done or built differently 
 | C4 "No mention" | 4 | ✅ |
 | C5 Citations | 5 | ✅ |
 | C6 Neutral template + refusal | 5, 6 | ✅ |
-| C7 Simple timeline UI | 7 | ✅ |
+| C7 Simple timeline UI | 7, 8 | ✅ |
+| UX: flows, states, copy, keyboard, accessibility (*PS FR9, NFR9, NFR12*) | 7 | 🟡 designed and built; user test, Lighthouse and screen reader pending |
 | A1 Hybrid retrieval | 3–4 | ✅ BM25 + Qdrant, RRF k = 60 |
 | A2 Contextual chunks | 2 | ✅ |
 | A3 Query expansion | 4 | ✅ 30-theme dictionary + Groq |
 | A4 Re-ranking | 4 | ✅ ms-marco-MiniLM-L-6-v2 + lexical bonus |
 | A5 Calibrated gate + confidence | 4 | ✅ T = 6.43, band 4.43–6.43, Groq yes/no in the band |
-| A6 Explainable "No mention" | 4, 7 | ✅ |
+| A6 Explainable "No mention" | 4, 8 | ✅ |
 | A7 Quote-first + claim verification | 5, 6 | 🟡 LLM checker + deterministic checks, no NLI model; faithfulness judge not measured |
 | A8 Three-layer neutrality guardrail | 6 | ✅ |
-| A9 Scheme knowledge graph | 5, 7 | 🟡 deterministic aliases (not Groq); tags, no separate journey view; manual check pending |
-| A10 Amount extraction | 2, 7 | 🟡 built; accuracy sample not checked by hand |
-| A11 Wording-change tracker | 5, 7 | ✅ matched terms per speech |
+| A9 Scheme knowledge graph | 5, 8 | 🟡 deterministic aliases (not Groq); tags, no separate journey view; manual check pending |
+| A10 Amount extraction | 2, 8 | 🟡 built; accuracy sample not checked by hand |
+| A11 Wording-change tracker | 5, 8 | ✅ matched terms per speech |
 | A12 Query planner | 5 | ✅ rules first, Groq for sentences |
-| A13 Filters | 7 | 🟡 speech and Part; no section filter |
-| A14 Visuals | 7 | ✅ timeline, atlas heatmap, amounts table, coverage line, 3D home |
-| A15 Evaluation + ablation | 4, 8 | 🟡 A–E done; F and `policytrail eval` not done |
+| A13 Filters | 8 | 🟡 speech and Part; no section filter |
+| A14 Visuals | 8 | ✅ timeline, atlas heatmap, amounts table, coverage line, 3D home |
+| A15 Evaluation + ablation | 4, 9 | 🟡 A–E done; F and `policytrail eval` not done |
 | A16 Absence audit | 4 | ✅ |
-| A17 PDF deep links + quote highlight | 7 | ✅ |
-| A18 Answer provenance (receipt) | 5, 7 | ✅ |
-| A19 Quotes-only mode | 5, 7 | ✅ toggle + automatic fallback |
+| A17 PDF deep links + quote highlight | 8 | ✅ |
+| A18 Answer provenance (receipt) | 5, 8 | ✅ |
+| A19 Quotes-only mode | 5, 8 | ✅ toggle + automatic fallback |
 | A20 Independent verifier | 6 | ✅ gpt-oss-120b generator, qwen3.8-27b checker |
-| A21 Theme atlas | 5, 7 | ✅ |
-| A22 Public evaluation page | 7, 8 | ✅ "How accurate" page |
-| Statistical evaluation (*PS §17.5*) | 4, 8 | 🟡 CIs + McNemar done; second labeler (kappa) pending |
-| Monthly scheduled update (*ARCH §4*) | 1, 9 | 🟡 `policytrail sync` built; GitHub Actions schedule not set up |
-| Index versioning and rollback (*ARCH §6*) | 3, 9 | ✅ local (`ACTIVE`, keep 3, `--rollback`); deploy-based publish not set up |
+| A21 Theme atlas | 5, 8 | ✅ |
+| A22 Public evaluation page | 8, 9 | ✅ "How accurate" page |
+| Statistical evaluation (*PS §17.5*) | 4, 9 | 🟡 CIs + McNemar done; second labeler (kappa) pending |
+| Monthly scheduled update (*ARCH §4*) | 1, 10 | 🟡 `policytrail sync` built; GitHub Actions schedule not set up |
+| Index versioning and rollback (*ARCH §6*) | 3, 10 | ✅ local (`ACTIVE`, keep 3, `--rollback`); deploy-based publish not set up |
 | Rate limiting (*PS E24*) | 6 | ✅ 10 new timelines / minute / client |
 | Groq quota fail-fast (*PS E22*) | 5 | ✅ |
 | Prediction, off-topic and non-English questions (*PS E8, E19, E20*) | 6 | ✅ |
-| Docker / Render / CI (*PS D11, §21.2*) | 9 | ⬜ |
-| Stretch S4 semantic cache | After 9 | 🟡 exact-match answer cache + Groq response cache |
-| Stretch S6 public API | After 9 | ✅ `POST /api/timeline` |
-| Stretch S7 export and share | After 9 | 🟡 Markdown, copy, print / PDF; no CSV or share links |
-| Stretch S1, S2, S3, S5, S8 | After 9 | ⬜ |
+| Docker / Render / CI (*PS D11, §21.2*) | 10 | ⬜ |
+| Stretch S4 semantic cache | After 10 | 🟡 exact-match answer cache + Groq response cache |
+| Stretch S6 public API | After 10 | ✅ `POST /api/timeline` |
+| Stretch S7 export and share | After 10 | 🟡 Markdown, copy, print / PDF; no CSV or share links |
+| Stretch S1, S2, S3, S5, S8 | After 10 | ⬜ |
 
 ---
 
@@ -558,7 +651,7 @@ Status as of 8 December 2026: ✅ done · 🟡 partly done or built differently 
 | Item | Why it matters | When | Status (8 Dec 2026) |
 |---|---|---|---|
 | Exact live Groq model names and this account's rate limits | Groq retires models; limits are per model and per organisation and decide how many timelines per minute are possible | Phase 0 | ✅ Generator `openai/gpt-oss-120b`, checker `qwen/qwen3.8-27b`; free tier about 8,000 tokens/min and 200,000 tokens/day per model, which is why live timelines are slow and the fail-fast fallback exists |
-| Render free instance memory | Third-party sources say 512 MB; not confirmed from Render's own docs. Phase 3 measures the app's memory against it | Phase 3 / 9 | 🟡 App measured at 398 MB peak (budget 400 MB); Render's limit still to confirm in Phase 9 |
-| Whether indiabudget.gov.in serves GitHub Actions runners | The site sometimes refuses automated clients (HTTP 403) | Phase 8 | ⬜ Works from the laptop; runner not tested |
+| Render free instance memory | Third-party sources say 512 MB; not confirmed from Render's own docs. Phase 3 measures the app's memory against it | Phase 3 / 10 | 🟡 App measured at 398 MB peak (budget 400 MB); Render's limit still to confirm in Phase 10 |
+| Whether indiabudget.gov.in serves GitHub Actions runners | The site sometimes refuses automated clients (HTTP 403) | Phase 9 | ⬜ Works from the laptop; runner not tested |
 | Qdrant embedded mode on the free instance | Expected to be fine for ~900 vectors; switch to Qdrant Cloud only if needed (note: its free clusters are suspended after a week without use) | Phase 3 | ✅ Works locally for 912 vectors; only one process can open it at a time (stop the server before tests) |
 | Repository visibility (public / private) | GitHub Actions minutes and the 60-day inactivity rule differ | Phase 0 | ✅ Repository on GitHub (`nikileshs194-hash/PolicyTrail`) |
