@@ -6,6 +6,7 @@ must answer for *every* speech - a global top-k would let one speech crowd out t
 
 from __future__ import annotations
 
+import os
 from collections.abc import Iterable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
@@ -72,10 +73,11 @@ def candidates_for_speech(
 
 
 def candidates_all_speeches(
-    handle: IndexHandle, qv: QueryVectors, workers: int = 6, **kw
+    handle: IndexHandle, qv: QueryVectors, workers: int | None = None, **kw
 ) -> dict[str, list[Candidate]]:
     """Retrieve for every speech in the index, in parallel."""
     ids = handle.speech_ids()
+    workers = workers or int(os.environ.get("POLICYTRAIL_WORKERS", "6"))  # Render free tier sets 1
     with ThreadPoolExecutor(max_workers=workers) as pool:
         results = list(pool.map(lambda s: candidates_for_speech(handle, s, qv, **kw), ids))
     return dict(zip(ids, results, strict=True))
