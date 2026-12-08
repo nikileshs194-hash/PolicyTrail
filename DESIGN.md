@@ -47,7 +47,7 @@ self-hosted through `@fontsource`; no external font requests.
 - Motion: expo-out, 150 to 900 ms, transform and opacity only. Reduced motion removes the scene, the smooth
   scroll and the reveal animations; the page still reads in full.
 - 3D is progressive: no WebGL or reduced motion shows the Blender still of the folder instead.
-- The speech number buttons appear only once the story starts, so they never sit on the wordmark.
+- Story progress is six dashes that fill like a loading bar (kumkum for passed speeches, ink for the current one); each dash jumps to its speech. They appear only once the story starts, so they never sit on the wordmark.
 
 ## Inner pages: the editorial system
 - **Masthead** on every inner page: a vermilion folio (01 Ask, 02 Atlas, 03 Evaluation, 404), an uppercase

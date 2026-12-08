@@ -6,7 +6,7 @@ import Lenis from "lenis";
 import Cursor from "../components/Cursor";
 import { useApp } from "../ctx";
 import { fmtDate, hasWebGL, prefersReducedMotion, SHORT } from "../lib";
-import { sceneState, storyIndex } from "../scene/state";
+import { sceneState, storyIndex, STORY_END, STORY_START } from "../scene/state";
 import type { SheetSpec } from "../scene/Scene";
 import { IconArrow } from "../components/Icons";
 
@@ -59,6 +59,12 @@ export default function Home() {
       sceneState.progress = p;
       el.style.setProperty("--hero", String(Math.max(0, 1 - p / 0.1)));
       el.classList.toggle("in-hero", p < 0.1); // the drop shadow costs a filter pass: hero only
+      // progress dashes: dash i fills on the way to speech i, so the row loads like a progress bar
+      const n = DEFAULT_ORDER.length;
+      const t = (p - STORY_START) / (STORY_END - STORY_START);
+      el.querySelectorAll<HTMLElement>(".story-progress .dash").forEach((d, i) => {
+        d.style.setProperty("--f", Math.min(1, Math.max(0, t * (n - 1) - i + 1)).toFixed(3));
+      });
       setActive((a) => {
         const n = storyIndex(p, DEFAULT_ORDER.length);
         return a === n ? a : n;
@@ -181,8 +187,8 @@ export default function Home() {
           ))}
           <div className={`story-progress ${active >= 0 ? "on" : ""}`} role="group" aria-label="Jump to a speech">
             {list.map((s, i) => (
-              <button key={s.speech_id} onClick={() => jump(i)} aria-current={active === i} aria-label={`Show ${SHORT[s.speech_id]}`}>
-                {i + 1}
+              <button key={s.speech_id} className="dash" onClick={() => jump(i)} aria-current={active === i} aria-label={`Show ${SHORT[s.speech_id]}`}>
+                <span aria-hidden="true" />
               </button>
             ))}
           </div>

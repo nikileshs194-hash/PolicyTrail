@@ -453,20 +453,49 @@ p {
   transform: none;
   transition-delay: 0s;
 }
-.story-progress button {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: 1px solid var(--line);
-  background: color-mix(in srgb, var(--card) 80%, transparent);
-  font-size: 0.72rem;
-  color: var(--ink-2);
-  transition: background var(--t-fast), color var(--t-fast);
+.story-progress {
+  gap: 6px;
 }
-.story-progress button[aria-current="true"],
-.story-progress button:hover {
+/* six dashes that fill like a loading bar as the story moves through the speeches; the button is a
+   44 px tall hit area around a 3 px track */
+.story-progress .dash {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  display: grid;
+  align-items: center;
+  cursor: pointer;
+}
+.story-progress .dash span {
+  position: relative;
+  display: block;
+  height: 3px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--ink) 14%, transparent);
+  overflow: hidden;
+  transition: height var(--t-fast) var(--ease-out);
+}
+.story-progress .dash span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--oxblood);
+  transform-origin: left center;
+  transform: scaleX(var(--f, 0));
+}
+.story-progress .dash[aria-current="true"] span::after {
   background: var(--ink);
-  color: var(--card);
+}
+.story-progress .dash:hover span,
+.story-progress .dash:focus-visible span {
+  height: 5px;
+}
+.story-progress .dash:focus-visible {
+  outline: 2.5px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 6px;
 }
 
 /* ------------------------------------------------------------------ search */
