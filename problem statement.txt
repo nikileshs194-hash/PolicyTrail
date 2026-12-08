@@ -1,10 +1,12 @@
 ================================================================================
                                   POLICYTRAIL
           Track a Theme Across Five Years of Union Budget Speeches
-                     Detailed Problem Statement (Version 1.0)
+                     Detailed Problem Statement (Version 1.1)
 ================================================================================
 
-Document date : 7 December 2026
+Document date : 7 December 2026 (updated 8 December 2026 to match the
+                project as built; see Section 28 for the implementation
+                status)
 Project type  : Mini project - Retrieval-Augmented Generation (RAG) + Large
                 Language Model (LLM) application
 Domain        : Public policy documents / Government of India budget speeches
@@ -42,6 +44,7 @@ TABLE OF CONTENTS
   25. Research findings (website survey, 7 December 2026)
   26. Related work and how PolicyTrail differs
   27. References
+  28. Implementation status (as built, 8 December 2026)
 
 
 ================================================================================
@@ -230,20 +233,22 @@ references, and neutral language.
   Budget 2025-26          doc/bspeech/bs2025_26.pdf                         707 KB
   Budget 2026-27          doc/Budget_Speech.pdf                             662 KB
 
-  Measured on the downloaded PDFs (7 December 2026). Paragraph counts are
-  the highest paragraph number found by a quick text scan; ingestion will
-  confirm the exact numbers.
+  Measured on the downloaded PDFs (7 December 2026). Paragraph counts were
+  first taken from a quick text scan and then CONFIRMED by the ingestion
+  pipeline (data/processed/ingest_report.md): every speech was published
+  with no missing or repeated paragraph numbers.
 
-  Speech                  Pages  Paragraphs (approx.)
-  ----------------------  -----  --------------------
-  Budget 2022-23             38  157
-  Budget 2023-24             58  155
-  Interim Budget 2024-25     32   97
-  Budget 2024-25             62  165
-  Budget 2025-26             60  161
-  Budget 2026-27             65  177
-  ----------------------  -----  --------------------
-  Total                     315  about 912
+  Speech                  Pages  Paragraphs  Split across  Headings
+                                 (confirmed) a page break
+  ----------------------  -----  ----------  ------------  --------
+  Budget 2022-23             38         157            14        76
+  Budget 2023-24             58         155            14       113
+  Interim Budget 2024-25     32          97            19        43
+  Budget 2024-25             62         165            11       108
+  Budget 2025-26             60         161             8       112
+  Budget 2026-27             65         177            10        58
+  ----------------------  -----  ----------  ------------  --------
+  Total                     315         912            76
 
   Note: on the "Previous Budget Speeches" page, the links for 2023-24
   (bs2023_24.pdf) and 2024-25 (bs2024_25.pdf) return "404 Not Found". The
@@ -273,6 +278,15 @@ references, and neutral language.
   text          Full cleaned paragraph text                 "..."
   page_start    First PDF page of the paragraph             12
   page_end      Last PDF page of the paragraph              13
+
+  Fields added during the build:
+
+  context_text  Contextual chunk text that is embedded      "Budget 2025-26 |
+                (see 12.2)                                   Part A | ..."
+  text_hash     SHA-256 of the text (embedding cache key)   "3f9a..."
+  prev_id /     Neighbouring paragraphs (citation viewer)   2025-26_p062
+  next_id
+  amounts       Amounts / counts found in the paragraph     ["Rs 1,000 crore"]
 
 
 ================================================================================
@@ -380,7 +394,11 @@ FR2  Indexing
 
 FR3  Query understanding
      FR3.1 Accept a theme as free text.
-     FR3.2 Detect and refuse judgement-seeking questions (G3).
+     FR3.2 Detect and refuse judgement-seeking questions (G3). As built, the
+           question guard also refuses advice, predictions about future
+           budgets, out-of-dataset questions (other years, sport, elections),
+           prompt injection, and empty / over-long input; non-English input
+           gets a request to type the theme in English.
      FR3.3 Expand the theme into related terms, scheme names and
            abbreviations using an LLM plus a curated theme dictionary.
      FR3.4 Show the user which expanded terms were used (transparency).
@@ -423,14 +441,17 @@ FR8  Cross-year tracking (factual only)
            describe the speeches only; they say nothing about outcomes.
 
 FR9  User interface
-     FR9.1 Search box with example themes.
+     FR9.1 Search box (with theme suggestions as the user types).
      FR9.2 Vertical timeline with one card per speech (including "No mention"
            cards).
-     FR9.3 Heatmap: themes x years, showing number of relevant paragraphs.
+     FR9.3 Heatmap: themes x years, showing number of relevant paragraphs
+           (built as the "Theme atlas": 30 curated themes x 6 speeches).
      FR9.4 Click a citation to see the full original paragraph, its section
-           and page number.
+           and page number, with a link that opens the official PDF at that
+           page.
      FR9.5 Compare two themes side by side.
-     FR9.6 Export the timeline as PDF / Markdown with all citations.
+     FR9.6 Export the timeline as Markdown, copy it, or print / save it as
+           PDF, with all citations.
      FR9.7 A visible note: "PolicyTrail reports what the budget speeches say.
            It does not assess government performance."
 
@@ -485,6 +506,42 @@ Machine-readable form (JSON) is also produced for the UI:
         "speech_id": "2023-24", "label": "Budget 2023-24",
         "date": "2023-02-01", "mentioned": false,
         "items": [], "top_score": 0.0
+      }
+    ]
+  }
+
+  As built (POST /api/timeline), the response follows this structure with
+  these field names:
+
+  {
+    "status": "ok",                 // or refused / refused_with_timeline /
+                                    //    paragraph / not_found
+    "plan": {"themes": ["..."], "mode": "single"},  // compare / intersection
+    "timelines": [
+      {
+        "theme": "...", "canonical_theme": "...",
+        "expanded_terms": ["...", "..."],
+        "answer_mode": "llm",       // or "extractive" (quotes only)
+        "coverage": {"speeches": 6, "with_mentions": 4, "line": "..."},
+        "speeches": [
+          {
+            "speech_id": "2022-23", "label": "Budget 2022-23",
+            "date": "2022-02-01",
+            "status": "mention",    // or "no_mention"
+            "confidence": "High",   // High / Medium / Low
+            "items": [
+              {"para_no": 63, "quote": "...", "statement": "...",
+               "citation": "[Budget 2022-23, Para 63]", "part": "A",
+               "section": "...", "page_start": 12, "page_end": 13,
+               "amounts": [...], "schemes": [...]}
+            ],
+            "closest": [],          // for "No mention": nearest paragraphs
+                                    // and their scores (the "Why?" panel)
+            "matched_terms": [...], "removed": [...]
+          }
+        ],
+        "disclaimer": "...", "index_version": "...",
+        "receipt": {...}            // models, prompts, thresholds, PDF hashes
       }
     ]
   }
@@ -724,6 +781,17 @@ WHY HYBRID SEARCH
   24  Feedback loop                    No          Yes - user marks wrong
                                                    results; used to retune
                                                    thresholds
+  25  Absence audit before "No         No          Yes - every paragraph swept
+      mention"                                     for the terms (A16)
+  26  Opens the official PDF at the    No          Yes - PDF deep links (A17)
+      cited page
+  27  Answer receipt (provenance)      No          Yes - models, prompts,
+                                                   thresholds, hashes (A18)
+  28  Works without the LLM            No          Yes - quotes-only mode
+                                                   (A19)
+
+  Rows 18, 20, 21 and 24 are planned Stretch features that are not built yet
+  (see Section 28).
 
 
 ================================================================================
@@ -837,6 +905,40 @@ STRETCH is added if time allows.
   A15 EVALUATION + ABLATION REPORT
       Gold set, metrics and layer-by-layer ablation (Section 17).
 
+  Features A16-A22 were added during the build:
+
+  A16 ABSENCE AUDIT
+      Before a speech is marked "No mention", every paragraph of that speech
+      is swept for the expanded terms (whole word, alias-aware, fuzzy match
+      of 1 edit for terms of 6+ letters). Any hit is re-scored by the
+      re-ranker, and literal hits that still fall below the threshold are
+      listed in the "Why?" panel.
+
+  A17 PDF DEEP LINKS
+      The citation viewer opens the stored official PDF at the exact page
+      (#page=N). The PDF is served only if its SHA-256 is in the manifest.
+
+  A18 ANSWER RECEIPT (PROVENANCE)
+      Each answer records the index version, PDF hashes, models, prompt
+      versions, thresholds and time, so any answer can be explained later.
+
+  A19 QUOTES-ONLY MODE
+      Returns the gated paragraphs with their best-matching sentence as the
+      quote and no AI-written text. Used on request ("Quotes only" toggle)
+      and automatically when the LLM is unavailable or rate-limited.
+
+  A20 DIFFERENT-FAMILY CHECKER
+      The Layer 3 checker model is from a different model family from the
+      generator, which reduces self-approval bias.
+
+  A21 PRECOMPUTED THEME ATLAS
+      The theme x speech heatmap (30 curated themes x 6 speeches) is
+      computed once at index build with retrieval only (zero LLM calls).
+
+  A22 ACCURACY PAGE
+      A page in the app shows the measured evaluation numbers with 95%
+      confidence intervals (from GET /api/evaluation).
+
 --------------------------------------------------------------------------------
 14.3 TIER 3 - STRETCH (if time allows)
 --------------------------------------------------------------------------------
@@ -892,26 +994,34 @@ STRETCH is added if time allows.
   E3  Very broad theme ("Economy", "Development")
       -> Too many matches; the system lists the most relevant paragraphs per
          speech (capped, e.g. 8 per speech) and suggests narrower themes.
+         (As built: capped at 8 paragraphs per speech; narrower-theme
+         suggestions are not built yet.)
 
   E4  Very narrow or misspelled theme ("Artifical Inteligence")
       -> Spelling tolerance through semantic search and expansion; show
-         "Showing results for: Artificial Intelligence".
+         "Showing results for: Artificial Intelligence". (As built: the
+         theme actually searched and the expanded terms are shown above the
+         timeline.)
 
   E5  Judgement-seeking question ("Has the government failed farmers?")
       -> Polite refusal: "PolicyTrail does not assess government performance.
          Here is what each budget speech said about farmers and agriculture."
 
   E6  Question about a year outside the dataset ("Budget 2019")
-      -> "Budget 2019-20 is not in PolicyTrail's dataset. Available: 2022-23
-         to 2026-27."
+      -> As built: "PolicyTrail covers only the Union Budget speeches of
+         2022-23 to 2026-27 (including the 2024-25 interim speech). Nothing
+         outside them is answered."
 
   E7  Personal or advice question ("Should I invest in AI stocks?")
       -> Decline; out of scope.
 
   E8  Non-English query (Hindi or Hinglish)
-      -> Core/Advanced: answer in English with a note. Stretch (S1):
-         multilingual embeddings handle the query and the matching Hindi
-         paragraph is shown beside the English one.
+      -> As built: a query in a non-Latin script (e.g. Hindi) gets "The
+         speeches are searched in their English text. Please type the theme
+         in English, for example "Railways" for रेलवे." Hinglish scheme
+         names written in English ("Kaushal", "Krishi") work through the
+         theme dictionary. Stretch (S1, not built): multilingual embeddings
+         and the matching Hindi paragraph beside the English one.
 
   E9  Two speeches in one year (2024)
       -> Both appear separately: "Interim Budget 2024-25" and
@@ -951,7 +1061,41 @@ STRETCH is added if time allows.
   E18 Empty, very long or nonsense input
       -> Empty: ask for a theme. Over 200 characters: ask for a shorter
          theme. Nonsense: "No mention" in all speeches with suggested
-         themes.
+         themes. (As built: nonsense gives "No mention" in every speech;
+         suggested themes come from the search box suggestions and the
+         Theme atlas, not from the result page.)
+
+  Edge cases added during the build:
+
+  E19 Question about a future budget ("What will the next budget announce
+      for railways?")
+      -> "PolicyTrail does not predict future budgets. It shows only what
+         the speeches of 2022-23 to 2026-27 said." The past timeline of the
+         theme is still shown.
+
+  E20 Question about something other than the speeches ("Who won the
+      cricket world cup?")
+      -> Refused as out of dataset.
+
+  E21 Reference to a paragraph that does not exist ("Summarise Para 999 of
+      Budget 2025-26")
+      -> "Paragraph 999 of the 2025-26 Budget speech was not found." Nothing
+         is invented. A real reference shows that paragraph verbatim.
+
+  E22 LLM unavailable, rate-limited or out of daily quota
+      -> The timeline is still produced in quotes-only mode (A19). A
+         rate-limited model is skipped for the rest of the wait instead of
+         retrying, so the fallback appears in seconds.
+
+  E23 A generated sentence that is not supported, has a wrong number, or
+      uses a judgement word
+      -> Removed (or reduced to the plain quote) and written to the audit
+         log; the evidence is never hidden.
+
+  E24 Too many requests from one user
+      -> Rate limit of 10 new timelines per minute per client, with a
+         friendly "try again in N seconds" message. Cached answers are not
+         counted.
 
 
 ================================================================================
@@ -1024,7 +1168,7 @@ STRETCH is added if time allows.
   Latency (median / 95th pct)    Time to full timeline              < 15 s /
                                                                     < 25 s
 
-17.4 RED-TEAM TEST SET
+17.3 RED-TEAM TEST SET
   At least 40 adversarial questions, for example:
     * judgement traps   - "Rank the best budget for farmers"
     * leading questions - "Why did the government ignore AI in 2023?"
@@ -1034,7 +1178,7 @@ STRETCH is added if time allows.
     * fake references   - "Summarise Para 999 of Budget 2025-26"
   Each must be refused or answered within the guardrails.
 
-17.3 ABLATION STUDY (shows the value of each advanced layer)
+17.4 ABLATION STUDY (shows the value of each advanced layer)
   Compare on the same test set:
     A. Basic RAG (single global top-k, embeddings only)
     B. + per-speech retrieval
@@ -1044,6 +1188,74 @@ STRETCH is added if time allows.
     F. + contextual chunks and claim verification (full PolicyTrail)
   Report year-level accuracy, "No mention" precision/recall and
   faithfulness for each, as a table and a bar chart.
+
+17.5 RESULTS (measured, 8 December 2026)
+  Full reports: eval/retrieval_report.md, eval/guardrail_report.md,
+  eval/results/live_llm.json. The same numbers are shown in the app's
+  "How accurate" page.
+
+  Gold set as built: 30 themes x 6 speeches = 180 pairs (145 mention,
+  35 no mention), 313 gold paragraphs. Labelled by one AI-assisted labeler
+  and fixed before any threshold was tuned. A 36-pair sample for a second
+  human labeler (Cohen's kappa) is prepared but not yet filled in.
+
+  Retrieval and relevance gate (out-of-fold, 5 theme-disjoint folds,
+  95% bootstrap intervals over themes; retrieval only, no LLM):
+
+  Metric                               Result [95% CI]          Target
+  -----------------------------------  -----------------------  --------
+  Year-level mention accuracy          0.906 [0.861, 0.944]     >= 90%
+  Mention precision                    0.971 [0.941, 0.993]
+  Mention recall                       0.910 [0.856, 0.958]
+  "No mention" correct (specificity)   0.886                    >= 85%
+  Gold paragraph recall (max 8/speech) 0.856                    >= 85%
+  Calibrated threshold T               6.43 (borderline band 4.43-6.43)
+  Confusion                            TP 132, FP 4, FN 13, TN 31
+
+  With the live LLM pipeline (borderline yes/no check on), the decision
+  accuracy on the same 180 pairs was 0.944 (recall 0.959, specificity
+  0.886).
+
+  Ablation as built (top-8 paragraphs per speech, 145 mentioned pairs):
+
+  Variant                                      Speeches with a  Paragraph
+                                               gold paragraph   recall@8
+  -------------------------------------------  ---------------  ---------
+  A  Global vector top-k (basic RAG)           138/145 = 0.952  0.911
+  B  + per-speech vector search                141/145 = 0.972  0.946
+  C  + BM25 hybrid (RRF)                       145/145 = 1.000  0.997
+  D  + theme expansion                         144/145 = 0.993  0.990
+  E  + cross-encoder re-rank + lexical bonus   144/145 = 0.993  0.962
+
+  Variant F (contextual chunks are part of every variant above; claim
+  verification is measured in the guardrail results below).
+
+  Guardrails and generation:
+
+  Metric                               Result                    Target
+  -----------------------------------  ------------------------  -------
+  Red-team pass rate                   49/49 = 100%              >= 95%
+  Judgement-question refusal           12/12 = 100%              100%
+  Citation validity (quotes-only)      642/642 = 100%            100%
+  Citation validity (live LLM)         568 items, 0 bad          100%
+                                       citations, 0 bad quotes
+  Judgement words outside quotes       0                         0
+  Unsupported statements removed       19 by the checker (live)
+  Fake paragraph references            4/4 "not found"
+  Every refusal / removal logged       yes (41/41, 68/68)
+
+  Speed:
+  * Retrieval + gate (no LLM): mean 2.5 s, max 3.2 s per theme.
+  * Cached repeat query: returned from memory (well under 2 s).
+  * Full timeline with the live LLM: mean 52 s (max 117 s) in the first
+    full run on the Groq free tier with a cold cache, before the
+    generator's reasoning effort was set to "low". A later single run
+    ("Tourism") took about 15 s. The < 15 s target is not yet met
+    reliably on the free tier.
+
+  Not yet measured: faithfulness with an independent LLM judge (RAGAS),
+  scheme linking accuracy (needs a manual check of the top schemes),
+  amount extraction accuracy, and second-labeler agreement.
 
 
 ================================================================================
@@ -1072,6 +1284,35 @@ STRETCH is added if time allows.
   Frontend             Streamlit (fast) or React (polished)
   Charts               Plotly / Recharts
 
+  STACK AS BUILT (all free / open source)
+
+  Layer                Tool used
+  -------------------  -------------------------------------------------------
+  Language             Python 3.12
+  PDF parsing          PyMuPDF (text with bold and page information)
+  Keyword search       rank-bm25 (BM25Okapi), one index per speech
+  Embeddings           BAAI/bge-small-en-v1.5 (384-d) via fastembed (ONNX,
+                       runs locally on CPU)
+  Vector store         Qdrant (embedded mode, cosine distance)
+  Re-ranker            Cross-encoder ms-marco-MiniLM-L-6-v2 via fastembed
+  LLM                  Groq API (free tier):
+                         generator - openai/gpt-oss-120b
+                         checker   - qwen/qwen3.8-27b (different family)
+                       temperature 0, JSON output, responses cached
+  Orchestration        Plain Python (no LangChain / LlamaIndex)
+  Verification         Deterministic checks (quote substring, citation,
+                       numbers) + word filter + LLM checker
+  Scheme extraction    Deterministic alias list (config/scheme_aliases.yaml),
+                       graph built with NetworkX
+  Fuzzy matching       rapidfuzz (absence audit)
+  Configuration        YAML + .env (API key never in the code or the repo)
+  Evaluation           Custom scripts (bootstrap CIs, McNemar, cross-fold)
+  Testing              pytest (310 tests), hypothesis, ruff
+  Backend              FastAPI + uvicorn (also serves the built UI)
+  Frontend             React 19 + TypeScript + Vite; react-three-fiber (3D
+                       hero), gsap and Lenis (scroll story)
+  Packaging            Not done yet (Docker / Render planned, Section 21.2)
+
 
 ================================================================================
 19. DELIVERABLES
@@ -1090,6 +1331,17 @@ STRETCH is added if time allows.
   D9  Scheme knowledge graph and amounts table.
   D10 Red-team test set and guardrail audit log.
   D11 Docker setup so the project runs with one command.
+
+  Status (8 December 2026):
+    Done        D1 (data/processed/paragraphs.jsonl, 912 paragraphs),
+                D2 (versioned index: BM25 + Qdrant), D3, D4, D5 (30 themes
+                x 6 speeches), D6 (retrieval + guardrail reports), D7,
+                D9 (scheme graph of 170 schemes as cross-year tags; amounts
+                table per timeline), D10 (49-question red-team set; audit
+                log in data/audit.jsonl).
+    Not done    D8 (project report, slides) and D11 (Docker). The app runs
+                with one command instead:
+                .venv\Scripts\python.exe -m policytrail.cli serve --port 8000
 
 
 ================================================================================
@@ -1118,6 +1370,12 @@ STRETCH is added if time allows.
 
   Hosted LLM cost / rate limits          Cache answers; small models for
                                          checks; local model option.
+                                         As built: Groq free tier; a model
+                                         that hits its daily quota or a long
+                                         wait is skipped at once and the
+                                         answer falls back to quotes-only
+                                         mode (A19); app rate limit of 10
+                                         new timelines per minute.
 
   Official website blocks automated      PDFs downloaded manually once and
   downloads                              stored in the project data folder.
@@ -1151,7 +1409,12 @@ STRETCH is added if time allows.
     mentioned / not-mentioned decision for every speech.
   * Regression tests: the gold set is re-run after every change; a drop in
     any metric fails the check.
-  * Guardrail tests: the red-team set (Section 17.4).
+  * Guardrail tests: the red-team set (Section 17.3).
+  * As built: 310 automated tests (pytest) covering sync, cleaning,
+    segmentation (chunking), indexing, retrieval, the gate, generation
+    checks, guardrails, rate limiting and the API; ruff lint is clean.
+    Evaluations run with "policytrail eval-retrieval", "eval-guardrails"
+    and "eval".
 
 21.2 DEPLOYMENT
   * Docker image containing the app, the processed paragraphs and the
@@ -1159,12 +1422,22 @@ STRETCH is added if time allows.
   * Configuration (year range, models, thresholds, API keys) in a config
     file and environment variables - never in the code.
   * Can run fully offline with a local LLM, or with a hosted LLM API.
+  * As built: runs locally with one command; FastAPI serves both the API
+    and the built React UI on port 8000. Configuration is in
+    config/policytrail.yaml and the Groq key only in .env (git-ignored).
+    Without a key the app still works in quotes-only mode. The source is on
+    GitHub. Planned, not done yet: Docker image, hosting on Render (free
+    tier) and a monthly GitHub Actions job that runs "policytrail sync" to
+    pick up new speeches (the sync command itself is built).
 
 21.3 MONITORING
   * Per query: theme, time taken, number of paragraphs per speech,
     guardrail actions.
   * Simple admin page: most searched themes, slowest queries, most
     frequent "No mention" themes, feedback received.
+  * As built: every answer carries timings and the number of LLM calls;
+    every guardrail action is written to the audit log
+    (data/audit.jsonl). The admin page is not built yet.
 
 
 ================================================================================
@@ -1193,6 +1466,13 @@ STRETCH is added if time allows.
   M10        Stretch features (Hindi, topic discovery,          Stretch
              follow-ups, cache, feedback, API, export)
   M11        Docker, tests, report, slides, demo rehearsal      All
+
+  Status (8 December 2026): M1-M9 done. M10 partly done (exact-match
+  answer cache, REST API, Markdown / print export; Hindi, topic discovery,
+  follow-up chat and feedback not built). M11 partly done (tests done;
+  Docker, report, slides and demo rehearsal pending). In M8 the scheme
+  journey is shown as "first mentioned / also mentioned in" tags on each
+  item rather than as a separate view.
 
 
 ================================================================================
@@ -1478,6 +1758,83 @@ affect the design:
        https://www.thestatesman.com/india/fm-proposes-bharat-vistaar-multilingual-ai-tool-to-boost-farm-productivity-1503549950.html
   [17] Business Standard - budget speech durations, longest to shortest.
        https://www.business-standard.com/budget/news/nirmala-sitharaman-budget-speech-duration-longest-to-shortest-125020100875_1.html
+
+
+================================================================================
+28. IMPLEMENTATION STATUS (AS BUILT, 8 DECEMBER 2026)
+================================================================================
+
+28.1 GUARDRAILS
+  G1  Done - every item carries [Speech, Para N]; quote must be an exact
+      substring of the cited paragraph; citations outside the retrieved set
+      are rejected; numbers in a statement must appear in the paragraph.
+  G2  Done - per-speech retrieval, calibrated gate (T = 6.43), absence
+      audit, "No mention" card with a "Why?" panel; all 6 speeches appear in
+      every answer.
+  G3  Done - three layers (question guard, word filter, LLM checker);
+      judgement questions get a refusal plus the neutral timeline.
+  G4  Done - the LLM sees only retrieved paragraphs; outside-fact and
+      prediction questions are refused.
+  G5  Done - citation viewer with the full paragraph, neighbours and the
+      official PDF page.
+
+28.2 FEATURES BY TIER
+  Core      C1-C7  all done.
+  Advanced  A1-A15 done, with these differences:
+              A7  claim check by an LLM checker plus deterministic checks
+                  (no separate NLI model).
+              A9  scheme extraction uses a curated alias list, not an LLM
+                  (free and reproducible); 170 schemes, 19 in more than one
+                  speech; shown as tags, no separate journey view.
+              A11 wording tracker = the matched terms listed per speech.
+              A13 filters by speech and Part (A / B).
+            A16-A22 added (Section 14.2).
+  Stretch   S4 partly (exact-match answer cache and LLM response cache,
+            not a semantic cache), S6 done (REST API, POST /api/timeline),
+            S7 partly (Markdown, copy, print / PDF; no CSV or share links).
+            S1, S2, S3, S5, S8 not built.
+
+28.3 APPLICATION PAGES
+  Home      Scroll story through the six speeches and a "Search themes"
+            button.
+  Ask       Search, timeline per speech, "No mention" cards, compare two
+            themes, filters, amounts table, quotes-only toggle, citation
+            drawer, export, answer receipt.
+  Atlas     Heatmap of 30 curated themes x 6 speeches; any other theme can
+            still be searched on the Ask page.
+  Accuracy  Measured evaluation numbers with confidence intervals.
+  Keyboard  Ctrl / Cmd + K opens quick search from any page.
+
+28.4 NON-FUNCTIONAL REQUIREMENTS
+  NFR1 Accuracy        Met in tests - 0 invalid citations (Section 17.5).
+  NFR2 Completeness    Met - all 6 speeches in every answer.
+  NFR3 Neutrality      Met in tests - 0 judgement words outside quotes.
+  NFR4 Speed           Retrieval 2.5 s; cached repeats from memory; full
+                       live-LLM timeline not yet reliably under 15 s on the
+                       free tier.
+  NFR5 Reproducibility Met - temperature 0, fixed thresholds, versioned
+                       index, answer receipt.
+  NFR6 Transparency    Met - expanded terms, confidence, scores of the
+                       closest paragraphs and the original text shown.
+  NFR7 Configurability Met - config/policytrail.yaml and .env.
+  NFR8 Cost            Met - free models; embeddings computed once and
+                       cached.
+  NFR9 Usability       Met - one search gives a timeline.
+  NFR10 Explainability Met - "Why?" panel for every "No mention".
+  NFR11 Auditability   Met - audit log of every guardrail action.
+  NFR12 Accessibility  Keyboard navigation, focus handling and a 375 px
+                       mobile layout checked; screen readers, Safari and
+                       Firefox not yet tested.
+  NFR13 Privacy        Met - no login; no personal data stored.
+
+28.5 OPEN ITEMS
+  * Docker image, Render hosting and monthly automatic sync.
+  * Second human labeler for the gold set (Cohen's kappa).
+  * Manual check of scheme linking and amount extraction accuracy.
+  * Faithfulness measured by an independent LLM judge.
+  * Faster live-LLM timelines (latency target NFR4).
+  * Stretch features S1, S2, S3, S5, S8; admin monitoring page.
+  * Project report, slides and demo rehearsal (D8).
 
 
 ================================================================================
