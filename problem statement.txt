@@ -1207,14 +1207,19 @@ STRETCH is added if time allows.
   Year-level mention accuracy          0.906 [0.861, 0.944]     >= 90%
   Mention precision                    0.971 [0.941, 0.993]
   Mention recall                       0.910 [0.856, 0.958]
-  "No mention" correct (specificity)   0.886                    >= 85%
+  "No mention" precision               0.705 (31 of 44)         >= 90%
+                                                                (MISSED)
+  "No mention" recall (specificity)    0.886 (31 of 35)         >= 85%
   Gold paragraph recall (max 8/speech) 0.856                    >= 85%
   Calibrated threshold T               6.43 (borderline band 4.43-6.43)
   Confusion                            TP 132, FP 4, FN 13, TN 31
 
   With the live LLM pipeline (borderline yes/no check on), the decision
   accuracy on the same 180 pairs was 0.944 (recall 0.959, specificity
-  0.886).
+  0.886) and "No mention" precision rose to 0.84 (31 of 37) - still below
+  the 90% target. The false "No mention" cases are mostly themes with weak
+  vocabulary (green energy, electric vehicles, banking); the theme
+  dictionary and the borderline check are the levers to improve it.
 
   Ablation as built (top-8 paragraphs per speech, 145 mentioned pairs):
 
@@ -1413,8 +1418,10 @@ STRETCH is added if time allows.
   * As built: 310 automated tests (pytest) covering sync, cleaning,
     segmentation (chunking), indexing, retrieval, the gate, generation
     checks, guardrails, rate limiting and the API; ruff lint is clean.
-    Evaluations run with "policytrail eval-retrieval", "eval-guardrails"
-    and "eval".
+    Evaluations run with "policytrail eval-retrieval" and
+    "policytrail eval-guardrails"; the live-LLM results came from a
+    one-off run. A single "policytrail eval" command is planned but not
+    built yet.
 
 21.2 DEPLOYMENT
   * Docker image containing the app, the processed paragraphs and the
@@ -1828,6 +1835,8 @@ affect the design:
   NFR13 Privacy        Met - no login; no personal data stored.
 
 28.5 OPEN ITEMS
+  * Raise "No mention" precision to the 90% target (now 0.705 retrieval-
+    only, 0.84 with the live LLM check).
   * Docker image, Render hosting and monthly automatic sync.
   * Second human labeler for the gold set (Cohen's kappa).
   * Manual check of scheme linking and amount extraction accuracy.
