@@ -1,13 +1,15 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Environment, Lightformer } from "@react-three/drei";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Environment, Lightformer, useGLTF } from "@react-three/drei";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { sceneState, STORY_END, STORY_START } from "./state";
 
 /**
- * The signature visual: six paper sheets (the six Budget speeches) standing on a rising spiral, a
- * golden thread (the "trail") running through all of them, and one bead travelling along it as the
- * visitor scrolls. Everything is procedural: no external models, textures or HDRIs are downloaded.
+ * The signature visual. Hero: the bahi-khata, the red cloth folder carried on Budget day, modelled
+ * in Blender (ui/blender/bahi_khata.py) and loaded as /models/bahi-khata.glb. On scroll it shrinks
+ * to the start of the trail, the six speeches come out of it as paper sheets on a rising spiral, and
+ * a marigold thread draws itself through them with one bead travelling along it. Nothing is fetched
+ * from a third party: the model is served by PolicyTrail itself, lighting is procedural.
  */
 
 export interface SheetSpec {
@@ -15,6 +17,12 @@ export interface SheetSpec {
   caption: string; // small line printed on the sheet
 }
 
+const smooth = (x: number) => x * x * (3 - 2 * x);
+const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
+/** 0 in the hero, 1 once the pages are out: drives the folder, the sheets and the thread. */
+const emerge = (p: number, delay = 0) => smooth(clamp01((p - 0.025 - delay) / 0.085));
+
+const KHATA_TUCK = new THREE.Vector3(-1.75, -2.45, 1.25); // where the thread begins
 const R = 3.1; // spiral radius
 const RISE = 0.55; // vertical step per sheet
 const TURN = 0.98; // radians per sheet
@@ -33,10 +41,10 @@ function makeTexture(spec: SheetSpec): THREE.CanvasTexture {
   c.width = w;
   c.height = h;
   const g = c.getContext("2d")!;
-  g.fillStyle = "#fbf8f2";
+  g.fillStyle = "#fcf8f2";
   g.fillRect(0, 0, w, h);
   // faint ruled lines like a printed speech
-  g.strokeStyle = "rgba(60,48,32,0.14)";
+  g.strokeStyle = "rgba(40,36,70,0.13)";
   g.lineWidth = 2;
   for (let y = 430; y < h - 70; y += 34) {
     const len = 60 + ((y * 7) % 90);
@@ -45,19 +53,24 @@ function makeTexture(spec: SheetSpec): THREE.CanvasTexture {
     g.lineTo(w - 64 - len, y);
     g.stroke();
   }
-  g.fillStyle = "#6a6054";
+  g.fillStyle = "#635f76";
   g.font = '500 30px "Schibsted Grotesk Variable", system-ui, sans-serif';
   g.fillText("UNION BUDGET", 64, 96);
-  g.fillStyle = "#1a1612";
-  g.font = '400 176px "Instrument Serif", serif';
+  g.fillStyle = "#1c1a2b";
   const [a, b] = spec.label.split("–");
+  let size = 176; // shrink long labels ("Interim 2024") to fit the sheet
+  g.font = `400 ${size}px "Instrument Serif", serif`;
+  while (g.measureText(a).width > w - 112 && size > 60) {
+    size -= 4;
+    g.font = `400 ${size}px "Instrument Serif", serif`;
+  }
   g.fillText(a, 56, 290);
   if (b) {
-    g.fillStyle = "#8a2818";
+    g.fillStyle = "#b8321f";
     g.font = 'italic 400 120px "Instrument Serif", serif';
     g.fillText("–" + b, 62, 392);
   }
-  g.fillStyle = "#6a6054";
+  g.fillStyle = "#635f76";
   g.font = '400 28px "Schibsted Grotesk Variable", system-ui, sans-serif';
   g.fillText(spec.caption, 64, h - 36);
   const t = new THREE.CanvasTexture(c);
@@ -98,12 +111,18 @@ function Sheet({ spec, index }: { spec: SheetSpec; index: number }) {
   useEffect(() => () => geo.dispose(), [geo]);
 
   useFrame(({ clock }) => {
-    if (!ref.current || sceneState.reduced) return;
-    ref.current.position.y = pos.y + Math.sin(clock.elapsedTime * 0.6 + index) * 0.035;
+    const g = ref.current;
+    if (!g) return;
+    const e = emerge(sceneState.progress, index * 0.011);
+    g.visible = e > 0.002;
+    g.position.lerpVectors(KHATA_TUCK, pos, e);
+    g.scale.setScalar(0.12 + 0.88 * e);
+    g.rotation.set(0, yaw * e - 0.4 * (1 - e), (1 - e) * 0.5);
+    if (!sceneState.reduced) g.position.y += Math.sin(clock.elapsedTime * 0.6 + index) * 0.035 * e;
   });
 
   return (
-    <group ref={ref} position={pos} rotation={[0, yaw, 0]}>
+    <group ref={ref} position={pos} rotation={[0, yaw, 0]} visible={false}>
       <mesh geometry={geo} castShadow>
         <meshPhysicalMaterial
           key={map ? "textured" : "plain"}
@@ -127,7 +146,7 @@ function Sheet({ spec, index }: { spec: SheetSpec; index: number }) {
 
 function useThread() {
   return useMemo(() => {
-    const pts: THREE.Vector3[] = [new THREE.Vector3(-1.6, -2.2, 1.4)];
+    const pts: THREE.Vector3[] = [KHATA_TUCK.clone().add(new THREE.Vector3(0.1, 0.25, 0))];
     for (let i = 0; i < 6; i++) {
       const { pos, yaw } = sheetPose(i);
       // pass through the sheet slightly in front of and behind its plane
@@ -148,7 +167,12 @@ function Thread() {
   useEffect(() => () => tube.dispose(), [tube]);
 
   useFrame(() => {
+    // the thread unspools out of the folder, then the bead rides it through the story
+    const drawn = emerge(sceneState.progress, 0.02);
+    const total = tube.index ? tube.index.count : 0;
+    tube.setDrawRange(0, Math.floor((total * drawn) / 3) * 3);
     if (!beadRef.current) return;
+    beadRef.current.visible = drawn > 0.6;
     const t = THREE.MathUtils.clamp(
       0.04 + ((sceneState.progress - 0.02) / (STORY_END - 0.02)) * 0.92,
       0,
@@ -160,11 +184,11 @@ function Thread() {
   return (
     <group>
       <mesh geometry={tube}>
-        <meshStandardMaterial color="#c79b52" metalness={1} roughness={0.22} envMapIntensity={1.5} />
+        <meshStandardMaterial color="#e2a43a" metalness={1} roughness={0.25} envMapIntensity={1.4} />
       </mesh>
       <mesh ref={beadRef}>
         <sphereGeometry args={[0.085, 32, 32]} />
-        <meshStandardMaterial color="#e6c27a" metalness={1} roughness={0.12} envMapIntensity={2} />
+        <meshStandardMaterial color="#f6c46b" metalness={1} roughness={0.12} envMapIntensity={2} />
       </mesh>
     </group>
   );
@@ -192,12 +216,94 @@ function Dust() {
   });
   return (
     <points ref={ref} geometry={geo}>
-      <pointsMaterial color="#b08a4a" size={0.028} sizeAttenuation transparent opacity={0.55} depthWrite={false} />
+      <pointsMaterial color="#e2a43a" size={0.028} sizeAttenuation transparent opacity={0.55} depthWrite={false} />
     </points>
   );
 }
 
-const smooth = (x: number) => x * x * (3 - 2 * x);
+
+
+const MODEL_URL = "/models/bahi-khata.glb";
+
+/** A fine woven-cloth normal map, drawn once, so the folder reads as fabric rather than plastic. */
+function weaveNormal(): THREE.CanvasTexture {
+  const n = 64;
+  const c = document.createElement("canvas");
+  c.width = c.height = n;
+  const g = c.getContext("2d")!;
+  const img = g.createImageData(n, n);
+  for (let y = 0; y < n; y++)
+    for (let x = 0; x < n; x++) {
+      const over = ((x >> 2) + (y >> 2)) % 2 === 0; // basket weave: warp over weft, alternating
+      const u = Math.sin(((over ? x : y) % 4) / 4 * Math.PI);
+      const nx = over ? 0 : (u - 0.5) * 0.9;
+      const ny = over ? (u - 0.5) * 0.9 : 0;
+      const i = (y * n + x) * 4;
+      img.data[i] = 128 + nx * 127;
+      img.data[i + 1] = 128 + ny * 127;
+      img.data[i + 2] = 255;
+      img.data[i + 3] = 255;
+    }
+  g.putImageData(img, 0, 0);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(26, 26);
+  return t;
+}
+
+function Khata() {
+  const { scene } = useGLTF(MODEL_URL, false);
+  const ref = useRef<THREE.Group>(null);
+  const narrow = typeof window !== "undefined" && window.innerWidth < 880;
+  const hero = useMemo(
+    () => ({ pos: narrow ? new THREE.Vector3(0.15, -0.35, 1.4) : new THREE.Vector3(0.3, -0.78, 1.6), scale: narrow ? 1.05 : 1.28 }),
+    [narrow],
+  );
+  useEffect(() => {
+    const weave = weaveNormal();
+    scene.traverse((o) => {
+      const m = (o as THREE.Mesh).material as THREE.MeshPhysicalMaterial | undefined;
+      if (!m) return;
+      if (m.name.startsWith("Cloth")) {
+        // a shade brighter and warmer than the plate behind it, so the folder lifts off the field
+        m.color.set(m.name === "ClothFlap" ? "#c73a22" : "#d8492c");
+        m.sheenColor = new THREE.Color("#ffc2a6");
+        m.sheen = 0.9;
+        m.normalMap = weave;
+        m.normalScale = new THREE.Vector2(0.45, 0.45);
+        m.needsUpdate = true;
+      }
+      if (m.name === "Gold" || m.name === "Cord") {
+        m.envMapIntensity = 2.2;
+        m.roughness = Math.max(m.roughness, 0.32);
+      }
+    });
+    return () => weave.dispose();
+  }, [scene]);
+
+  useFrame(({ clock }) => {
+    const g = ref.current;
+    if (!g) return;
+    const p = sceneState.progress;
+    const e = emerge(p);
+    const time = sceneState.reduced ? 0 : clock.elapsedTime;
+    g.position.lerpVectors(hero.pos, KHATA_TUCK, e);
+    g.position.y += Math.sin(time * 0.8) * 0.06 * (1 - e);
+    g.scale.setScalar(THREE.MathUtils.lerp(hero.scale, 0.42, e));
+    // the LUMEN diagonal in the hero, settling flat as it becomes the start of the trail
+    g.rotation.set(
+      0.12 - sceneState.py * 0.12 * (1 - e) + e * 0.25,
+      -0.42 + Math.sin(time * 0.35) * 0.12 * (1 - e) + sceneState.px * 0.25 * (1 - e) + e * 0.9,
+      -0.5 * (1 - e) - 0.1 * e,
+    );
+  });
+  return (
+    <group ref={ref}>
+      <primitive object={scene} />
+    </group>
+  );
+}
+useGLTF.preload(MODEL_URL, false);
 
 function Rig({ count }: { count: number }) {
   const { camera } = useThree();
@@ -251,13 +357,14 @@ function Rig({ count }: { count: number }) {
 function Lights() {
   return (
     <>
-      <ambientLight intensity={0.55} color="#fff6e6" />
-      <directionalLight position={[4, 6, 5]} intensity={1.7} color="#fff1d6" />
+      <ambientLight intensity={0.6} color="#fff4ea" />
+      <directionalLight position={[4, 6, 5]} intensity={2.1} color="#fff1d6" />
       <directionalLight position={[-5, 2, -3]} intensity={0.5} color="#ffe2c2" />
       <Environment resolution={256} frames={1}>
         <Lightformer form="rect" intensity={3.2} color="#fff3dc" position={[0, 5, 4]} scale={[10, 2.5, 1]} />
         <Lightformer form="rect" intensity={1.6} color="#ffd9a8" position={[-6, 1, 2]} rotation-y={Math.PI / 2} scale={[8, 3, 1]} />
         <Lightformer form="ring" intensity={2} color="#ffffff" position={[5, 2, -3]} scale={4} />
+        <Lightformer form="rect" intensity={2.4} color="#fff8ee" position={[0, 0, 8]} scale={[6, 6, 1]} />
       </Environment>
     </>
   );
@@ -296,6 +403,9 @@ export default function Scene({ sheets }: { sheets: SheetSpec[] }) {
           ))}
           <Thread />
           <Dust />
+          <Suspense fallback={null}>
+            <Khata />
+          </Suspense>
         </group>
       </Canvas>
     </div>

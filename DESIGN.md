@@ -7,31 +7,47 @@ A student, journalist or researcher on a deadline who needs what each Union Budg
 theme, with a paragraph they can quote and check. They do not want a chatbot; they want a trail they can
 verify in under a minute.
 
-## Visual world: the ledger room
-Warm ivory paper, ink, oxblood and aged gold, like a bound record. Light only. The hero is a giant serif
-wordmark overlapped by a 3D scene: six paper sheets (the six speeches) on a rising spiral, threaded by a
-gold line with a travelling bead. The same thread becomes the vertical timeline on the results page.
+## Visual world: kumkum and peacock (v2)
+Rice paper, indigo-black ink, and the colours of Budget day: the vermilion cloth of the bahi-khata
+folder, its marigold cord, and peacock teal for "mentioned". Light only. The hero follows the
+reference reel's LUMEN frame: a giant ivory wordmark on a full-bleed vermilion plate, cut diagonally by
+a real 3D object, here the bahi-khata itself, modelled in Blender (`ui/blender/bahi_khata.py`) with six
+speech pages showing at its top edge. On scroll the plate fades, the folder shrinks to the start of the
+trail, the six sheets come out of it onto a rising spiral, and the marigold thread draws itself through
+them. The same thread becomes the vertical timeline on the results page. The State Emblem that the
+real folder carries is left off on purpose; a plain guilloché medallion stands in.
 
 | token | value | use |
 |---|---|---|
-| paper | `#f4eee3` | page |
-| card | `#fbf8f2` | cards, drawer |
-| ink | `#1a1612` | text |
-| oxblood | `#8a2818` | alerts, links in focus |
-| gold / gold-text | `#b08a4a` / `#7d5f2a` | thread, citation chips (text uses the darker gold for contrast) |
-| sage | `#2c5a45` | "mentioned" |
-| stone | warm grey | "no mention" |
+| paper | `#f5eee4` | page |
+| card | `#fcf8f2` | cards, drawer |
+| ink | `#1c1a2b` | text (indigo-black) |
+| kumkum / kumkum-ink | `#b8321f` / `#8e2414` | hero plate, folder cloth, accents; darker value for text |
+| marigold / marigold-ink | `#e2a43a` / `#845508` | thread, cord, citation chips (text uses the darker value) |
+| peacock | `#0e5c5a` | "mentioned" |
+| on-khata | `#fcf1e3` | ivory text on the vermilion plate (5.6:1) |
+
+CSS keeps the v1 variable names (`--oxblood`, `--gold`, `--sage`) mapped to these values.
+Figma: "PolicyTrail design system" (colour variables, type and chip specimens, the 1440 hero frame).
 
 Type: Instrument Serif (display), Newsreader (reading text, quotes), Schibsted Grotesk (UI). All
 self-hosted through `@fontsource`; no external font requests.
 
+### 3D assets
+* `ui/blender/bahi_khata.py` builds the model headless: `blender -b -P ui/blender/bahi_khata.py -- ui/public/models`.
+* It writes `bahi-khata.glb` (WebGL hero, served by PolicyTrail itself, no Draco, no CDN) and a PNG
+  still, converted to `bahi-khata.webp`, which is the fallback when WebGL or motion is off.
+* The web scene adds a woven-cloth normal map at runtime so the folder reads as fabric.
+
 ## Rules
 - Status is never colour alone: text plus an icon. "No mention" cards carry a hatch pattern and a dashed bead.
 - Every claim has a citation chip that opens the full paragraph, the quote highlighted, and the PDF page.
-- No decorative gradients, no dark mode, no emoji, no fake numbers. Every figure comes from the API.
+- One lighting gradient only (the key light on the hero plate); no other decorative gradients, no dark mode,
+  no emoji, no fake numbers. Every figure comes from the API.
 - Motion: expo-out, 150 to 900 ms, transform and opacity only. Reduced motion removes the scene, the smooth
   scroll and the reveal animations; the page still reads in full.
-- 3D is progressive: no WebGL or reduced motion shows a CSS stack of six sheets instead.
+- 3D is progressive: no WebGL or reduced motion shows the Blender still of the folder instead.
+- The speech number buttons appear only once the story starts, so they never sit on the wordmark.
 
 ## UX flows
 1. Home: search (combobox of 30 themes), examples, scroll story through the six speeches.

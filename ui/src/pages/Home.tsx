@@ -21,6 +21,7 @@ export default function Home() {
   const wrap = useRef<HTMLDivElement>(null);
   const wordmark = useRef<HTMLDivElement>(null);
   const heroCopy = useRef<HTMLDivElement>(null);
+  const plate = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(-1);
   const [gl] = useState(hasWebGL);
   const reduced = prefersReducedMotion();
@@ -57,6 +58,8 @@ export default function Home() {
       const max = el.offsetHeight - window.innerHeight;
       const p = Math.min(1, Math.max(0, (window.scrollY - el.offsetTop) / Math.max(1, max)));
       sceneState.progress = p;
+      el.style.setProperty("--hero", String(Math.max(0, 1 - p / 0.1)));
+      el.classList.toggle("in-hero", p < 0.1); // the drop shadow costs a filter pass: hero only
       setActive((a) => {
         const n = storyIndex(p, DEFAULT_ORDER.length);
         return a === n ? a : n;
@@ -75,6 +78,11 @@ export default function Home() {
       gsap.from(".wordmark span", { yPercent: 105, duration: 1.4, ease: "expo.out", stagger: 0.035, delay: 0.1 });
       gsap.from(".hero-copy > *", { opacity: 0, y: 24, filter: "blur(6px)", duration: 1, ease: "expo.out", stagger: 0.12, delay: 0.45 });
       gsap.from(".hero-search", { opacity: 0, y: 24, duration: 1, ease: "expo.out", delay: 0.8 });
+      gsap.from(plate.current, { scale: 0.94, opacity: 0, duration: 1.2, ease: "expo.out" });
+      gsap.to(plate.current, {
+        scale: 0.9, opacity: 0, borderRadius: 48, ease: "none",
+        scrollTrigger: { trigger: el, start: "2% top", end: "11% top", scrub: true },
+      });
       gsap.to(wordmark.current, {
         yPercent: -14, opacity: 0, ease: "none",
         scrollTrigger: { trigger: el, start: "top top", end: "12% top", scrub: true },
@@ -107,6 +115,7 @@ export default function Home() {
       <Cursor />
       <div ref={wrap} className="scene-wrap">
         <div className="scene-sticky">
+          <div ref={plate} className="hero-plate" aria-hidden="true" />
           <div ref={wordmark} className="wordmark" aria-hidden="true">
             {"Policy".split("").map((c, i) => (
               <span key={i} style={{ display: "inline-block", overflow: "hidden", verticalAlign: "bottom", paddingBottom: "0.08em" }}>
@@ -128,11 +137,8 @@ export default function Home() {
             </Suspense>
           ) : (
             <div className="scene-fallback" aria-hidden="true">
-              <div className="stack">
-                {[0, 1, 2, 3, 4, 5].map((i) => (
-                  <span key={i} style={{ ["--i" as string]: i }} />
-                ))}
-              </div>
+              {/* still rendered in Blender from the same model as the WebGL hero */}
+              <img src="/models/bahi-khata.webp" alt="" width={723} height={900} decoding="async" />
             </div>
           )}
 
@@ -170,7 +176,7 @@ export default function Home() {
               </Link>
             </div>
           ))}
-          <div className="story-progress" role="group" aria-label="Jump to a speech">
+          <div className={`story-progress ${active >= 0 ? "on" : ""}`} role="group" aria-label="Jump to a speech">
             {list.map((s, i) => (
               <button key={s.speech_id} onClick={() => jump(i)} aria-current={active === i} aria-label={`Show ${SHORT[s.speech_id]}`}>
                 {i + 1}

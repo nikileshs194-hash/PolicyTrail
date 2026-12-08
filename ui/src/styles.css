@@ -6,21 +6,28 @@
 
 /* ------------------------------------------------------------------ tokens */
 :root {
-  --paper: #f4eee3;
-  --paper-deep: #ebe3d2;
-  --card: #fbf8f2;
-  --ink: #1a1612;
-  --ink-2: #4a4239;
-  --ink-3: #6a6054;
-  --line: #d8ceba;
-  --line-soft: #e5dccb;
-  --oxblood: #8a2818;
-  --oxblood-ink: #6f1f12;
-  --gold: #b08a4a;
-  --gold-text: #7d5f2a;
-  --sage: #2c5a45;
-  --sage-wash: #dfe9df;
-  --stone-wash: #e8e0d0;
+  /* "kumkum and peacock": rice paper, indigo-black ink, Budget-folder vermilion, marigold cord,
+     peacock teal for "mentioned". Names kept from v1 so components did not churn. */
+  --paper: #f5eee4;
+  --paper-deep: #ece2d3;
+  --card: #fcf8f2;
+  --ink: #1c1a2b;
+  --ink-2: #45425a;
+  --ink-3: #635f76;
+  --line: #ddd2c2;
+  --line-soft: #e8dfd1;
+  --oxblood: #b8321f;      /* kumkum vermilion */
+  --oxblood-ink: #8e2414;  /* kumkum for text on paper (AA) */
+  --gold: #e2a43a;         /* marigold */
+  --gold-text: #845508;    /* marigold for text on paper (AA) */
+  --sage: #0e5c5a;         /* peacock teal = mentioned */
+  --sage-wash: #dceae6;
+  --stone-wash: #ebe3d6;
+  --khata: #b8321f;        /* hero field: the Budget-day folder cloth */
+  --khata-deep: #9c2716;
+  --on-khata: #fcf1e3;     /* ivory on vermilion, 5.6:1 */
+  --on-khata-2: #f6d9c6;
+  --marigold-light: #f6c46b;
   --focus: #1f4fd8;
 
   --font-display: "Instrument Serif", "Times New Roman", serif;
@@ -247,6 +254,20 @@ p {
   height: 100svh;
   overflow: hidden;
 }
+/* the vermilion plate: Budget-folder cloth, a fine weave and one soft key light */
+.hero-plate {
+  position: absolute;
+  inset: 70px 14px 14px;
+  z-index: 0;
+  border-radius: 28px;
+  background:
+    radial-gradient(120% 90% at 70% 35%, rgba(255, 196, 160, 0.22), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.035) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 3px),
+    var(--khata);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06), 0 40px 80px -50px rgba(120, 30, 14, 0.55);
+  will-change: transform, opacity;
+}
 .wordmark {
   position: absolute;
   inset: auto 0 6vh 0;
@@ -256,18 +277,22 @@ p {
   font-size: clamp(5rem, 21.5vw, 22rem);
   line-height: 0.8;
   letter-spacing: -0.045em;
-  color: var(--ink);
+  color: var(--on-khata);
   white-space: nowrap;
   user-select: none;
   will-change: transform, opacity;
 }
 .wordmark i {
-  color: var(--oxblood);
+  color: var(--marigold-light);
 }
 .scene-canvas {
   position: absolute;
   inset: 0;
   z-index: 2;
+  /* lifts the folder off the vermilion plate; fades with the hero */
+}
+.in-hero .scene-canvas {
+  filter: drop-shadow(0 34px 34px rgba(80, 14, 4, calc(0.42 * var(--hero, 1))));
 }
 .scene-fallback {
   position: absolute;
@@ -276,19 +301,11 @@ p {
   display: grid;
   place-items: center;
 }
-.scene-fallback .stack {
-  width: min(52vw, 340px);
-  aspect-ratio: 3 / 4;
-  position: relative;
-}
-.scene-fallback .stack span {
-  position: absolute;
-  inset: 0;
-  background: var(--card);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-card);
-  border-radius: 6px;
-  transform: translate(calc(var(--i) * 14px), calc(var(--i) * -10px)) rotate(calc(var(--i) * 2deg));
+.scene-fallback img {
+  width: min(46vw, 400px);
+  height: auto;
+  transform: translate(4vw, 4vh);
+  filter: drop-shadow(0 40px 40px rgba(90, 20, 8, 0.35));
 }
 .hero-copy {
   position: absolute;
@@ -300,13 +317,14 @@ p {
 .hero-copy h1 {
   font-size: clamp(2.3rem, 5.2vw, 4.4rem);
   line-height: 1.02;
+  color: var(--on-khata);
 }
 .hero-copy h1 em {
-  color: var(--oxblood);
+  color: var(--marigold-light);
 }
 .hero-copy .lede {
   margin-top: 18px;
-  color: var(--ink-2);
+  color: var(--on-khata-2);
   font-size: 1.1rem;
   max-width: 44ch;
 }
@@ -317,13 +335,26 @@ p {
   top: clamp(100px, 18vh, 170px);
   width: min(460px, calc(100vw - 2 * var(--gutter)));
 }
+.hero-search .search-row,
+.hero-search .toggle {
+  color: var(--on-khata);
+}
+.hero-search .chip {
+  background: rgba(252, 241, 227, 0.12);
+  border-color: rgba(252, 241, 227, 0.45);
+  color: var(--on-khata);
+}
+.hero-search .chip:hover {
+  background: var(--on-khata);
+  color: var(--khata-deep);
+}
 .scroll-cue {
   position: absolute;
   z-index: 3;
-  left: var(--gutter);
-  bottom: 4vh;
+  left: calc(var(--gutter) + 6px);
+  bottom: calc(14px + 3vh);
   font-size: 0.86rem;
-  color: var(--ink-3);
+  color: var(--on-khata-2);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -332,7 +363,7 @@ p {
   content: "";
   width: 36px;
   height: 1px;
-  background: var(--ink-3);
+  background: currentColor;
 }
 .caption {
   position: absolute;
@@ -373,6 +404,16 @@ p {
   bottom: 4vh;
   display: flex;
   gap: 8px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity var(--t-med) var(--ease-out), transform var(--t-med) var(--ease-out), visibility 0s linear var(--t-med);
+}
+.story-progress.on {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
 }
 .story-progress button {
   width: 34px;
@@ -658,7 +699,7 @@ footer.foot {
 }
 .banner.alert {
   border-color: var(--oxblood);
-  background: #f7e7e1;
+  background: #f8e4dc;
 }
 .coverage {
   font-family: var(--font-display);
@@ -1025,7 +1066,7 @@ details.why[open] summary::before {
   position: fixed;
   inset: 0;
   z-index: 70;
-  background: rgba(26, 22, 18, 0.38);
+  background: rgba(28, 26, 43, 0.38);
   animation: fade var(--t-med) var(--ease-out) both;
 }
 @keyframes fade {
@@ -1074,7 +1115,7 @@ details.why[open] summary::before {
   line-height: 1.65;
 }
 .drawer mark {
-  background: #f1dfa6;
+  background: #f8deae;
   color: var(--ink);
   padding: 1px 2px;
   border-radius: 3px;
@@ -1313,7 +1354,7 @@ details.why[open] summary::before {
   width: 76px;
   height: 76px;
   margin: -38px 0 0 -38px;
-  background: rgba(176, 138, 74, 0.28);
+  background: rgba(226, 164, 58, 0.3);
 }
 
 /* ------------------------------------------------------------------ not found, errors */
@@ -1336,7 +1377,7 @@ details.why[open] summary::before {
     right: var(--gutter);
     width: auto;
     top: auto;
-    bottom: calc(5vh + 90px);
+    bottom: calc(30px + 2vh + 22vw); /* always clears the wordmark, whose size follows vw */
   }
   .hero-copy {
     top: 84px;
@@ -1349,7 +1390,15 @@ details.why[open] summary::before {
   }
   .wordmark {
     font-size: 24vw;
-    bottom: 3vh;
+    bottom: calc(14px + 2vh);
+  }
+  .hero-plate {
+    inset: 62px 8px 8px;
+    border-radius: 20px;
+  }
+  .scene-fallback img {
+    width: min(62vw, 300px);
+    transform: translate(0, -2vh);
   }
   .check-row h3,
   .check-row p {
