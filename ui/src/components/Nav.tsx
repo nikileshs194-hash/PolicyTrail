@@ -18,10 +18,6 @@ export default function Nav() {
         Policy<i>Trail</i>
       </Link>
       <nav className="nav-links" aria-label="Main">
-        <NavLink to="/ask" className="nav-search" aria-keyshortcuts="Control+K /">
-          Search<span className="hide-s"> themes</span>
-          <span className="kbd hide-s" aria-hidden="true">Ctrl K</span>
-        </NavLink>
         <NavLink to="/atlas">Atlas</NavLink>
         <NavLink to="/accuracy">How accurate<span className="hide-s"> is this</span>?</NavLink>
       </nav>

@@ -71,7 +71,7 @@ self-hosted through `@fontsource`; no external font requests.
    `/ask?q=…&m=extractive`: skeleton, then the result header, speech strip and timeline; filters, Why?
    disclosures, amounts ledger, receipt, Markdown export, print.
 3. Citation drawer: Esc closes, focus is trapped and restored, previous/next paragraph, copy citation.
-4. Command palette: Ctrl or ⌘ K. Slash focuses search.
+4. Command palette: Ctrl or ⌘ K (no header button; the header carries only Atlas and How accurate). Slash focuses search.
 5. Failure states: server down, cold start (after 6 s), 429 with Retry-After, 4xx, refused, not found.
 
 ## Accessibility
