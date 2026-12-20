@@ -409,13 +409,14 @@ p {
   max-width: min(380px, 80vw);
   opacity: 0;
   transform: translateY(18px);
-  transition: opacity var(--t-slow) var(--ease-out), transform var(--t-slow) var(--ease-out);
   pointer-events: none;
-}
-.caption.on {
-  opacity: 1;
-  transform: none;
-  pointer-events: auto;
+  /* opacity / transform are driven continuously by the scroll position (Home.tsx), not by a class */
+  /* a soft paper panel keeps the swinging 3D thread and the next sheet from showing through the words */
+  padding: 22px 26px;
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--paper, #f5eee4) 90%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
 }
 .caption.left {
   left: var(--gutter);

@@ -65,6 +65,18 @@ export default function Home() {
       el.querySelectorAll<HTMLElement>(".story-progress .dash").forEach((d, i) => {
         d.style.setProperty("--f", Math.min(1, Math.max(0, t * (n - 1) - i + 1)).toFixed(3));
       });
+      // captions fade in only once the camera has settled on their sheet, and fade out before it moves on,
+      // so the text never sits over the swinging thread / bookmark mid-rotation
+      const nSp = DEFAULT_ORDER.length;
+      const tf = t * (nSp - 1);
+      const edge = Math.min(1, Math.max(0, (p - 0.115) / 0.02)) * Math.min(1, Math.max(0, (0.945 - p) / 0.02));
+      el.querySelectorAll<HTMLElement>(".caption").forEach((c, i) => {
+        const x = Math.min(1, Math.max(0, (0.36 - Math.abs(tf - i)) / 0.2)); // 1 near the sheet, 0 once 0.36 away
+        const v = x * x * (3 - 2 * x) * edge;
+        c.style.opacity = v.toFixed(3);
+        c.style.transform = `translateY(${((1 - v) * 22).toFixed(1)}px)`;
+        c.style.pointerEvents = v > 0.6 ? "auto" : "none";
+      });
       setActive((a) => {
         const n = storyIndex(p, DEFAULT_ORDER.length);
         return a === n ? a : n;
