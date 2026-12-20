@@ -20,7 +20,7 @@ services:
         value: "2"
       - key: OMP_NUM_THREADS
         value: "1"
-      - key: POLICYTRAIL_NO_LLM          # quotes-only: fast answers; set to 0 and add GROQ_API_KEY for AI summaries
-        value: "1"
+      - key: POLICYTRAIL_LIVE_BUDGET_S   # live AI analysis time limit; over it, a saved summary is shown
+        value: "75"
       - key: GROQ_API_KEY
         sync: false

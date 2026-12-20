@@ -13,6 +13,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from ..online import insights
 from ..online.service import TimelineService
 from ..settings import DATA_DIR, ROOT
 
@@ -21,9 +22,23 @@ UI_DIST = ROOT / "src" / "policytrail" / "api" / "static"
 MAX_QUESTION_CHARS = 200
 
 
+class FeedbackRequest(BaseModel):
+    question: str = Field("", max_length=MAX_QUESTION_CHARS)
+    theme: str | None = Field(None, max_length=120)
+    helpful: bool
+    note: str = Field("", max_length=300)
+
+
 class TimelineRequest(BaseModel):
     theme: str = Field(..., max_length=MAX_QUESTION_CHARS, description="theme or question")
     mode: str = Field("auto", pattern="^(auto|extractive)$")
+
+
+def _order(service: TimelineService) -> list[str]:
+    seen: dict[str, int] = {}
+    for p in service.handle.paragraphs:
+        seen.setdefault(p["speech_id"], p["order"])
+    return sorted(seen, key=seen.get)
 
 
 def create_app(service: TimelineService, limiter=None, data_dir: Path = DATA_DIR,
@@ -58,6 +73,28 @@ def create_app(service: TimelineService, limiter=None, data_dir: Path = DATA_DIR
                 detail=f"No paragraph {para_no} in speech '{speech_id}'. Nothing is shown for references "
                        "that do not exist in the speeches.")
         return p
+
+    @app.post("/api/feedback")
+    def feedback(req: FeedbackRequest, request: Request):
+        client_id = request.client.host if request.client else "unknown"
+        if limiter is not None and limiter.check(client_id, cached=True) is not None:
+            return JSONResponse(status_code=429, content={"status": "rate_limited",
+                                                          "message": "Too many requests."})
+        insights.save_feedback(data_dir / "feedback.jsonl", insights.feedback_entry(
+            req.question, req.theme, req.helpful, req.note, service.handle.version))
+        return {"status": "saved"}
+
+    @app.get("/api/schemes")
+    def schemes() -> dict:
+        if not hasattr(service, "_scheme_rows"):
+            service._scheme_rows = insights.scheme_graph(service.graph, _order(service))
+        return {"index_version": service.handle.version, "schemes": service._scheme_rows}
+
+    @app.get("/api/new-terms")
+    def new_terms() -> dict:
+        if not hasattr(service, "_new_terms"):
+            service._new_terms = insights.new_terms(service.handle.paragraphs, _order(service))
+        return {"index_version": service.handle.version, "terms": service._new_terms}
 
     @app.get("/api/atlas")
     def atlas() -> dict:

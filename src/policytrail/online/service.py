@@ -81,7 +81,13 @@ class TimelineService:
         self._lock = threading.Lock()
         # On a weak host (Render free tier) live AI summaries take minutes, so "auto" falls back to
         # quotes-only for themes that have no precomputed answer.
-        self._prefer_fast = os.environ.get("POLICYTRAIL_PREFER_FAST", "1" if "PORT" in os.environ else "") == "1"
+        # Live analysis is the default everywhere. The saved answers are only a fallback when live
+        # generation fails or runs past the time budget. Set POLICYTRAIL_PREFER_FAST=1 to serve saved first.
+        self._prefer_fast = os.environ.get("POLICYTRAIL_PREFER_FAST", "") == "1"
+        self._live_budget = float(os.environ.get("POLICYTRAIL_LIVE_BUDGET_S", "75" if "PORT" in os.environ else "0"))
+        self._cache_ttl = float(os.environ.get("POLICYTRAIL_CACHE_TTL_S", "120"))
+        self._cache_at: dict[tuple, float] = {}
+        self._live_pool = ThreadPoolExecutor(max_workers=1 if "PORT" in os.environ else 2)
         self._quick = type(engine.reranker).__name__ == "QuickScorer"
         self._prewarmed: dict[tuple[str, str], dict] = {}
         self._load_prewarmed()
@@ -126,11 +132,13 @@ class TimelineService:
             plan = make_plan(question, None)
             extractive = mode == "extractive" or self.gen_client is None
             for t in plan.themes:
-                if self._prewarmed_hit(t, "extractive") or self._prewarmed_hit(t, "llm"):
+                if extractive and self._prewarmed_hit(t, "extractive"):
+                    continue
+                if self._prefer_fast and self._prewarmed_hit(t, "llm"):
                     continue
                 ex = expand_theme(t, self.themes, None)
-                if (self.handle.version, ex.canonical, tuple(ex.terms),
-                        "extractive" if extractive else "llm") not in self._cache:
+                key = (self.handle.version, ex.canonical, tuple(ex.terms), "extractive" if extractive else "llm")
+                if key not in self._cache or time.time() - self._cache_at.get(key, 0) >= self._cache_ttl:
                     return False
             return True
         except ValueError:
@@ -174,22 +182,40 @@ class TimelineService:
 
     def theme_timeline(self, theme: str, mode: str = "auto") -> dict:
         extractive = mode == "extractive" or self.gen_client is None
-        degraded = False
-        if not extractive:
+        if not extractive and mode == "auto" and self._prefer_fast:
             hit = self._prewarmed_hit(theme, "llm")
             if hit is not None:
                 return hit
-            if mode == "auto" and self._prefer_fast:
-                extractive, degraded = True, True
+            extractive = True
         if extractive:
             hit = self._prewarmed_hit(theme, "extractive")
             if hit is not None:
                 return hit
+        if extractive or self._live_budget <= 0:
+            return self._live_timeline(theme, extractive, degraded=False)
+        # Live AI analysis, with a time budget so a slow host never hits the platform's request timeout.
+        # If it runs over, the work keeps going in the background (and is cached for the next ask).
+        fut = self._live_pool.submit(self._live_timeline, theme, False, False)
+        try:
+            return fut.result(timeout=self._live_budget)
+        except Exception as e:
+            saved = self._prewarmed_hit(theme, "llm") or self._prewarmed_hit(theme, "extractive")
+            if saved is None:
+                if isinstance(e, TimeoutError):
+                    return self._live_timeline(theme, True, degraded=True)      # quick quotes-only answer
+                raise
+            why = "took longer than the time limit" if isinstance(e, TimeoutError) else "could not be completed"
+            line = saved["coverage"]["line"]
+            return {**saved, "coverage": {**saved["coverage"], "line": (
+                f"{line} Live analysis {why} on this free server, so this is a summary saved earlier. "
+                "Ask again in a minute for a fresh one.")}}
+
+    def _live_timeline(self, theme: str, extractive: bool, degraded: bool) -> dict:
         ex = expand_theme(theme, self.themes, None) if degraded else self._expand(theme)
         key = (self.handle.version, ex.canonical, tuple(ex.terms), "extractive" if extractive else "llm")
         with self._lock:
             hit = self._cache.get(key)
-            if hit is not None:
+            if hit is not None and time.time() - self._cache_at.get(key, 0) < self._cache_ttl:
                 self._cache.move_to_end(key)
                 return {**hit, "cached": True}
         t0 = time.perf_counter()
@@ -227,8 +253,10 @@ class TimelineService:
         }
         with self._lock:
             self._cache[key] = out
+            self._cache_at[key] = time.time()
             while len(self._cache) > CACHE_SIZE:
-                self._cache.popitem(last=False)
+                old, _ = self._cache.popitem(last=False)
+                self._cache_at.pop(old, None)
         return out
 
     # -------------------------------------------------------------- question

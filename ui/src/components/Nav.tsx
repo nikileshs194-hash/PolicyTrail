@@ -1,7 +1,18 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 
+const stored = () => localStorage.getItem("pt.theme");
+const systemDark = () => window.matchMedia("(prefers-color-scheme: dark)").matches;
+
 export default function Nav() {
+  const [dark, setDark] = useState(() => (stored() ? stored() === "dark" : systemDark()));
+  useEffect(() => {
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+  }, [dark]);
+  const toggle = () => {
+    localStorage.setItem("pt.theme", dark ? "light" : "dark");
+    setDark(!dark);
+  };
   const [solid, setSolid] = useState(false);
   const { pathname } = useLocation();
 
@@ -19,7 +30,10 @@ export default function Nav() {
       </Link>
       <nav className="nav-links" aria-label="Main">
         <NavLink to="/atlas">Atlas</NavLink>
+        <NavLink to="/schemes">Schemes</NavLink>
+        <NavLink to="/new-words" className="hide-s">New words</NavLink>
         <NavLink to="/accuracy">How accurate<span className="hide-s"> is this</span>?</NavLink>
+        <button type="button" className="theme-toggle" onClick={toggle} aria-pressed={dark} aria-label="Dark mode" title="Dark mode">{dark ? "☀" : "☾"}</button>
       </nav>
     </header>
   );

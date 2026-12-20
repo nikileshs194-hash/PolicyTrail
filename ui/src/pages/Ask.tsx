@@ -14,6 +14,25 @@ type State =
   | { k: "error"; message: string; status: number; retryAfter?: number }
   | { k: "done"; answer: Answer };
 
+function Feedback({ question, theme }: { question: string; theme?: string }) {
+  const [sent, setSent] = useState<"" | "yes" | "no" | "err">("");
+  const send = (helpful: boolean) =>
+    api.feedback({ question, theme, helpful }).then(() => setSent(helpful ? "yes" : "no"), () => setSent("err"));
+  return (
+    <div className="feedback no-print" role="group" aria-label="Was this answer useful?">
+      {sent === "" ? (
+        <>
+          <span>Was this answer useful?</span>
+          <button type="button" className="btn small ghost" onClick={() => send(true)}>Yes</button>
+          <button type="button" className="btn small ghost" onClick={() => send(false)}>No</button>
+        </>
+      ) : (
+        <span role="status">{sent === "err" ? "Could not save that. Try again later." : "Thank you. Your answer is saved."}</span>
+      )}
+    </div>
+  );
+}
+
 const ORDER = ["2022-23", "2023-24", "2024-25-interim", "2024-25", "2025-26", "2026-27"];
 
 export default function Ask() {
@@ -268,6 +287,8 @@ export default function Ask() {
           ))}
         </>
       )}
+
+      {answer && timelines.length > 0 && <Feedback question={raw} theme={timelines[0]?.canonical_theme} key={raw} />}
 
       {answer && (
         <p className="disclaimer-bar" role="note">

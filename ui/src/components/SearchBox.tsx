@@ -4,6 +4,10 @@ import { api } from "../api";
 import { IconArrow } from "./Icons";
 
 export const MAX_LEN = 200;
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const w = window as any;
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const SpeechRec: (new () => any) | undefined = w.SpeechRecognition ?? w.webkitSpeechRecognition;
 export const EXAMPLES = ["Artificial Intelligence", "Agriculture", "Skilling and employment", "Railways"];
 
 const getQuotesOnly = () =>
@@ -30,6 +34,25 @@ export default function SearchBox({
   const [hint, setHint] = useState("");
   const list = useId();
   const input = useRef<HTMLInputElement>(null);
+  const [listening, setListening] = useState(false);
+  const speak = () => {
+    if (!SpeechRec || listening) return;
+    const r = new SpeechRec();
+    r.lang = "en-IN";
+    r.interimResults = false;
+    r.onresult = (e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => {
+      const t = e.results[0][0].transcript.trim();
+      setValue(t.slice(0, MAX_LEN));
+      input.current?.focus();
+    };
+    r.onend = () => setListening(false);
+    r.onerror = () => {
+      setListening(false);
+      setHint("Could not hear that. Check the microphone permission and try again.");
+    };
+    setListening(true);
+    r.start();
+  };
 
   useEffect(() => setValue(initial), [initial]);
   useEffect(() => {
@@ -128,6 +151,11 @@ export default function SearchBox({
           aria-activedescendant={sel >= 0 ? `${list}-${sel}` : undefined}
           aria-describedby={`${id}-help`}
         />
+        {SpeechRec && (
+          <button type="button" className={`mic ${listening ? "on" : ""}`} onClick={speak} aria-pressed={listening} aria-label="Speak your question" title="Speak your question">
+            ●
+          </button>
+        )}
         <span className={`count ${left < 0 ? "warn" : ""}`} aria-hidden="true">
           {value.length > 120 || left < 0 ? `${left}` : ""}
         </span>

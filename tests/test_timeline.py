@@ -379,3 +379,36 @@ def test_cached_requests_do_not_count_against_limit(service):
     client = TestClient(create_app(service, RateLimiter(1)))
     for _ in range(4):
         assert client.post("/api/timeline", json={"theme": "Skilling"}).status_code == 200
+
+
+def test_live_analysis_that_is_slow_or_fails_falls_back_to_the_saved_answer(service, monkeypatch):
+    import time
+
+    from policytrail.online.expand import lookup
+
+    saved = service.answer("Artificial Intelligence")["timelines"][0]
+    name = lookup(service.themes, "Artificial Intelligence").name
+    monkeypatch.setattr(service, "gen_client", object())        # pretend the AI summariser is on
+    monkeypatch.setattr(service, "_live_budget", 0.2)
+    monkeypatch.setitem(service._prewarmed, (name, "llm"), saved)
+
+    def slow(theme, extractive, degraded):
+        time.sleep(1)
+        return saved
+
+    monkeypatch.setattr(service, "_live_timeline", slow)
+    out = service.theme_timeline("Artificial Intelligence", "auto")
+    assert "took longer than the time limit" in out["coverage"]["line"]
+
+    def broken(theme, extractive, degraded):
+        raise RuntimeError("groq down")
+
+    monkeypatch.setattr(service, "_live_timeline", broken)
+    out = service.theme_timeline("Artificial Intelligence", "auto")
+    assert "could not be completed" in out["coverage"]["line"]
+    # without a saved answer, an error is not hidden
+    monkeypatch.delitem(service._prewarmed, (name, "llm"))
+    monkeypatch.delitem(service._prewarmed, (name, "extractive"), raising=False)
+    import pytest as _pt
+    with _pt.raises(RuntimeError):
+        service.theme_timeline("Artificial Intelligence", "auto")

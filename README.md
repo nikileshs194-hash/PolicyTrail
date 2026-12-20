@@ -40,8 +40,10 @@ ruff check .
 
 1. Push the repo to GitHub, then in Render choose **New > Blueprint** and select it (`render.yaml` is read automatically).
 2. The build installs `requirements-render.txt` and downloads the two models; the service listens on Render's `$PORT`.
-3. It starts in quotes-only mode (`POLICYTRAIL_NO_LLM=1`): exact quotes with year and paragraph, no Groq call, no key needed.
-   For AI-written summaries set `POLICYTRAIL_NO_LLM=0` and add `GROQ_API_KEY` (slower; limited by Groq's free quota).
+3. Add `GROQ_API_KEY` in Render's Environment tab. Every question is then analysed live: the paragraphs are retrieved
+   and the AI writes and checks a fresh summary (10 to 30 s on the free plan, measured at 0.1 CPU and 512 MB).
+   If live analysis passes `POLICYTRAIL_LIVE_BUDGET_S` (75 s) or Groq fails, a summary saved earlier is shown and says so.
+   Without a key, or with `POLICYTRAIL_NO_LLM=1`, the app shows exact quotes only.
 4. `POLICYTRAIL_LAZY_MODELS=1` keeps one model in memory at a time (measured peak 322 MB of the free plan's 512 MB).
 5. Health check: `/api/health`. The free plan sleeps when idle; the first search after a pause is slower.
 
