@@ -4,7 +4,7 @@ import { api, ApiError, type Answer } from "../api";
 import SearchBox, { MAX_LEN } from "../components/SearchBox";
 import { CompareTable, TimelineView } from "../components/Results";
 import { useApp } from "../ctx";
-import { download, SHORT, slug, timelineMarkdown } from "../lib";
+import { download, SHORT, slug, timelineCsv, timelineMarkdown } from "../lib";
 import { IconArrow, IconCopy, IconDownload, IconLink, IconPrint } from "../components/Icons";
 import { Masthead } from "../components/Editorial";
 
@@ -250,6 +250,12 @@ export default function Ask() {
             >
               <IconCopy /> Copy as text
             </button>
+            <button
+              className="btn small ghost"
+              onClick={() => download(`policytrail-${slug(timelines.map((t) => t.canonical_theme).join("-"))}.csv`, timelineCsv(timelines), "text/csv;charset=utf-8")}
+            >
+              <IconDownload /> Export CSV
+            </button>
             <button className="btn small ghost" onClick={() => window.print()}><IconPrint /> Print or save PDF</button>
             <span className="note" role="status">{copied}</span>
           </div>
@@ -258,7 +264,7 @@ export default function Ask() {
             <CompareTable timelines={timelines} intersection={answer.intersection} />
           )}
           {timelines.map((t) => (
-            <TimelineView key={t.canonical_theme} t={t} one={timelines.length === 1} />
+            <TimelineView key={t.canonical_theme} t={t} one={timelines.length === 1} focus={answer.plan?.focus} />
           ))}
         </>
       )}

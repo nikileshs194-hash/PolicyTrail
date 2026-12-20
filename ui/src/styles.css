@@ -2306,3 +2306,21 @@ details.why[open] summary::before {
     padding: 6px 14px;
   }
 }
+
+/* ------------------------------------------------------------------ insights: changes, amounts chart, evidence, focus */
+.focus-note { margin: 12px 0 0; color: var(--ink-2); }
+.linklike { background: none; border: 0; padding: 0; font: inherit; color: var(--kumkum-d, #8e2414); text-decoration: underline; cursor: pointer; }
+.changes-list { list-style: none; margin: 14px 0 6px; padding: 0; display: grid; gap: 12px; }
+.changes-list li { border-left: 2px solid var(--peacock, #0e5c5a); padding: 2px 0 2px 14px; }
+.changes-list li.none { border-left-color: var(--rule, #d8cdbd); color: var(--ink-2); }
+.changes-list p { margin: 3px 0 0; max-width: 70ch; }
+.bars { list-style: none; margin: 14px 0 8px; padding: 0; display: grid; gap: 10px; }
+.bars li { display: grid; grid-template-columns: 110px minmax(60px, 1fr) minmax(0, 1.5fr); gap: 12px; align-items: center; }
+.bars li > * { min-width: 0; }
+.bars .cite, .bars .note { white-space: normal; text-align: left; }
+.bars .lab { font-weight: 600; }
+.bars .track { height: 12px; background: var(--paper-deep, #ece2d3); border-radius: 6px; overflow: hidden; }
+.bars .fill { display: block; height: 100%; background: var(--peacock, #0e5c5a); border-radius: 6px; }
+.ev-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.ev-list li { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+@media (max-width: 640px) { .bars li { grid-template-columns: 1fr; gap: 4px; } }

@@ -11,6 +11,7 @@ import json
 import os
 import time
 
+os.environ["POLICYTRAIL_NO_PREWARM"] = "1"  # always recompute here
 os.environ.pop("PORT", None)  # run the full path, not the weak-host shortcut
 
 from policytrail.online.expand import load_themes

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import threading
 import time
 from collections import OrderedDict
@@ -34,6 +35,29 @@ PREWARM_FILE = DATA_DIR / "cache" / "prewarmed.json"   # answers computed ahead 
 def _amounts(p: dict) -> list[dict]:
     """Amounts found in a paragraph at ingest: [{text, kind}] (money, percent, count, ...)."""
     return [{"text": a["text"], "kind": a["kind"]} for a in p.get("amounts", []) if isinstance(a, dict)]
+
+
+_FISCAL = re.compile(r"\b(20\d\d)\s*[-\u2013/]\s*(\d{2})\b")
+_PRESENTED = {"2022": ["2022-23"], "2023": ["2023-24"], "2024": ["2024-25-interim", "2024-25"],
+              "2025": ["2025-26"], "2026": ["2026-27"]}
+
+
+def focus_speeches(question: str) -> list[str]:
+    """Speeches the question names ("the 2025-26 budget", "interim budget", "Budget 2023"), in date order.
+    Empty when it names none, so the full six-speech timeline is shown."""
+    q = question.lower()
+    found: list[str] = []
+    for y1, y2 in _FISCAL.findall(q):
+        sid = f"{y1}-{y2}"
+        if sid in {"2022-23", "2023-24", "2024-25", "2025-26", "2026-27"}:
+            found.append("2024-25-interim" if (sid == "2024-25" and "interim" in q) else sid)
+    if not found and "interim" in q:
+        found.append("2024-25-interim")
+    if not found and "budget" in q:
+        for y in re.findall(r"\b(20\d\d)\b", q):
+            found += _PRESENTED.get(y, [])
+    order = ["2022-23", "2023-24", "2024-25-interim", "2024-25", "2025-26", "2026-27"]
+    return [s for s in order if s in set(found)]
 
 
 def citation(label: str, para_no: int) -> str:
@@ -63,7 +87,7 @@ class TimelineService:
         self._load_prewarmed()
 
     def _load_prewarmed(self) -> None:
-        if not PREWARM_FILE.exists():
+        if os.environ.get("POLICYTRAIL_NO_PREWARM") == "1" or not PREWARM_FILE.exists():
             return
         try:
             entries = json.loads(PREWARM_FILE.read_text(encoding="utf-8"))["entries"]
@@ -118,8 +142,10 @@ class TimelineService:
 
     def _speech_dict(self, res: SpeechResult, gen: SpeechGeneration) -> dict:
         items = []
+        scores = {sp.para_no: sp for sp in res.paragraphs}
         for it in sorted(gen.items, key=lambda i: i.para_no):
             p = self._by_key[(res.speech_id, it.para_no)]
+            sp = scores.get(it.para_no)
             schemes = self.graph.schemes_in(res.speech_id, it.para_no)
             items.append({
                 "para_no": it.para_no, "quote": it.quote, "statement": it.statement,
@@ -127,6 +153,8 @@ class TimelineService:
                 "part": p["part"], "section": p["section"], "page_start": p["page_start"],
                 "page_end": p["page_end"], "amounts": _amounts(p),
                 "schemes": [self.graph.tags(s, res.speech_id) for s in schemes],
+                "score": round(sp.fused, 2) if sp else None,
+                "names_term": bool(sp.lexical) if sp else None,
             })
         return {
             "speech_id": res.speech_id, "label": res.label, "date": res.date, "status": res.status,
@@ -136,6 +164,10 @@ class TimelineService:
                          "text": c.text, "citation": citation(res.label, c.para_no)}
                         for c in res.closest] if res.status == "no_mention" else [],
             "audit": [n.text for n in res.audit if not n.counted][:6],
+            # the closest paragraphs that were NOT counted: the evidence for "why not these?"
+            "near_misses": [{"para_no": c.para_no, "score": round(c.fused, 2), "text": c.text,
+                             "citation": citation(res.label, c.para_no)}
+                            for c in res.closest if c.para_no not in {i.para_no for i in gen.items}][:3],
             "matched_terms": res.matched_terms,
             "removed": [asdict(d) for d in gen.dropped],
         }
@@ -203,6 +235,7 @@ class TimelineService:
     def answer(self, question: str, mode: str = "auto") -> dict:
         """Full path for a user question: guard (Phase 6) -> plan -> one or more theme timelines."""
         refusal = None
+        original = question
         if self.guard is not None:
             verdict = self.guard.check(question)
             if verdict.reference:
@@ -215,7 +248,8 @@ class TimelineService:
         plan: Plan = make_plan(question, self.small)
         timelines = [self.theme_timeline(t, mode) for t in plan.themes]
         out: dict = {"status": "ok", "plan": {"themes": plan.themes, "mode": plan.mode,
-                                               "source": plan.source}, "timelines": timelines}
+                                               "source": plan.source,
+                                               "focus": focus_speeches(original)}, "timelines": timelines}
         if plan.mode == "intersection" and len(timelines) > 1:
             out["intersection"] = [
                 s["speech_id"] for s in timelines[0]["speeches"]

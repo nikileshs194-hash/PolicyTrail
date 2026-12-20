@@ -22,6 +22,8 @@ export interface Item {
   page_end: number;
   amounts: Amount[];
   schemes: SchemeTag[];
+  score?: number | null;
+  names_term?: boolean | null;
 }
 export interface Closest {
   para_no: number;
@@ -45,6 +47,7 @@ export interface SpeechResult {
   generation_mode: string;
   closest: Closest[];
   audit: string[];
+  near_misses?: Closest[];
   matched_terms: string[];
   removed: Removed[];
 }
@@ -94,7 +97,7 @@ export interface Answer {
   status: AnswerStatus;
   label?: string;
   message?: string;
-  plan?: { themes: string[]; mode: "single" | "compare" | "intersection"; source: string };
+  plan?: { themes: string[]; mode: "single" | "compare" | "intersection"; source: string; focus?: string[] };
   timelines: Timeline[];
   intersection?: string[];
   paragraph?: Paragraph;

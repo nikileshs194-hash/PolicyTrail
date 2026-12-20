@@ -4,6 +4,7 @@ import { useApp } from "../ctx";
 import { fmtDate, SHORT } from "../lib";
 import { IconCheck, IconDash } from "./Icons";
 import { SpeechStrip } from "./Editorial";
+import { AmountsChart, ChangesPanel } from "./Insights";
 
 const conf = (c: string) => (c === "High" ? "High confidence" : c === "Medium" ? "Medium confidence" : "Low confidence, check the paragraph");
 
@@ -79,10 +80,36 @@ export function SpeechCard({ s, index }: { s: SpeechResult; index: number }) {
         </ul>
       )}
 
-      {(none || s.audit.length > 0 || s.removed.length > 0) && (
+      {(
         <details className="why">
-          <summary>{none ? "Why no mention? See the closest paragraphs" : "How this was checked"}</summary>
+          <summary>{none ? "Why no mention? See the closest paragraphs" : "Evidence: why this speech counts"}</summary>
           <div className="close">
+            {!none && (
+              <div className="evidence">
+                <p className="note">{s.reason ? s.reason.replace(/\.$/, "") + "." : ""} {conf(s.confidence)}.</p>
+                <ul className="ev-list">
+                  {s.items.map((it) => (
+                    <li key={it.para_no}>
+                      <button type="button" className="cite" onClick={() => openCitation({ speechId: s.speech_id, paraNo: it.para_no, quote: it.quote })}>{it.citation}</button>
+                      <span className="score">
+                        {it.score != null ? `relevance score ${it.score}` : "relevance score n/a"}
+                        {it.names_term ? " · names a search word" : it.names_term === false ? " · found by meaning, not by an exact word" : ""}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                {(s.near_misses?.length ?? 0) > 0 && <p className="note" style={{ marginTop: 10 }}>Close paragraphs that were not counted:</p>}
+                {s.near_misses?.map((c) => (
+                  <div key={c.para_no}>
+                    <blockquote>{c.text.replace(/\s+/g, " ").slice(0, 240)}{c.text.length > 240 ? "…" : ""}</blockquote>
+                    <div className="row" style={{ marginTop: 8, display: "flex", gap: 10, alignItems: "center" }}>
+                      <button type="button" className="cite" onClick={() => openCitation({ speechId: s.speech_id, paraNo: c.para_no })}>{c.citation}</button>
+                      <span className="score">relevance score {c.score}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
             {none && s.closest.length === 0 && <p className="note">Nothing in this speech came close to the theme.</p>}
             {s.closest.map((c) => (
               <div key={c.para_no}>
@@ -111,8 +138,10 @@ export function SpeechCard({ s, index }: { s: SpeechResult; index: number }) {
   );
 }
 
-export function TimelineView({ t, one }: { t: Timeline; one?: boolean }) {
+export function TimelineView({ t, one, focus }: { t: Timeline; one?: boolean; focus?: string[] }) {
   const [speech, setSpeech] = useState("all");
+  const [showAll, setShowAll] = useState(false);
+  const focused = !showAll && !!focus && focus.length > 0;
   const [part, setPart] = useState("all");
   const parts = useMemo(() => {
     const set = new Set<string>();
@@ -121,6 +150,7 @@ export function TimelineView({ t, one }: { t: Timeline; one?: boolean }) {
   }, [t]);
 
   const shown = t.speeches
+    .filter((s) => !focused || focus!.includes(s.speech_id))
     .filter((s) => speech === "all" || s.speech_id === speech)
     .map((s) => (part === "all" ? s : { ...s, items: s.items.filter((i) => i.part === part) }))
     .filter((s) => part === "all" || s.items.length > 0);
@@ -130,6 +160,13 @@ export function TimelineView({ t, one }: { t: Timeline; one?: boolean }) {
       {!one && <h2 style={{ fontSize: "2rem", marginTop: 40 }}>{t.canonical_theme}</h2>}
       <p className="coverage">{t.coverage.line}</p>
       <SpeechStrip speeches={t.speeches} />
+      {focus && focus.length > 0 && (
+        <p className="focus-note no-print" role="status">
+          {focused
+            ? <>Showing {focus.map((x) => SHORT[x] ?? x).join(" and ")} only, as you asked. <button type="button" className="linklike" onClick={() => setShowAll(true)}>Show all six speeches</button></>
+            : <>Showing all six speeches. <button type="button" className="linklike" onClick={() => setShowAll(false)}>Back to {focus.map((x) => SHORT[x] ?? x).join(" and ")}</button></>}
+        </p>
+      )}
       {t.expanded_terms.length > 0 && (
         <p className="terms" style={{ marginTop: 10 }}>
           <span>Also searched for:</span>
@@ -166,6 +203,8 @@ export function TimelineView({ t, one }: { t: Timeline; one?: boolean }) {
         ))}
         {shown.length === 0 && <p className="note">Nothing matches these filters.</p>}
       </div>
+      <ChangesPanel t={t} />
+      <AmountsChart t={t} />
       <AmountsTable t={t} />
       <ReceiptPanel t={t} />
     </section>

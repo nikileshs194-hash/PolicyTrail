@@ -6,6 +6,16 @@ explicit "No mention" years, and no judgement of government performance.
 Docs: [problem statement](docs/problem%20statement.md) · [architecture](docs/architecture.md) ·
 [implementation plan](docs/implementation.md) · [edge cases](docs/edgecases.md)
 
+## What you get on each answer
+
+- **Ask about one speech.** "What did the 2025-26 budget say about nuclear energy?" shows just that speech, with a link to show all six.
+- **What changed from one speech to the next.** New schemes, schemes named again, schemes dropped and new section headings, built only from the cited paragraphs.
+- **Amounts chart.** The largest rupee figure quoted per speech, copied as written, each linked to its paragraph.
+- **Evidence panel.** Per speech: relevance score of each cited paragraph, whether it names a search word, and the close paragraphs that were not counted.
+- **Share and export.** Copy link, Markdown, copy as text, CSV for spreadsheets, print or save as PDF.
+
+All of it is computed from data already in the answer, so it adds no model load or AI calls on the free Render host.
+
 ## Setup (Windows PowerShell)
 
 ```powershell

@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+import os
 import re
 from datetime import date
 from pathlib import Path
+
+os.environ["POLICYTRAIL_NO_PREWARM"] = "1"  # tests must compute answers, not read the saved ones
 
 import pymupdf
 import pytest
