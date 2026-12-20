@@ -1,0 +1,398 @@
+{
+ "speeches": {
+  "2022-23": {
+   "overview": "The budget allocates ₹44,605 cr for the Ken-Betwa Link Project, launches a ₹6,000 cr five-year RAMP programme for MSMEs, earmarks ₹60,000 cr to supply water to 3.8 cr households, and boosts PLI schemes with ₹19,500 cr for solar modules and a new 5G design-led manufacturing scheme. It also extends the Emergency Credit Line Guarantee to March 2023 with a ₹5 lakh cr cover, raises NPS tax deductions to 14 %, cuts co-operative surcharge to 7 %, taxes virtual assets at 30 %, and reduces diamond duties to 5 % (zero for sawn diamonds).",
+   "highlights": [
+    {
+     "para_no": 36,
+     "title": "Ken-Betwa Link Project Funding",
+     "statement": "The Ken-Betwa Link Project is approved with a total cost of ₹44,605 crore and specific allocations of ₹4,300 crore for 2021-22 and ₹1,400 crore for 2022-23.",
+     "quote": "Implementation of the Ken-Betwa Link Project, at an estimated cost of ₹ 44,605 crore … Allocations of ₹ 4,300 crore in RE 2021-22 and ₹ 1,400 crore in 2022-23 have been made for this project."
+    },
+    {
+     "para_no": 40,
+     "title": "ECLGS Extension and Guarantee Increase",
+     "statement": "The Emergency Credit Line Guarantee Scheme will be extended to March 2023, raising its guarantee cover by ₹50,000 crore to a total of ₹5 lakh crore, earmarked for hospitality enterprises.",
+     "quote": "ECLGS will be extended up to March 2023 and its guarantee cover will be expanded by ₹ 50,000 crore to total cover of ₹ 5 lakh crore, with the additional amount being earmarked exclusively for the hospitality and related enterprises."
+    },
+    {
+     "para_no": 42,
+     "title": "RAMP Programme Outlay",
+     "statement": "The Raising and Accelerating MSME Performance (RAMP) programme will be launched with a ₹6,000 crore outlay spread over five years.",
+     "quote": "Raising and Accelerating MSME Performance (RAMP) programme with outlay of ₹ 6,000 crore over 5 years will be rolled out."
+    },
+    {
+     "para_no": 54,
+     "title": "Har Ghar Nal Se Jal Allocation",
+     "statement": "An allocation of ₹60,000 crore is set to extend water coverage to an additional 3.8 crore households in 2022-23.",
+     "quote": "Allocation of ₹ 60,000 crore has been made with an aim to cover 3.8 crore households in 2022-23."
+    },
+    {
+     "para_no": 71,
+     "title": "Endowment for urban planning centres",
+     "statement": "Up to five academic institutions will be designated as centres of excellence and each will receive an endowment of ₹ 250 crore.",
+     "quote": "These centres will be provided endowment funds of ₹ 250 crore each."
+    },
+    {
+     "para_no": 83,
+     "title": "Design-led manufacturing scheme for 5G",
+     "statement": "A new scheme for design-led manufacturing will be launched to build a strong ecosystem for 5G under the Production Linked Incentive Scheme.",
+     "quote": "A scheme for design-led manufacturing will be launched to build a strong ecosystem for 5G as part of the Production Linked Incentive Scheme."
+    },
+    {
+     "para_no": 93,
+     "title": "PLI boost for solar module manufacturing",
+     "statement": "An additional ₹ 19,500 crore will be allocated to the Production Linked Incentive for high-efficiency solar module manufacturing, prioritising fully integrated units.",
+     "quote": "an additional allocation of ₹ 19,500 crore for Production Linked Incentive for manufacture of high efficiency modules, with priority to fully integrated manufacturing units"
+    },
+    {
+     "para_no": 124,
+     "title": "Co-operative surcharge cut",
+     "statement": "The surcharge on co-operative societies is proposed to be reduced from 12 % to 7 % for incomes between ₹1 crore and ₹10 crores.",
+     "quote": "reduce the surcharge on co-operative societies from present 12 per cent to 7 per cent for those having total income of more than ₹ 1 crore and up to ₹ 10 crores."
+    },
+    {
+     "para_no": 128,
+     "title": "State NPS deduction rise",
+     "statement": "The tax deduction limit on State government employees' NPS contributions is to be increased from 10 % to 14 % to match Central government employees.",
+     "quote": "increase the tax deduction limit from 10 per cent to 14 per cent on employer’s contribution to the NPS account of State Government employees as well."
+    },
+    {
+     "para_no": 131,
+     "title": "Virtual asset tax rate",
+     "statement": "Income from transfer of any virtual digital asset will be taxed at a flat rate of 30 % with no deductions except cost of acquisition.",
+     "quote": "any income from transfer of any virtual digital asset shall be taxed at the rate of 30 per cent."
+    },
+    {
+     "para_no": 150,
+     "title": "Diamond duty reduction",
+     "statement": "Customs duty on cut and polished diamonds and gemstones is reduced to 5 %, while simply sawn diamonds will attract zero duty.",
+     "quote": "Customs duty on cut and polished diamonds and gemstones is being reduced to 5 per cent. Simply sawn diamond would attract nil customs duty."
+    }
+   ],
+   "model": "openai/gpt-oss-120b",
+   "dropped": 0,
+   "dropped_reasons": {}
+  },
+  "2023-24": {
+   "overview": "The budget allocates major spending on social welfare and green initiatives, including a ₹2 lakh crore free food grain scheme, a ₹2,200 crore clean plant program, a ₹15,000 crore PVTG mission and a ₹19,700 crore green hydrogen target, while revamping MSME credit with ₹9,000 crore. Fiscal estimates project ₹27.2 lakh crore non-borrowing receipts and ₹45 lakh crore expenditure, alongside tax reforms such as a higher rebate limit, reduced customs duty rates and a simplified five-slab income-tax structure.",
+   "highlights": [
+    {
+     "para_no": 5,
+     "title": "Free food grain scheme",
+     "statement": "The government will supply free food grains to all Antyodaya and priority households for one year under PM Garib Kalyan Anna Yojana, costing about ₹2 lakh crore.",
+     "quote": "The entire expenditure of about ₹ 2 lakh crore will be borne by the Central Government."
+    },
+    {
+     "para_no": 19,
+     "title": "Clean Plant Program launch",
+     "statement": "An Atmanirbhar Clean Plant Program will be launched to provide disease-free planting material for high-value horticultural crops with an outlay of ₹2,200 crore.",
+     "quote": "We will launch an Atmanirbhar Clean Plant Program to boost availability of disease-free, quality planting material for high value horticultural crops at an outlay of ₹ 2,200 crore."
+    },
+    {
+     "para_no": 37,
+     "title": "PVTG Development Mission funding",
+     "statement": "The Pradhan Mantri PVTG Development Mission will be funded with ₹15,000 crore over the next three years to provide basic facilities to vulnerable tribal groups.",
+     "quote": "An amount of ₹ 15,000 crore will be made available to implement the Mission in the next three years under the Development Action Plan for the Scheduled Tribes."
+    },
+    {
+     "para_no": 77,
+     "title": "National Green Hydrogen Mission target",
+     "statement": "The National Green Hydrogen Mission, funded with ₹ 19,700 crore, aims to achieve an annual production of 5 MMT of green hydrogen by 2030.",
+     "quote": "Our target is to reach an annual production of 5 MMT by 2030."
+    },
+    {
+     "para_no": 97,
+     "title": "Revamped MSME credit guarantee",
+     "statement": "A revamped credit guarantee scheme for MSMEs will start on 1 April 2023, funded by ₹ 9,000 crore, enabling collateral-free credit of ₹ 2 lakh crore and reducing credit cost by about 1 per cent.",
+     "quote": "the revamped scheme will take effect from 1st April 2023 through infusion of ₹ 9,000 crore in the corpus."
+    },
+    {
+     "para_no": 109,
+     "title": "Senior Citizen Savings limit doubled",
+     "statement": "The maximum deposit limit for the Senior Citizen Savings Scheme will be increased from ₹ 15 lakh to ₹ 30 lakh.",
+     "quote": "The maximum deposit limit for Senior Citizen Savings Scheme will be enhanced from ₹ 15 lakh to ₹ 30 lakh."
+    },
+    {
+     "para_no": 115,
+     "title": "2023-24 Fiscal Estimates",
+     "statement": "The budget estimates total non-borrowing receipts at ₹27.2 lakh crore, total expenditure at ₹45 lakh crore, and net tax receipts at ₹23.3 lakh crore for 2023-24.",
+     "quote": "Coming to 2023-24, the total receipts other than borrowings and the total expenditure are estimated at ₹ 27.2 lakh crore and ₹ 45 lakh crore respectively. The net tax receipts are estimated at ₹ 23.3 lakh crore."
+    },
+    {
+     "para_no": 119,
+     "title": "Customs Duty Rate Reduction",
+     "statement": "The proposal cuts the number of basic customs duty rates on non-textile, non-agricultural goods from 21 to 13.",
+     "quote": "I propose to reduce the number of basic customs duty rates on goods, other than textiles and agriculture, from 21 to 13."
+    },
+    {
+     "para_no": 146,
+     "title": "Rebate Limit Increase",
+     "statement": "The income-tax rebate ceiling in the new regime is proposed to rise from ₹5 lakh to ₹7 lakh.",
+     "quote": "I propose to increase the rebate limit to ₹ 7 lakh in the new tax regime."
+    },
+    {
+     "para_no": 147,
+     "title": "Tax Slab Restructuring",
+     "statement": "The new tax regime will have five slabs instead of six and the exemption limit will be raised to ₹3 lakh.",
+     "quote": "I propose to change the tax structure in this regime by reducing the number of slabs to five and increasing the tax exemption limit to ₹ 3 lakh."
+    }
+   ],
+   "model": "openai/gpt-oss-120b",
+   "dropped": 2,
+   "dropped_reasons": {
+    "quote not verbatim": 1,
+    "judgement word": 1
+   }
+  },
+  "2024-25-interim": {
+   "overview": "The budget highlights a ₹34 lakh crore Direct Benefit Transfer saving ₹2.7 lakh crore, expansion of e-NAM to 1,361 mandis serving 1.8 crore farmers with ₹3 lakh crore trade, and approval of 43 crore PM Mudra loans worth ₹22.5 lakh crore. It also funds a rooftop solar scheme for 1 crore households, boosts aquaculture to 5 t/ha, aims for ₹1 lakh crore exports and 55 lakh jobs, raises capital outlay 11.1% to ₹11,11,111 crore, launches a blue-economy 2.0 scheme, and withdraws small tax demands for about 1 crore taxpayers.",
+   "highlights": [
+    {
+     "para_no": 11,
+     "title": "Direct Benefit Transfer Savings",
+     "statement": "The Direct Benefit Transfer using PM-Jan Dhan accounts transferred ₹34 lakh crore and saved the government ₹2.7 lakh crore.",
+     "quote": "Direct Benefit Transfer’ of ₹ 34 lakh crore from the Government using PM-Jan Dhan accounts has led to savings of ₹ 2.7 lakh crore for the Government."
+    },
+    {
+     "para_no": 15,
+     "title": "e-NAM Reach and Volume",
+     "statement": "The Electronic National Agriculture Market now links 1,361 mandis, serving 1.8 crore farmers with a trading volume of ₹3 lakh crore.",
+     "quote": "Electronic National Agriculture Market has integrated 1361 mandis, and is providing services to 1.8 crore farmers with trading volume of ₹ 3 lakh crore."
+    },
+    {
+     "para_no": 19,
+     "title": "PM Mudra Loan Disbursement",
+     "statement": "PM Mudra Yojana has approved 43 crore loans totaling ₹22.5 lakh crore to support youth entrepreneurship.",
+     "quote": "PM Mudra Yojana has sanctioned 43 crore loans aggregating to ₹ 22.5 lakh crore for entrepreneurial aspirations of our youth."
+    },
+    {
+     "para_no": 43,
+     "title": "Rooftop Solar Scheme",
+     "statement": "The rooftop solarization scheme will provide up to 300 units of free electricity each month to one crore households.",
+     "quote": "Through rooftop solarization, one crore households will be enabled to obtain up to 300 units free electricity every month."
+    },
+    {
+     "para_no": 55,
+     "title": "Aquaculture productivity boost",
+     "statement": "The programme aims to raise aquaculture productivity to 5 tons per hectare, double exports to ₹1 lakh crore and create 55 lakh jobs, and will set up five integrated aquaparks.",
+     "quote": "enhance aquaculture productivity from existing 3 to 5 tons per hectare, (2) double exports to ₹ 1 lakh crore and (3) generate 55 lakh employment opportunities in near future. Five integrated aquaparks will be setup"
+    },
+    {
+     "para_no": 61,
+     "title": "Capital outlay increase",
+     "statement": "The capital expenditure outlay for the next year is raised by 11.1 % to ₹11,11,111 crore, representing 3.4 % of GDP.",
+     "quote": "the outlay for the next year is being increased by 11.1 per cent to eleven lakh, eleven thousand, one hundred and eleven crore rupees ( ₹ 11,11,111 crore). This would be 3.4 per cent of the GDP"
+    },
+    {
+     "para_no": 70,
+     "title": "Launch of climate-resilient blue economy scheme",
+     "statement": "A scheme for restoration, adaptation measures, and coastal aquaculture and mariculture with an integrated multi-sectoral approach will be launched for the blue economy 2.0.",
+     "quote": "a scheme for restoration and adaptation measures, and coastal aquaculture and mariculture with integrated and multi-sectoral approach will be launched"
+    },
+    {
+     "para_no": 93,
+     "title": "Withdrawal of small outstanding tax demands",
+     "statement": "The government will withdraw direct tax demands up to ₹ 25,000 for periods up to FY 2009-10 and up to ₹ 10,000 for FY 2010-11 to 2014-15, benefiting about one crore taxpayers.",
+     "quote": "I propose to withdraw such outstanding direct tax demands up to twenty-five thousand rupees (₹ 25,000) pertaining to the period up to financial year 2009-10 and up to ten-thousand rupees (₹ 10,000) for financial years 2010-11 to 2014-15"
+    }
+   ],
+   "model": "openai/gpt-oss-120b",
+   "dropped": 4,
+   "dropped_reasons": {
+    "number not in paragraph": 2,
+    "quote not verbatim": 1,
+    "too long": 1
+   }
+  },
+  "2024-25": {
+   "overview": "The budget allocates a ₹2 lakh crore central outlay for five schemes to create employment and skilling for 4.1 crore youth over five years, raises the Mudra loan ceiling to ₹20 lakh and earmarks ₹1.5 lakh crore for long-term interest-free state loans. It also proposes a 5% BCD on select seafood inputs, merges charity tax exemptions, lowers e-commerce TDS to 0.1%, and raises tax-appeal monetary limits to ₹60 lakh (Tribunals), ₹2 crore (High Courts) and ₹5 crore (Supreme Court).",
+   "highlights": [
+    {
+     "para_no": 6,
+     "title": "Prime Minister's employment package",
+     "statement": "The budget announces a package of five schemes to provide employment and skilling opportunities for 4.1 crore youth over five years, funded with a central outlay of ₹ 2 lakh crore.",
+     "quote": "Prime Minister’s package of 5 schemes and initiatives to facilitate employment, skilling and other opportunities for 4.1 crore youth over a 5-year period with a central outlay of ₹ 2 lakh crore."
+    },
+    {
+     "para_no": 46,
+     "title": "Mudra loan limit increase",
+     "statement": "The maximum Mudra loan amount is raised to ₹ 20 lakh from ₹ 10 lakh for entrepreneurs who have repaid previous ‘Tarun’ category loans.",
+     "quote": "The limit of Mudra loans will be enhanced to ₹ 20 lakh from the current ₹ 10 lakh for those entrepreneurs who have availed and successfully repaid previous loans under the ‘Tarun’ category."
+    },
+    {
+     "para_no": 80,
+     "title": "Interest-Free Loans for States",
+     "statement": "A provision of ₹1.5 lakh crore for long-term interest-free loans has been made this year to support states in their infrastructure resource allocation.",
+     "quote": "A provision of ₹ 1.5 lakh crore for long-term interest free loans has been made this year also to support the states in their resource allocation"
+    },
+    {
+     "para_no": 124,
+     "title": "Reduce BCD on seafood inputs",
+     "statement": "Proposes reducing basic customs duty to 5% on certain broodstock, polychaete worms, shrimp and fish feed and exempting customs duty on various inputs for shrimp and fish feed manufacture.",
+     "quote": "reduce BCD on certain broodstock, polychaete worms, shrimp and fish feed to 5 per cent. I also propose to exempt customs duty on various inputs for manufacture of shrimp and fish feed"
+    },
+    {
+     "para_no": 139,
+     "title": "Merge charity tax regimes",
+     "statement": "Plans to merge the two tax exemption regimes for charities into one and adjust TDS rates, including lowering e-commerce operator TDS to 0.1%.",
+     "quote": "The two tax exemption regimes for charities are proposed to be merged into one. … TDS rate on e-commerce operators is proposed to be reduced from one to 0.1 per cent"
+    },
+    {
+     "para_no": 150,
+     "title": "Raise appeal monetary limits",
+     "statement": "Proposes increasing monetary limits for filing tax appeals: ₹60 lakh for Tax Tribunals, ₹2 crore for High Courts, and ₹5 crore for the Supreme Court.",
+     "quote": "increase monetary limits for filing appeals … to ₹ 60 lakh, ₹ 2 crore and ₹ 5 crore respectively"
+    }
+   ],
+   "model": "openai/gpt-oss-120b",
+   "dropped": 6,
+   "dropped_reasons": {
+    "quote not verbatim": 4,
+    "judgement word": 1,
+    "too long": 1
+   }
+  },
+  "2025-26": {
+   "overview": "The budget raises the Kisan Credit Card loan limit to ₹5 lakh, allocates ₹10,000 crore for bankable projects, and introduces ₹500 crore for an AI education centre, ₹20,000 crore for a Nuclear Energy SMR mission, and a ₹25,000 crore Maritime Development Fund. It also expands a scheme offering up to ₹2 crore loans to 5 lakh first-time women, SC/ST entrepreneurs, extends the water mission to 2028, and revises BCD rates for textiles, electronics and seafood products.",
+   "highlights": [
+    {
+     "para_no": 22,
+     "title": "KCC loan limit increase",
+     "statement": "The loan limit under the Modified Interest Subvention Scheme for Kisan Credit Cards will be raised from ₹3 lakh to ₹5 lakh.",
+     "quote": "The loan limit under the Modified Interest Subvention Scheme will be enhanced from ₹ 3 lakh to 5 lakh for loans taken through the KCC."
+    },
+    {
+     "para_no": 32,
+     "title": "Women and SC/ST entrepreneur scheme",
+     "statement": "A new scheme will offer term loans up to ₹2 crore to 5 lakh first-time women, Scheduled Caste and Scheduled Tribe entrepreneurs over the next five years.",
+     "quote": "A new scheme will be launched for 5 lakh women, Scheduled Castes and Scheduled Tribes first-time entrepreneurs. This will provide term loans up to ₹ 2 crore during the next 5 years."
+    },
+    {
+     "para_no": 46,
+     "title": "AI Centre for education funding",
+     "statement": "A Centre of Excellence in Artificial Intelligence for education will be established with a total outlay of ₹500 crore.",
+     "quote": "Now a Centre of Excellence in Artificial Intelligence for education will be set up with a total outlay of ₹ 500 crore."
+    },
+    {
+     "para_no": 55,
+     "title": "Mission extended to 2028",
+     "statement": "The water mission will be extended to 2028 with an enhanced total outlay.",
+     "quote": "I am pleased to announce the extension of the Mission until 2028 with an enhanced total outlay."
+    },
+    {
+     "para_no": 59,
+     "title": "Funding for bankable projects",
+     "statement": "An allocation of ₹ 10,000 crore is proposed for 2025-26 to finance up to 25 % of project costs.",
+     "quote": "An allocation of ₹ 10,000 crore is proposed for 2025-26."
+    },
+    {
+     "para_no": 62,
+     "title": "Nuclear Energy Mission funding",
+     "statement": "A Nuclear Energy Mission for SMR R&D will be set up with an outlay of ₹ 20,000 crore.",
+     "quote": "A Nuclear Energy Mission for research & development of Small Modular Reactors (SMR) with an outlay of ₹ 20,000 crore will be set up."
+    },
+    {
+     "para_no": 66,
+     "title": "Maritime Development Fund corpus",
+     "statement": "A Maritime Development Fund with a corpus of ₹ 25,000 crore will be created for long-term maritime financing.",
+     "quote": "a Maritime Development Fund with a corpus of ₹ 25,000 crore will be set up."
+    },
+    {
+     "para_no": 121,
+     "title": "Add shuttle-less looms, revise BCD",
+     "statement": "Two more shuttle-less loom types will be fully exempted and the BCD rate on certain knitted fabrics will change to 20% or ₹115 per kg, whichever is higher.",
+     "quote": "add two more types of shuttle-less looms to the list of fully exempted textile machinery. I also propose to revise the BCD rate on knitted fabrics … to “20% or ₹ 115 per kg, whichever is higher\""
+    },
+    {
+     "para_no": 122,
+     "title": "BCD changes for IFPD and components",
+     "statement": "The BCD on Interactive Flat Panel Displays will increase from 10% to 20% while the BCD on Open Cell and other components will be reduced to 5%.",
+     "quote": "increase the BCD on Interactive Flat Panel Display (IFPD) from 10% to 20% and reduce the BCD to 5% on Open Cell and other components"
+    },
+    {
+     "para_no": 129,
+     "title": "Reduce BCD on seafood products",
+     "statement": "BCD on Frozen Fish Paste (Surimi) will be cut from 30% to 5% and BCD on fish hydrolysate will be lowered from 15% to 5% for manufacturing and export purposes.",
+     "quote": "reduce BCD from 30% to 5% on Frozen Fish Paste (Surimi) … reduce BCD from 15% to 5% on fish hydrolysate"
+    }
+   ],
+   "model": "openai/gpt-oss-120b",
+   "dropped": 2,
+   "dropped_reasons": {
+    "quote not verbatim": 2
+   }
+  },
+  "2026-27": {
+   "overview": "The budget raises the Electronics Components Manufacturing Scheme to ₹40,000 crore, creates a ₹10,000 crore SME Growth Fund, lifts public capital expenditure to ₹12.2 lakh crore for FY-26/27 and increases the PROI limit to 10% (overall 24%). It allocates ₹1.4 lakh crore in Finance Commission grants, targets a 4.4% fiscal deficit, cuts the TCS rate to 2%, removes the ₹10 lakh export cap and launches regional medical hubs and veterinary college subsidy schemes.",
+   "highlights": [
+    {
+     "para_no": 18,
+     "title": "Electronics Scheme Outlay Increase",
+     "statement": "The Electronics Components Manufacturing Scheme outlay will be raised to ₹40,000 crore to build on existing investment commitments.",
+     "quote": "We propose to increase the outlay to ₹40,000 crore to capitalise on the momentum."
+    },
+    {
+     "para_no": 28,
+     "title": "SME Growth Fund Creation",
+     "statement": "A dedicated SME Growth Fund of ₹10,000 crore will be introduced to foster future champion enterprises.",
+     "quote": "I propose to introduce a dedicated ₹10,000 crore SME Growth Fund , to create future Champions, incentivizing enterprises based on select criteria."
+    },
+    {
+     "para_no": 33,
+     "title": "Public Capital Expenditure Rise",
+     "statement": "Public capital expenditure is proposed to rise to ₹12.2 lakh crore in FY2026-27.",
+     "quote": "In FY2026-27, I propose to increase it to ₹12.2 lakh crore to continue the momentum."
+    },
+    {
+     "para_no": 47,
+     "title": "PROI Investment Limit Raised",
+     "statement": "The investment limit for individual Persons Resident Outside India under the Portfolio Investment Scheme will be increased to 10%, with an overall limit of 24%.",
+     "quote": "It is also proposed to increase the investment limit for an individual PROI under this scheme from 5% to 10%, with an overall investment limit for all individual PROIs to 24%, from the current 10%."
+    },
+    {
+     "para_no": 55,
+     "title": "Regional Medical Hubs Scheme",
+     "statement": "A scheme will be launched to support states in establishing five Regional Medical Hubs in partnership with the private sector.",
+     "quote": "launch a Scheme to support States in establishing five Regional Medical Hubs , in partnership with the private sector"
+    },
+    {
+     "para_no": 59,
+     "title": "Veterinary College Subsidy Scheme",
+     "statement": "A loan-linked capital subsidy support scheme will be rolled out for establishing veterinary and para-vet colleges, hospitals, labs and breeding facilities in the private sector.",
+     "quote": "roll out a loan-linked capital subsidy support scheme for establishment of veterinary and para-vet colleges, veterinary hospitals, diagnostic laboratories and breeding facilities in the private sector"
+    },
+    {
+     "para_no": 91,
+     "title": "Finance Commission Grants to States",
+     "statement": "₹1.4 lakh crore has been provided to the states for FY 2026-27 as Finance Commission Grants, retaining the vertical devolution share at 41%.",
+     "quote": "I have provided ₹1.4 lakh crore to the States for the FY 2026-27 as Finance Commission Grants"
+    },
+    {
+     "para_no": 94,
+     "title": "Fiscal deficit target met",
+     "statement": "The fiscal deficit for 2025-26 is estimated at 4.4% of GDP, meeting the commitment to reduce it below 4.5% of GDP.",
+     "quote": "the fiscal deficit has been estimated at … 4.4 percent of GDP"
+    },
+    {
+     "para_no": 104,
+     "title": "TCS rate reduction",
+     "statement": "The TCS rate for education and medical purposes under the Liberalized Remittance Scheme will be reduced from 5% to 2%.",
+     "quote": "reduce TCS rate for pursuing education and for medical purposes under the Liberalized Remittance Scheme (LRS) from 5 percent to 2 percent"
+    },
+    {
+     "para_no": 175,
+     "title": "Removal of export value cap",
+     "statement": "The value cap of ₹10 lakh per consignment on courier exports is completely removed to help small businesses and start-ups access global markets.",
+     "quote": "complete removal of the current value cap of ₹10 lakh per consignment on courier exports"
+    }
+   ],
+   "model": "openai/gpt-oss-120b",
+   "dropped": 2,
+   "dropped_reasons": {
+    "quote not verbatim": 1,
+    "too long": 1
+   }
+  }
+ }
+}

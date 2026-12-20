@@ -22,13 +22,6 @@ UI_DIST = ROOT / "src" / "policytrail" / "api" / "static"
 MAX_QUESTION_CHARS = 200
 
 
-class FeedbackRequest(BaseModel):
-    question: str = Field("", max_length=MAX_QUESTION_CHARS)
-    theme: str | None = Field(None, max_length=120)
-    helpful: bool
-    note: str = Field("", max_length=300)
-
-
 class TimelineRequest(BaseModel):
     theme: str = Field(..., max_length=MAX_QUESTION_CHARS, description="theme or question")
     mode: str = Field("auto", pattern="^(auto|extractive)$")
@@ -74,21 +67,33 @@ def create_app(service: TimelineService, limiter=None, data_dir: Path = DATA_DIR
                        "that do not exist in the speeches.")
         return p
 
-    @app.post("/api/feedback")
-    def feedback(req: FeedbackRequest, request: Request):
-        client_id = request.client.host if request.client else "unknown"
-        if limiter is not None and limiter.check(client_id, cached=True) is not None:
-            return JSONResponse(status_code=429, content={"status": "rate_limited",
-                                                          "message": "Too many requests."})
-        insights.save_feedback(data_dir / "feedback.jsonl", insights.feedback_entry(
-            req.question, req.theme, req.helpful, req.note, service.handle.version))
-        return {"status": "saved"}
-
     @app.get("/api/schemes")
     def schemes() -> dict:
         if not hasattr(service, "_scheme_rows"):
             service._scheme_rows = insights.scheme_graph(service.graph, _order(service))
         return {"index_version": service.handle.version, "schemes": service._scheme_rows}
+
+    @app.get("/api/year/{speech_id}")
+    def year(speech_id: str) -> dict:
+        from ..online.service import _amounts
+
+        atlas_data = None
+        try:
+            atlas_data = service.atlas()
+        except Exception:  # noqa: BLE001 - the atlas is optional here
+            atlas_data = None
+        facts = insights.year_facts(speech_id, service.handle.paragraphs, service.graph, _order(service),
+                                    atlas_data, _amounts)
+        if facts is None:
+            raise HTTPException(status_code=404, detail=f"No speech '{speech_id}'.")
+        f = data_dir / "cache" / "year_summaries.json"
+        saved = json.loads(f.read_text(encoding="utf-8")).get("speeches", {}).get(speech_id) if f.exists() else None
+        facts["overview"] = saved["overview"] if saved else None
+        facts["highlights"] = [{**h, "citation": f"[{facts['label']}, Para {h['para_no']}]"}
+                               for h in (saved["highlights"] if saved else [])]
+        facts["summary_model"] = saved["model"] if saved else None
+        facts["index_version"] = service.handle.version
+        return facts
 
     @app.get("/api/atlas")
     def atlas() -> dict:

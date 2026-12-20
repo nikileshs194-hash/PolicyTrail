@@ -9,12 +9,9 @@ Docs: [problem statement](docs/problem%20statement.md) · [architecture](docs/ar
 ## What you get on each answer
 
 - **Ask about one speech.** "What did the 2025-26 budget say about nuclear energy?" shows just that speech, with a link to show all six.
-- **What changed from one speech to the next.** New schemes, schemes named again, schemes dropped and new section headings, built only from the cited paragraphs.
-- **Amounts chart.** The largest rupee figure quoted per speech, copied as written, each linked to its paragraph.
-- **Evidence panel.** Per speech: relevance score of each cited paragraph, whether it names a search word, and the close paragraphs that were not counted.
 - **Share and export.** Copy link, Markdown, copy as text, CSV for spreadsheets, print or save as PDF.
-
-All of it is computed from data already in the answer, so it adds no model load or AI calls on the free Render host.
+- **Year summaries** (`/year/2023-24` and so on, reached from the home page). An overview, cited major highlights, the biggest figures, the curated themes it covers and its longest sections. The highlights are written once by the AI with `python scripts/year_summaries.py` and saved in `data/cache/year_summaries.json`; each is kept only if its quote is word for word in the cited paragraph.
+- **Scheme map** (`/schemes`), **theme atlas** (`/atlas`), dark mode and voice input.
 
 ## Setup (Windows PowerShell)
 

@@ -192,8 +192,8 @@ export default function Home() {
                 {s.date ? `, presented ${fmtDate(s.date)}` : ""}.{" "}
                 {s.paragraphs ? `${s.paragraphs} numbered paragraphs, each one searchable and citable.` : ""}
               </p>
-              <Link className="btn small ghost" to={`/ask?q=${encodeURIComponent("Agriculture")}`} tabIndex={active === i ? 0 : -1}>
-                See a theme across all years <IconArrow />
+              <Link className="btn small ghost" to={`/year/${s.speech_id}`} tabIndex={active === i ? 0 : -1}>
+                Read the {SHORT[s.speech_id] ?? s.speech_id} summary <IconArrow />
               </Link>
             </div>
           ))}

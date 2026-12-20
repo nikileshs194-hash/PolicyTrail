@@ -2,9 +2,8 @@ import { useMemo, useState } from "react";
 import type { Item, SpeechResult, Timeline } from "../api";
 import { useApp } from "../ctx";
 import { fmtDate, SHORT } from "../lib";
-import { IconCheck, IconDash } from "./Icons";
+import { IconDash } from "./Icons";
 import { SpeechStrip } from "./Editorial";
-import { AmountsChart, ChangesPanel } from "./Insights";
 
 const conf = (c: string) => (c === "High" ? "High confidence" : c === "Medium" ? "Medium confidence" : "Low confidence, check the paragraph");
 
@@ -59,13 +58,17 @@ export function SpeechCard({ s, index }: { s: SpeechResult; index: number }) {
           <h3 id={`sp-${s.speech_id}`} tabIndex={-1}>{SHORT[s.speech_id] ?? s.label}</h3>
           <span className="date">{s.date ? `Presented ${fmtDate(s.date)}` : s.label}</span>
         </div>
-        <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
-          <span className={`status ${none ? "none" : "mention"}`}>
-            {none ? <IconDash /> : <IconCheck />}
-            {none ? "No mention" : `Mentioned in ${s.items.length} place${s.items.length === 1 ? "" : "s"}`}
-          </span>
-          <span className="conf">{conf(s.confidence)}</span>
-        </div>
+        {(none || s.confidence === "Low") && (
+          <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
+            {none && (
+              <span className="status none">
+                <IconDash />
+                No mention
+              </span>
+            )}
+            {s.confidence === "Low" && <span className="conf">{conf(s.confidence)}</span>}
+          </div>
+        )}
       </header>
 
       {none ? (
@@ -80,36 +83,10 @@ export function SpeechCard({ s, index }: { s: SpeechResult; index: number }) {
         </ul>
       )}
 
-      {(
+      {none && (
         <details className="why">
-          <summary>{none ? "Why no mention? See the closest paragraphs" : "Evidence: why this speech counts"}</summary>
+          <summary>Why no mention? See the closest paragraphs</summary>
           <div className="close">
-            {!none && (
-              <div className="evidence">
-                <p className="note">{s.reason ? s.reason.replace(/\.$/, "") + "." : ""} {conf(s.confidence)}.</p>
-                <ul className="ev-list">
-                  {s.items.map((it) => (
-                    <li key={it.para_no}>
-                      <button type="button" className="cite" onClick={() => openCitation({ speechId: s.speech_id, paraNo: it.para_no, quote: it.quote })}>{it.citation}</button>
-                      <span className="score">
-                        {it.score != null ? `relevance score ${it.score}` : "relevance score n/a"}
-                        {it.names_term ? " · names a search word" : it.names_term === false ? " · found by meaning, not by an exact word" : ""}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-                {(s.near_misses?.length ?? 0) > 0 && <p className="note" style={{ marginTop: 10 }}>Close paragraphs that were not counted:</p>}
-                {s.near_misses?.map((c) => (
-                  <div key={c.para_no}>
-                    <blockquote>{c.text.replace(/\s+/g, " ").slice(0, 240)}{c.text.length > 240 ? "…" : ""}</blockquote>
-                    <div className="row" style={{ marginTop: 8, display: "flex", gap: 10, alignItems: "center" }}>
-                      <button type="button" className="cite" onClick={() => openCitation({ speechId: s.speech_id, paraNo: c.para_no })}>{c.citation}</button>
-                      <span className="score">relevance score {c.score}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
             {none && s.closest.length === 0 && <p className="note">Nothing in this speech came close to the theme.</p>}
             {s.closest.map((c) => (
               <div key={c.para_no}>
@@ -203,72 +180,7 @@ export function TimelineView({ t, one, focus }: { t: Timeline; one?: boolean; fo
         ))}
         {shown.length === 0 && <p className="note">Nothing matches these filters.</p>}
       </div>
-      <ChangesPanel t={t} />
-      <AmountsChart t={t} />
-      <AmountsTable t={t} />
-      <ReceiptPanel t={t} />
     </section>
-  );
-}
-
-export function AmountsTable({ t }: { t: Timeline }) {
-  const { openCitation } = useApp();
-  const rows = t.speeches.flatMap((s) =>
-    s.items.flatMap((it) => it.amounts.map((a) => ({ s, it, a }))),
-  );
-  if (!rows.length) return null;
-  return (
-    <details className="receipt">
-      <summary>Amounts stated in these paragraphs</summary>
-      <div className="table-wrap">
-        <table className="ledger">
-          <caption className="sr-only">Money and quantity figures quoted in the cited paragraphs</caption>
-          <thead>
-            <tr>
-              <th scope="col">Speech</th>
-              <th scope="col" className="num">Amount as written</th>
-              <th scope="col">Paragraph</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.slice(0, 60).map(({ s, it, a }, i) => (
-              <tr key={i}>
-                <td>{SHORT[s.speech_id]}</td>
-                <td className="num">{a.text}</td>
-                <td>
-                  <button type="button" className="cite" onClick={() => openCitation({ speechId: s.speech_id, paraNo: it.para_no, quote: it.quote })}>
-                    Para {it.para_no}
-                  </button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <p className="note" style={{ marginTop: 10 }}>Amounts are copied exactly as written in the speech. They are not adjusted for inflation or checked against later data.</p>
-      </div>
-    </details>
-  );
-}
-
-export function ReceiptPanel({ t }: { t: Timeline }) {
-  const r = t.receipt;
-  return (
-    <details className="receipt">
-      <summary>How this answer was made</summary>
-      <dl>
-        <dt>Index version</dt><dd>{r.index_version}</dd>
-        <dt>Answer mode</dt><dd>{r.answer_mode === "extractive" ? "Quotes only (no AI-written sentences)" : r.answer_mode}</dd>
-        <dt>Search terms</dt><dd>{t.expanded_terms.join(", ") || "the theme as typed"} ({t.expansion_source})</dd>
-        <dt>Models</dt><dd>{Object.entries(r.models).map(([k, v]) => `${k}: ${v ?? "none"}`).join(" · ")}</dd>
-        <dt>Prompts</dt><dd>{Object.entries(r.prompt_versions).map(([k, v]) => `${k} ${v}`).join(" · ") || "none used"}</dd>
-        <dt>Thresholds</dt><dd>{Object.entries(r.thresholds).map(([k, v]) => `${k} ${v}`).join(" · ")}</dd>
-        <dt>Speech files</dt>
-        <dd>{Object.entries(r.speech_pdf_sha256).map(([k, v]) => `${SHORT[k] ?? k} ${v.slice(0, 10)}…`).join(" · ")}</dd>
-        <dt>Generated</dt><dd>{new Date(r.generated_at).toLocaleString("en-IN")}{t.cached ? " (served from cache)" : ""}</dd>
-        <dt>Time taken</dt><dd>{t.timings.total_s.toFixed(1)} s, {t.llm_calls} AI call{t.llm_calls === 1 ? "" : "s"}</dd>
-        <dt>Code version</dt><dd>{r.code_commit}</dd>
-      </dl>
-    </details>
   );
 }
 

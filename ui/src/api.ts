@@ -161,13 +161,34 @@ export interface SchemeRow {
   paragraphs: Record<string, number[]>;
   total: number;
 }
+export interface YearHighlight {
+  para_no: number;
+  title: string;
+  statement: string;
+  quote: string;
+  citation: string;
+}
+export interface YearSummary {
+  speech_id: string;
+  label: string;
+  date: string | null;
+  paragraphs: number;
+  overview: string | null;
+  highlights: YearHighlight[];
+  outline: { section: string; paragraphs: number; first_para: number }[];
+  sections_total: number;
+  is_first: boolean;
+  new_schemes: string[];
+  schemes_named: number;
+  top_figures: { amount: string; para_no: number; context: string }[];
+  top_themes: { theme: string; paragraphs: number }[];
+  prev: string | null;
+  next: string | null;
+  summary_model: string | null;
+}
+
 export const api = {
-  feedback: (body: { question: string; theme?: string; helpful: boolean; note?: string }) =>
-    request<{ status: string }>("/api/feedback", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-    }),
+  year: (id: string) => request<YearSummary>(`/api/year/${id}`),
   schemes: () => request<{ schemes: SchemeRow[] }>("/api/schemes"),
   ask: (theme: string, mode: "auto" | "extractive", signal?: AbortSignal) =>
     request<Answer>("/api/timeline", {
