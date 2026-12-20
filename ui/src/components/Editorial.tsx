@@ -74,7 +74,6 @@ export function Footer() {
           <Link to="/">Home</Link>
           <Link to="/ask">Search themes</Link>
           <Link to="/atlas">Theme atlas</Link>
-          <Link to="/accuracy">How accurate is this?</Link>
         </nav>
         <dl className="facts">
           <div><dt>Speeches</dt><dd>2022–23 to 2026–27</dd></div>

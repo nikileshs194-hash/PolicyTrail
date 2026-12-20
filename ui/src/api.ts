@@ -161,12 +161,6 @@ export interface SchemeRow {
   paragraphs: Record<string, number[]>;
   total: number;
 }
-export interface NewTerm {
-  term: string;
-  paragraphs: number;
-  example_para: number;
-}
-
 export const api = {
   feedback: (body: { question: string; theme?: string; helpful: boolean; note?: string }) =>
     request<{ status: string }>("/api/feedback", {
@@ -175,7 +169,6 @@ export const api = {
       body: JSON.stringify(body),
     }),
   schemes: () => request<{ schemes: SchemeRow[] }>("/api/schemes"),
-  newTerms: () => request<{ terms: Record<string, NewTerm[]> }>("/api/new-terms"),
   ask: (theme: string, mode: "auto" | "extractive", signal?: AbortSignal) =>
     request<Answer>("/api/timeline", {
       method: "POST",

@@ -5,9 +5,7 @@ import Nav from "./components/Nav";
 import Home from "./pages/Home";
 import Ask from "./pages/Ask";
 import AtlasPage from "./pages/AtlasPage";
-import Accuracy from "./pages/Accuracy";
 import Schemes from "./pages/Schemes";
-import NewWords from "./pages/NewWords";
 import SearchBox from "./components/SearchBox";
 import { Footer, Masthead } from "./components/Editorial";
 
@@ -48,8 +46,6 @@ function Page() {
         <Route path="/ask" element={<Ask />} />
         <Route path="/atlas" element={<AtlasPage />} />
         <Route path="/schemes" element={<Schemes />} />
-        <Route path="/new-words" element={<NewWords />} />
-        <Route path="/accuracy" element={<Accuracy />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />

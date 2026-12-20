@@ -8,11 +8,8 @@ from __future__ import annotations
 import json
 import re
 import threading
-from collections import Counter
 from datetime import UTC, datetime
 from pathlib import Path
-
-from ..index.bm25 import STOPWORDS
 
 _WORD = re.compile(r"[a-z][a-z\-]{3,}")
 _LOCK = threading.Lock()
@@ -35,35 +32,6 @@ def scheme_graph(graph, order: list[str]) -> list[dict]:
                      "total": sum(len(by[s]) for s in speeches)})
     rows.sort(key=lambda r: (-len(r["speeches"]), -r["total"], r["scheme"]))
     return rows
-
-
-def new_terms(paragraphs: list[dict], order: list[str], per_speech: int = 12, min_count: int = 2) -> dict:
-    """Words a speech uses at least ``min_count`` times that no other speech uses at all."""
-    by: dict[str, Counter] = {s: Counter() for s in order}
-    first_para: dict[tuple[str, str], int] = {}
-    for p in paragraphs:
-        toks = [t for t in _WORD.findall(p["text"].lower()) if t not in STOPWORDS and t not in _FILLER]
-        grams = set(toks)
-        for g in grams:
-            by[p["speech_id"]][g] += 1
-            first_para.setdefault((p["speech_id"], g), p["para_no"])
-    out: dict[str, list[dict]] = {}
-    for s in order:
-        others = Counter()
-        for o in order:
-            if o != s:
-                others.update(by[o].keys())
-        cand = [(g, n) for g, n in by[s].items() if n >= min_count and g not in others]
-        cand.sort(key=lambda x: (-x[1], x[0]))
-        taken: list[dict] = []
-        for g, n in cand:
-            if any(g in t["term"] or t["term"] in g for t in taken):
-                continue
-            taken.append({"term": g, "paragraphs": n, "example_para": first_para[(s, g)]})
-            if len(taken) >= per_speech:
-                break
-        out[s] = taken
-    return out
 
 
 def save_feedback(path: Path | None, entry: dict) -> None:

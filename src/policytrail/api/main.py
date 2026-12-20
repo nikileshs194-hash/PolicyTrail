@@ -90,12 +90,6 @@ def create_app(service: TimelineService, limiter=None, data_dir: Path = DATA_DIR
             service._scheme_rows = insights.scheme_graph(service.graph, _order(service))
         return {"index_version": service.handle.version, "schemes": service._scheme_rows}
 
-    @app.get("/api/new-terms")
-    def new_terms() -> dict:
-        if not hasattr(service, "_new_terms"):
-            service._new_terms = insights.new_terms(service.handle.paragraphs, _order(service))
-        return {"index_version": service.handle.version, "terms": service._new_terms}
-
     @app.get("/api/atlas")
     def atlas() -> dict:
         return service.atlas()

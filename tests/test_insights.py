@@ -1,4 +1,4 @@
-"""Scheme map, new-word discovery and the feedback log: plain counting, no models."""
+"""Scheme map and the feedback log: plain counting, no models."""
 
 from __future__ import annotations
 
@@ -22,15 +22,6 @@ def test_scheme_graph_lists_speeches_oldest_first_and_sorts_widest_first():
     assert [r["scheme"] for r in rows] == ["Wide", "Narrow"]
     assert rows[0]["speeches"] == ["a", "c"] and rows[0]["first_in"] == "a"
     assert rows[0]["paragraphs"] == {"a": [1, 2], "c": [4]} and rows[0]["total"] == 3
-
-
-def test_new_terms_only_keeps_words_no_other_speech_uses():
-    ps = [_p("a", 1, "gatishakti corridor"), _p("a", 2, "gatishakti again"), _p("b", 1, "corridor plan"),
-          _p("b", 2, "shared words here"), _p("c", 1, "shared words")]
-    t = insights.new_terms(ps, ORDER, min_count=2)
-    assert [x["term"] for x in t["a"]] == ["gatishakti"]
-    assert t["a"][0]["paragraphs"] == 2 and t["a"][0]["example_para"] == 1
-    assert t["b"] == [] and t["c"] == []        # "shared"/"words" appear in two speeches
 
 
 def test_feedback_is_appended_as_json_lines_and_trimmed(tmp_path):

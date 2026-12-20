@@ -30,7 +30,6 @@ export default function Palette({ onClose }: { onClose: () => void }) {
       { label: "Home", hint: "Page", go: go("/") },
       { label: "Search themes", hint: "Page", go: go("/ask") },
       { label: "Theme atlas (heatmap)", hint: "Page", go: go("/atlas") },
-      { label: "How accurate is this?", hint: "Page", go: go("/accuracy") },
     ];
     const t = themes.map((name) => ({ label: name, hint: "Run theme", go: go(`/ask?q=${encodeURIComponent(name)}`) }));
     const all = [...t, ...pages];
