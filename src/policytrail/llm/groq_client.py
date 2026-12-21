@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
@@ -56,6 +57,8 @@ class GroqClient:
     clock: Callable[[], float] = time.monotonic
     # a 429 asking for a longer wait than this is not worth holding a user's request for
     max_wait: float = 8.0
+    # a second model (own free quota) used when this one is out of quota or keeps failing
+    fallback: "GroqClient | None" = None
     _cache: dict[str, str] | None = None
 
     # ------------------------------------------------------------------ cache
@@ -99,6 +102,14 @@ class GroqClient:
             response_format={"type": "json_object"}, **extra)
 
     def chat_json(self, system: str, user: str, salt: str = "") -> dict:
+        try:
+            return self._chat_json_once(system, user, salt)
+        except LLMUnavailable:
+            if self.fallback is None:
+                raise
+            return self.fallback.chat_json(system, user, salt)
+
+    def _chat_json_once(self, system: str, user: str, salt: str = "") -> dict:
         """Return the model's JSON object. Raises ``LLMUnavailable`` if it cannot be had.
 
         ``salt`` (e.g. the prompt version) is part of the cache key.
@@ -163,5 +174,16 @@ def make_client(cfg, data_dir: Path, role: str = "check", transport=None) -> Gro
     model = cfg.models.llm_check if role == "check" else cfg.models.llm_generate
     if not (cfg.groq_api_key or transport) or not model or model.startswith("${"):
         return None
-    return GroqClient(model=model, api_key=cfg.groq_api_key,
-                      cache_path=data_dir / "cache" / "llm_cache.jsonl", transport=transport)
+    # The free tier allows ~8,000 tokens a minute per model. A timeline makes one call per speech, so a call
+    # may have to wait for the minute to roll over: the generator waits (up to 30 s) instead of giving up.
+    patient = {"max_wait": 30.0, "max_retries": 4} if role != "check" else {}
+    cache = data_dir / "cache" / "llm_cache.jsonl"
+    fb = None
+    if role != "check" and not transport:
+        # The free tier also caps requests per day per model (100 for the main model). When it is spent,
+        # the same prompt goes to a second model that has its own quota, so summaries keep working.
+        fb_model = os.environ.get("POLICYTRAIL_LLM_GENERATE_FALLBACK", "openai/gpt-oss-20b")
+        if fb_model and fb_model != model:
+            fb = GroqClient(model=fb_model, api_key=cfg.groq_api_key, cache_path=cache, **patient)
+    return GroqClient(model=model, api_key=cfg.groq_api_key, cache_path=cache, transport=transport,
+                      fallback=fb, **patient)

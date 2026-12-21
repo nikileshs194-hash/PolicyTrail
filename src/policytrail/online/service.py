@@ -85,7 +85,7 @@ class TimelineService:
         # generation fails or runs past the time budget. Set POLICYTRAIL_PREFER_FAST=1 to serve saved first.
         self._prefer_fast = os.environ.get("POLICYTRAIL_PREFER_FAST", "") == "1"
         self._live_budget = float(os.environ.get("POLICYTRAIL_LIVE_BUDGET_S", "75" if "PORT" in os.environ else "0"))
-        self._cache_ttl = float(os.environ.get("POLICYTRAIL_CACHE_TTL_S", "120"))
+        self._cache_ttl = float(os.environ.get("POLICYTRAIL_CACHE_TTL_S", "1800"))
         self._cache_at: dict[tuple, float] = {}
         self._live_pool = ThreadPoolExecutor(max_workers=1 if "PORT" in os.environ else 2)
         self._quick = type(engine.reranker).__name__ == "QuickScorer"
@@ -221,7 +221,8 @@ class TimelineService:
         t0 = time.perf_counter()
         result: ThemeResult = self.engine.run(ex)
         t_retrieval = time.perf_counter() - t0
-        with ThreadPoolExecutor(max_workers=6) as pool:
+        # two at a time: six parallel calls blow the free tier's per-minute token limit and most fall back to quotes
+        with ThreadPoolExecutor(max_workers=6 if extractive else 2) as pool:
             gens = list(pool.map(lambda r: generate_speech(
                 self.gen_client, ex.canonical, r.paragraphs, ex.terms, extractive), result.speeches))
         calls = sum(g.calls for g in gens) + result.judge_calls
