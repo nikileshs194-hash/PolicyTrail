@@ -31,6 +31,7 @@ export default function Nav() {
       <nav className="nav-links" aria-label="Main">
         <NavLink to="/atlas">Atlas</NavLink>
         <NavLink to="/schemes">Schemes</NavLink>
+        <NavLink to="/compare">Compare</NavLink>
         <button type="button" className="theme-toggle" onClick={toggle} aria-pressed={dark} aria-label="Dark mode" title="Dark mode">{dark ? "☀" : "☾"}</button>
       </nav>
     </header>

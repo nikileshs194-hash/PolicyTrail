@@ -1,0 +1,312 @@
+{
+  "country": "United States",
+  "fiscal_year_note": "US federal fiscal year runs 1 Oct-30 Sep (FY2022 = Oct 2021-Sep 2022). FY2022-FY2025 totals are the President's Budget proposals from Table S-1 of each Budget volume (USD billions); 'actual' sub-object gives outturn from OMB Historical Table 1.1 (FY2027 edition). FY2026: the Administration published only a discretionary-level OMB letter (2 May 2025) in the Budget volume with no whole-budget totals, so outlays/receipts/deficit are Treasury's final FY2026 outturn (Monthly Treasury Statement, Sept 2026), not a proposal. Deficit stored as a positive number = shortfall.",
+  "years": {
+    "FY2022": {
+      "document": "Budget of the U.S. Government, Fiscal Year 2022 (President's Budget, Table S-1 Budget Totals)",
+      "url": "https://www.govinfo.gov/content/pkg/BUDGET-2022-BUD/pdf/BUDGET-2022-BUD.pdf",
+      "currency": "USD",
+      "outlays": 6011,
+      "receipts": 4174,
+      "deficit": 1837,
+      "unit": "USD billions (proposed, as stated in Table S-1)",
+      "actual": {
+        "source_url": "https://www.whitehouse.gov/wp-content/uploads/2026/04/hist01z1_fy2027.xlsx",
+        "source_title": "OMB Historical Tables, Table 1.1 (FY2027 Budget edition)",
+        "receipts": 4897.339,
+        "outlays": 6271.51,
+        "deficit": 1374.171,
+        "unit": "USD billions (converted from $ millions)"
+      },
+      "priorities": [
+        {
+          "theme": "Defence",
+          "statement": "Budget presents a Department of Defense discretionary request (Table S-8) and refers to ensuring a strong national defense.",
+          "amount": "USD 715.0 billion (DOD discretionary budget authority request, FY2022)",
+          "quote": "ensuring a strong national defense while restoring America's place in the world",
+          "url": "https://www.govinfo.gov/content/pkg/BUDGET-2022-BUD/pdf/BUDGET-2022-BUD.pdf"
+        },
+        {
+          "theme": "Healthcare",
+          "statement": "Budget launches ARPA-H as part of a larger NIH request.",
+          "amount": "USD 6.5 billion for ARPA-H; USD 51 billion NIH request",
+          "quote": "The Budget includes a major investment of $6.5 billion to launch ARPA-H",
+          "url": "https://www.govinfo.gov/content/pkg/BUDGET-2022-BUD/pdf/BUDGET-2022-BUD.pdf"
+        },
+        {
+          "theme": "Education",
+          "statement": "Budget proposes a large increase in Title I grants for under-resourced schools.",
+          "amount": "USD 36.5 billion (USD 20 billion above 2021 enacted)",
+          "quote": "the Budget proposes a historic $36.5 billion investment in Title I grants",
+          "url": "https://www.govinfo.gov/content/pkg/BUDGET-2022-BUD/pdf/BUDGET-2022-BUD.pdf"
+        },
+        {
+          "theme": "Green energy and climate",
+          "statement": "Budget includes climate-change investments with a net-zero emissions goal by 2050.",
+          "amount": "More than USD 36 billion (more than USD 14 billion above 2021)",
+          "quote": "the Budget includes more than $36 billion of investments to combat climate change",
+          "url": "https://www.govinfo.gov/content/pkg/BUDGET-2022-BUD/pdf/BUDGET-2022-BUD.pdf"
+        },
+        {
+          "theme": "Tax policy",
+          "statement": "Budget describes the Made in America tax plan: higher corporate rate and a global minimum tax.",
+          "amount": "28 percent corporate tax rate",
+          "quote": "include a 28-percent corporate tax rate and a global minimum tax",
+          "url": "https://www.govinfo.gov/content/pkg/BUDGET-2022-BUD/pdf/BUDGET-2022-BUD.pdf"
+        },
+        {
+          "theme": "Manufacturing and industry",
+          "statement": "Budget funds two new Manufacturing Innovation Institutes and increases the Manufacturing Extension Partnership.",
+          "amount": null,
+          "quote": "nearly doubles funding for the Manufacturing Extension Partnership",
+          "url": "https://www.govinfo.gov/content/pkg/BUDGET-2022-BUD/pdf/BUDGET-2022-BUD.pdf"
+        }
+      ]
+    },
+    "FY2023": {
+      "document": "Budget of the U.S. Government, Fiscal Year 2023 (President's Budget, Table S-1 Budget Totals)",
+      "url": "https://www.govinfo.gov/content/pkg/BUDGET-2023-BUD/pdf/BUDGET-2023-BUD.pdf",
+      "currency": "USD",
+      "outlays": 5792,
+      "receipts": 4638,
+      "deficit": 1154,
+      "unit": "USD billions (proposed, as stated in Table S-1)",
+      "actual": {
+        "source_url": "https://www.whitehouse.gov/wp-content/uploads/2026/04/hist01z1_fy2027.xlsx",
+        "source_title": "OMB Historical Tables, Table 1.1 (FY2027 Budget edition)",
+        "receipts": 4440.948,
+        "outlays": 6128.415,
+        "deficit": 1687.467,
+        "unit": "USD billions (converted from $ millions)"
+      },
+      "priorities": [
+        {
+          "theme": "Defence",
+          "statement": "Budget proposes Department of Defense funding prioritizing China as the pacing challenge.",
+          "amount": "USD 773 billion",
+          "quote": "The Budget proposes $773 billion for the Department of Defense (DOD)",
+          "url": "https://www.govinfo.gov/content/pkg/BUDGET-2023-BUD/pdf/BUDGET-2023-BUD.pdf"
+        },
+        {
+          "theme": "Healthcare",
+          "statement": "Budget proposes ARPA-H investment, initially focused on cancer, diabetes and dementia.",
+          "amount": "USD 5 billion",
+          "quote": "The Budget proposes a major investment of $5 billion for ARPA-H",
+          "url": "https://www.govinfo.gov/content/pkg/BUDGET-2023-BUD/pdf/BUDGET-2023-BUD.pdf"
+        },
+        {
+          "theme": "Education",
+          "statement": "Budget provides Title I funding for high-poverty schools via discretionary and mandatory funds.",
+          "amount": "USD 36.5 billion",
+          "quote": "the Budget provides $36.5 billion for Title I",
+          "url": "https://www.govinfo.gov/content/pkg/BUDGET-2023-BUD/pdf/BUDGET-2023-BUD.pdf"
+        },
+        {
+          "theme": "Green energy and climate",
+          "statement": "Budget invests in tackling the climate crisis.",
+          "amount": "USD 44.9 billion (USD 16.7 billion above 2021 enacted)",
+          "quote": "the President's Budget invests a total of $44.9 billion to tackle the climate crisis",
+          "url": "https://www.govinfo.gov/content/pkg/BUDGET-2023-BUD/pdf/BUDGET-2023-BUD.pdf"
+        },
+        {
+          "theme": "Infrastructure",
+          "statement": "Budget funds the Federal-aid Highway program, including Bipartisan Infrastructure Law amounts.",
+          "amount": "USD 68.9 billion",
+          "quote": "the Budget provides $68.9 billion for the Federal-aid Highway program",
+          "url": "https://www.govinfo.gov/content/pkg/BUDGET-2023-BUD/pdf/BUDGET-2023-BUD.pdf"
+        },
+        {
+          "theme": "Tax policy",
+          "statement": "Budget proposes raising the corporate tax rate.",
+          "amount": "28 percent corporate rate",
+          "quote": "the Budget would raise the corporate tax rate to 28 percent",
+          "url": "https://www.govinfo.gov/content/pkg/BUDGET-2023-BUD/pdf/BUDGET-2023-BUD.pdf"
+        }
+      ]
+    },
+    "FY2024": {
+      "document": "Budget of the U.S. Government, Fiscal Year 2024 (President's Budget, Table S-1 Budget Totals)",
+      "url": "https://www.govinfo.gov/content/pkg/BUDGET-2024-BUD/pdf/BUDGET-2024-BUD.pdf",
+      "currency": "USD",
+      "outlays": 6883,
+      "receipts": 5036,
+      "deficit": 1846,
+      "unit": "USD billions (proposed, as stated in Table S-1)",
+      "actual": {
+        "source_url": "https://www.whitehouse.gov/wp-content/uploads/2026/04/hist01z1_fy2027.xlsx",
+        "source_title": "OMB Historical Tables, Table 1.1 (FY2027 Budget edition)",
+        "receipts": 4919.884,
+        "outlays": 6735.261,
+        "deficit": 1815.377,
+        "unit": "USD billions (converted from $ millions)"
+      },
+      "priorities": [
+        {
+          "theme": "Defence",
+          "statement": "Budget requests Department of Defense discretionary budget authority.",
+          "amount": "USD 842 billion (USD 26 billion, 3.2 percent above 2023 enacted)",
+          "quote": "The Budget requests $842 billion in discretionary budget authority for 2024",
+          "url": "https://www.govinfo.gov/content/pkg/BUDGET-2024-BUD/pdf/BUDGET-2024-BUD.pdf"
+        },
+        {
+          "theme": "Healthcare",
+          "statement": "Budget invests in Medicaid home and community-based services.",
+          "amount": "USD 150 billion over 10 years",
+          "quote": "The Budget invests $150 billion over 10 years to improve and expand Medicaid home and community-based services",
+          "url": "https://www.govinfo.gov/content/pkg/BUDGET-2024-BUD/pdf/BUDGET-2024-BUD.pdf"
+        },
+        {
+          "theme": "Education",
+          "statement": "Budget provides Title I funding for high-poverty schools.",
+          "amount": "USD 20.5 billion (USD 2.2 billion above 2023 enacted)",
+          "quote": "the Budget provides $20.5 billion for Title I, a $2.2 billion increase above the 2023 enacted level",
+          "url": "https://www.govinfo.gov/content/pkg/BUDGET-2024-BUD/pdf/BUDGET-2024-BUD.pdf"
+        },
+        {
+          "theme": "Green energy and climate",
+          "statement": "Budget supports climate science and clean energy innovation.",
+          "amount": "USD 16.5 billion",
+          "quote": "The Budget provides $16.5 billion to support climate science and clean energy innovation",
+          "url": "https://www.govinfo.gov/content/pkg/BUDGET-2024-BUD/pdf/BUDGET-2024-BUD.pdf"
+        },
+        {
+          "theme": "Tax policy",
+          "statement": "Budget proposes a billionaire minimum tax.",
+          "amount": "25 percent minimum rate",
+          "quote": "a billionaire minimum tax, requiring the wealthiest Americans to pay at least 25 percent",
+          "url": "https://www.govinfo.gov/content/pkg/BUDGET-2024-BUD/pdf/BUDGET-2024-BUD.pdf"
+        },
+        {
+          "theme": "AI and technology",
+          "statement": "Budget funds CHIPS and Science Act authorized activities as part of emerging-technology leadership.",
+          "amount": "USD 25 billion (about USD 6.5 billion above 2023 enacted)",
+          "quote": "The Budget provides $25 billion, an increase of approximately $6.5 billion from the 2023 enacted level",
+          "url": "https://www.govinfo.gov/content/pkg/BUDGET-2024-BUD/pdf/BUDGET-2024-BUD.pdf"
+        }
+      ]
+    },
+    "FY2025": {
+      "document": "Budget of the U.S. Government, Fiscal Year 2025 (President's Budget, Table S-1 Budget Totals)",
+      "url": "https://www.govinfo.gov/content/pkg/BUDGET-2025-BUD/pdf/BUDGET-2025-BUD.pdf",
+      "currency": "USD",
+      "outlays": 7266,
+      "receipts": 5485,
+      "deficit": 1781,
+      "unit": "USD billions (proposed, as stated in Table S-1)",
+      "actual": {
+        "source_url": "https://www.whitehouse.gov/wp-content/uploads/2026/04/hist01z1_fy2027.xlsx",
+        "source_title": "OMB Historical Tables, Table 1.1 (FY2027 Budget edition)",
+        "receipts": 5236.421,
+        "outlays": 7011.105,
+        "deficit": 1774.684,
+        "unit": "USD billions (converted from $ millions)"
+      },
+      "priorities": [
+        {
+          "theme": "Defence",
+          "statement": "Budget includes Department of Defense discretionary budget authority.",
+          "amount": "USD 850 billion (USD 34 billion, 4.1 percent above 2023 enacted)",
+          "quote": "The Budget includes $850 billion in discretionary budget authority for 2025",
+          "url": "https://www.govinfo.gov/content/pkg/BUDGET-2025-BUD/pdf/BUDGET-2025-BUD.pdf"
+        },
+        {
+          "theme": "Healthcare",
+          "statement": "Budget invests in Medicaid home and community-based services.",
+          "amount": "USD 150 billion over 10 years",
+          "quote": "The Budget invests $150 billion over 10 years to strengthen and expand Medicaid home and community-based services",
+          "url": "https://www.govinfo.gov/content/pkg/BUDGET-2025-BUD/pdf/BUDGET-2025-BUD.pdf"
+        },
+        {
+          "theme": "Education",
+          "statement": "Budget proposes to increase the discretionary maximum Pell Grant.",
+          "amount": "USD 100 increase in maximum Pell Grant",
+          "quote": "the Budget proposes to increase the discretionary maximum Pell Grant by $100",
+          "url": "https://www.govinfo.gov/content/pkg/BUDGET-2025-BUD/pdf/BUDGET-2025-BUD.pdf"
+        },
+        {
+          "theme": "Green energy and climate",
+          "statement": "Budget funds DOE climate and clean energy research, development, demonstration and deployment.",
+          "amount": "USD 10.6 billion",
+          "quote": "The Budget includes $10.6 billion in DOE climate and clean energy research, development, demonstration, and deployment programs",
+          "url": "https://www.govinfo.gov/content/pkg/BUDGET-2025-BUD/pdf/BUDGET-2025-BUD.pdf"
+        },
+        {
+          "theme": "Tax policy",
+          "statement": "Budget message describes a proposed minimum tax on billionaires.",
+          "amount": "USD 500 billion revenue (as stated)",
+          "quote": "it would introduce a minimum tax on billionaires, which alone would raise $500 billion for the American people",
+          "url": "https://www.govinfo.gov/content/pkg/BUDGET-2025-BUD/pdf/BUDGET-2025-BUD.pdf"
+        },
+        {
+          "theme": "AI and technology",
+          "statement": "Budget invests in CHIPS and Science Act research, including emerging technologies such as AI.",
+          "amount": "USD 20 billion (USD 1.2 billion above 2023 level)",
+          "quote": "The Budget invests $20 billion across major research agencies, an increase of $1.2 billion above the 2023 level",
+          "url": "https://www.govinfo.gov/content/pkg/BUDGET-2025-BUD/pdf/BUDGET-2025-BUD.pdf"
+        }
+      ]
+    },
+    "FY2026": {
+      "document": "Budget of the U.S. Government, Fiscal Year 2026 (OMB letter of 2 May 2025 with Major Discretionary Funding Changes; no whole-budget totals published); totals from Treasury Final Monthly Treasury Statement, Sept 2026",
+      "url": "https://www.govinfo.gov/content/pkg/BUDGET-2026-BUD/pdf/BUDGET-2026-BUD.pdf",
+      "currency": "USD",
+      "outlays": 7395.8,
+      "receipts": 5403.327,
+      "deficit": 1992.473,
+      "unit": "USD billions (actual outturn, converted from $ millions; not a budget proposal)",
+      "actual": {
+        "source_url": "https://www.interest.co.nz/sites/default/files/2026-10/MonthlyTreasuryStatement_202609.pdf",
+        "source_title": "Final Monthly Treasury Statement, Fiscal Year 2026 through Sept 30, 2026 (copy hosted on interest.co.nz; official series at fiscal.treasury.gov)",
+        "receipts": 5403.327,
+        "outlays": 7395.8,
+        "deficit": 1992.473,
+        "unit": "USD billions"
+      },
+      "supplementary_source": "https://www.whitehouse.gov/wp-content/uploads/2025/09/MSR_2026.pdf",
+      "priorities": [
+        {
+          "theme": "Defence",
+          "statement": "OMB letter proposes a defense increase, combining discretionary and reconciliation (mandatory) funding.",
+          "amount": "USD 1.01 trillion (13 percent increase)",
+          "quote": "the President proposes an increase of 13 percent to $1.01 trillion for FY 2026",
+          "url": "https://www.govinfo.gov/content/pkg/BUDGET-2026-BUD/pdf/BUDGET-2026-BUD.pdf"
+        },
+        {
+          "theme": "Healthcare",
+          "statement": "Budget proposes a reduction to NIH funding from the 2025 enacted level.",
+          "amount": "USD -17,965 million vs 2025 enacted",
+          "quote": "committed to restoring accountability, public trust, and transparency at the NIH",
+          "url": "https://www.govinfo.gov/content/pkg/BUDGET-2026-BUD/pdf/BUDGET-2026-BUD.pdf"
+        },
+        {
+          "theme": "Education",
+          "statement": "Budget consolidates K-12 programs into a new formula grant while preserving Title I.",
+          "amount": "USD 2 billion formula grant",
+          "quote": "consolidates 18 competitive and formula grant programs into a new $2 billion formula grant",
+          "url": "https://www.govinfo.gov/content/pkg/BUDGET-2026-BUD/pdf/BUDGET-2026-BUD.pdf"
+        },
+        {
+          "theme": "Green energy and climate",
+          "statement": "Budget cancels unobligated IIJA funds for renewable energy and carbon-removal programs at DOE.",
+          "amount": "Over USD 15 billion (USD -15,247 million IIJA cancellation)",
+          "quote": "The Budget cancels over $15 billion in Green New Scam funds committed to build unreliable renewable energy",
+          "url": "https://www.govinfo.gov/content/pkg/BUDGET-2026-BUD/pdf/BUDGET-2026-BUD.pdf"
+        },
+        {
+          "theme": "AI and technology",
+          "statement": "Budget says it maintains DOE Office of Science priorities in computing, AI and quantum.",
+          "amount": null,
+          "quote": "maintains U.S. competitiveness in priority areas such as high-performance computing, artificial intelligence, quantum information science, fusion",
+          "url": "https://www.govinfo.gov/content/pkg/BUDGET-2026-BUD/pdf/BUDGET-2026-BUD.pdf"
+        },
+        {
+          "theme": "Infrastructure",
+          "statement": "Budget requests increased FAA Operations funding for air traffic controller hiring and pay.",
+          "amount": "USD 13.8 billion (+359 million vs 2025 enacted)",
+          "quote": "requesting an increased amount of $13.8 billion",
+          "url": "https://www.govinfo.gov/content/pkg/BUDGET-2026-BUD/pdf/BUDGET-2026-BUD.pdf"
+        }
+      ]
+    }
+  }
+}

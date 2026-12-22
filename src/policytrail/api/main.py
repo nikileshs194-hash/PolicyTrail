@@ -38,6 +38,9 @@ def create_app(service: TimelineService, limiter=None, data_dir: Path = DATA_DIR
                ui_dir: Path | None = UI_DIST) -> FastAPI:
     app = FastAPI(title="PolicyTrail", version="0.5.0")
     app.state.service = service
+    from ..compare.service import CompareService
+
+    app.state.compare = CompareService(service, data_dir / "compare" / "corpus")
 
     @app.get("/api/health")
     def health() -> dict:
@@ -108,6 +111,28 @@ def create_app(service: TimelineService, limiter=None, data_dir: Path = DATA_DIR
             f = ROOT / "eval" / "results" / name
             out[key] = json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
         return out
+
+    @app.post("/api/compare")
+    def compare_query(req: TimelineRequest, request: Request):
+        """Topic question -> India's speeches beside four other countries' budget documents."""
+        client_id = request.client.host if request.client else "unknown"
+        if limiter is not None:
+            retry = limiter.check(client_id, cached=app.state.compare.is_cached(req.theme, req.mode))
+            if retry is not None:
+                return JSONResponse(
+                    status_code=429, headers={"Retry-After": str(int(retry) + 1)},
+                    content={"status": "rate_limited",
+                             "message": f"Too many requests. Please try again in {int(retry) + 1} seconds."})
+        return app.state.compare.answer(req.theme, req.mode)
+
+    @app.get("/api/compare/fiscal")
+    def compare() -> dict:
+        """India beside the other four largest economies: fiscal ratios and cited budget-document facts,
+        read from data/compare/compare.json (built by scripts/build_compare.py; never invented)."""
+        f = data_dir / "compare" / "compare.json"
+        if not f.exists():
+            raise HTTPException(status_code=404, detail="Comparison data has not been built yet.")
+        return json.loads(f.read_text(encoding="utf-8"))
 
     @app.get("/api/themes")
     def themes() -> dict:

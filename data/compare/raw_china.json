@@ -1,0 +1,301 @@
+{
+ "country": "China",
+ "fiscal_year_note": "Calendar/fiscal year = Jan-Dec. Each year's entry covers the Government Work Report plus the Ministry of Finance budget report, both delivered 5 March of that year at the NPC session (2022 = 5th session of 13th NPC ... 2026 = 4th session of 14th NPC). revenue/expenditure = national general public budget (central+local combined) as PROJECTED in that year's draft budget, in trillion yuan; unit field says so. deficit_ratio_pct_gdp is the stated target. Source texts are the English documents; the 2023/2024 Government Work Report texts were read from the Xinhua full text hosted as a docx on the Henan provincial government English site, 2022 from the China Daily NPC special file, 2026 from the Fujian provincial government English page (the english.www.gov.cn copies exposed only section headings); budget reports were read from docx attachments on english.www.gov.cn. All figures/quotes were machine-checked to appear verbatim in the downloaded text. defence amounts are central-budget national defense expenditure from the MOF draft budget.",
+ "years": {
+  "2022": {
+   "document": "Report on the Work of the Government (Li Keqiang, 5 Mar 2022) + Report on the Execution of the Central and Local Budgets for 2021 and on the Draft Central and Local Budgets for 2022 (MOF)",
+   "url": "https://subsites.chinadaily.com.cn/npc/2022-03/14/c_725153.htm (full-text file: http://www.chinadaily.com.cn/specials/ReportontheWorkoftheGovernment.docx)",
+   "budget_report_url": "https://english.www.gov.cn/atts/stream/files/622e9db6c6d0cc300eea789a (linked from https://english.www.gov.cn/news/topnews/202203/13/content_WS622ddb68c6d09c94e48a6973.html)",
+   "currency": "CNY",
+   "gdp_growth_target": "around 5.5 percent",
+   "revenue": 21.014,
+   "expenditure": 26.7125,
+   "deficit_ratio_pct_gdp": 2.8,
+   "deficit_amount": 3.37,
+   "local_special_bonds_quota": 3.65,
+   "ultra_long_special_treasury_bonds": null,
+   "bank_recapitalisation_special_treasury_bonds": null,
+   "unit": "trillion yuan (revenue/expenditure/deficit_amount/bond quotas); revenue & expenditure = national general public budget as projected in the draft budget",
+   "priorities": [
+    {
+     "theme": "Tax policy",
+     "statement": "Report states tax refunds and cuts for 2022 are expected to total 2.5 trillion yuan, of which 1.5 trillion yuan is VAT credit refunds.",
+     "amount": "2.5 trillion yuan",
+     "quote": "Tax refunds and cuts are expected to total 2.5 trillion yuan this year.",
+     "url": "https://subsites.chinadaily.com.cn/npc/2022-03/14/c_725153.htm (full-text file: http://www.chinadaily.com.cn/specials/ReportontheWorkoftheGovernment.docx)"
+    },
+    {
+     "theme": "Infrastructure",
+     "statement": "Report states central government budget investment for 2022 will reach 640 billion yuan.",
+     "amount": "640 billion yuan",
+     "quote": "Investment from the central government budget will reach 640 billion yuan this year.",
+     "url": "https://subsites.chinadaily.com.cn/npc/2022-03/14/c_725153.htm (full-text file: http://www.chinadaily.com.cn/specials/ReportontheWorkoftheGovernment.docx)"
+    },
+    {
+     "theme": "AI and technology",
+     "statement": "Report states R&D tax deduction coverage for small and medium sci-tech enterprises will rise from 75 to 100 percent.",
+     "amount": null,
+     "quote": "raising the deduction coverage for small and medium sci-tech enterprises from 75 percent to 100 percent",
+     "url": "https://subsites.chinadaily.com.cn/npc/2022-03/14/c_725153.htm (full-text file: http://www.chinadaily.com.cn/specials/ReportontheWorkoftheGovernment.docx)"
+    },
+    {
+     "theme": "Agriculture",
+     "statement": "Report sets a 2022 target for grain output above 650 million metric tons.",
+     "amount": "650 million metric tons",
+     "quote": "grain output of over 650 million metric tons",
+     "url": "https://subsites.chinadaily.com.cn/npc/2022-03/14/c_725153.htm (full-text file: http://www.chinadaily.com.cn/specials/ReportontheWorkoftheGovernment.docx)"
+    },
+    {
+     "theme": "Healthcare",
+     "statement": "Report states government subsidies for basic medical insurance for rural and non-working urban residents rise by an average of 30 yuan per person.",
+     "amount": "30 yuan per person",
+     "quote": "basic medical insurance for rural and non-working urban residents will be increased by an average of 30 yuan per person",
+     "url": "https://subsites.chinadaily.com.cn/npc/2022-03/14/c_725153.htm (full-text file: http://www.chinadaily.com.cn/specials/ReportontheWorkoftheGovernment.docx)"
+    },
+    {
+     "theme": "Defence",
+     "statement": "Budget report lists central-budget national defense expenditure for 2022 at 1.45045 trillion yuan, up 7.1%.",
+     "amount": "1.45045 trillion yuan",
+     "quote": "1.45045 trillion yuan on national defense, up 7.1%",
+     "url": "https://english.www.gov.cn/atts/stream/files/622e9db6c6d0cc300eea789a (linked from https://english.www.gov.cn/news/topnews/202203/13/content_WS622ddb68c6d09c94e48a6973.html)"
+    }
+   ]
+  },
+  "2023": {
+   "document": "Report on the Work of the Government (Li Keqiang, 5 Mar 2023) + MOF Report on the Execution of the Central and Local Budgets for 2022 and on the Draft Central and Local Budgets for 2023",
+   "url": "https://english.henan.gov.cn/2023/03-15/2708029.html (full-text file: https://oss.henan.gov.cn/typtfile/20230315/585b5798e85544efbba2f073956549f6.docx)",
+   "budget_report_url": "https://english.www.gov.cn/atts/stream/files/64124ac5c6d028997c37cad1 (linked from https://english.www.gov.cn/news/topnews/202303/16/content_WS64124cccc6d0f528699db536.html)",
+   "currency": "CNY",
+   "gdp_growth_target": "around 5 percent",
+   "revenue": 21.73,
+   "expenditure": 27.513,
+   "deficit_ratio_pct_gdp": 3.0,
+   "deficit_amount": 3.88,
+   "local_special_bonds_quota": 3.8,
+   "ultra_long_special_treasury_bonds": null,
+   "bank_recapitalisation_special_treasury_bonds": null,
+   "unit": "trillion yuan (revenue/expenditure/deficit_amount/bond quotas); revenue & expenditure = national general public budget as projected in the draft budget",
+   "priorities": [
+    {
+     "theme": "Tax policy",
+     "statement": "Report says tax and fee cuts, rebates and deferrals will be extended and refined as the situation requires.",
+     "amount": null,
+     "quote": "extend and further refine policies on tax and fee cuts, tax rebates, and tax deferrals as the situation requires",
+     "url": "https://english.henan.gov.cn/2023/03-15/2708029.html (full-text file: https://oss.henan.gov.cn/typtfile/20230315/585b5798e85544efbba2f073956549f6.docx)"
+    },
+    {
+     "theme": "Infrastructure",
+     "statement": "Report proposes 3.8 trillion yuan of local government special-purpose bonds for 2023, with 14th Five-Year Plan major projects to be sped up.",
+     "amount": "3.8 trillion yuan",
+     "quote": "It is proposed that 3.8 trillion yuan be allocated for special-purpose bonds for local governments this year.",
+     "url": "https://english.henan.gov.cn/2023/03-15/2708029.html (full-text file: https://oss.henan.gov.cn/typtfile/20230315/585b5798e85544efbba2f073956549f6.docx)"
+    },
+    {
+     "theme": "Agriculture",
+     "statement": "Report proposes a new drive to raise grain production capacity by 50 million metric tons.",
+     "amount": "50 million metric tons",
+     "quote": "launch a new drive to increase grain production capacity by 50 million metric tons",
+     "url": "https://english.henan.gov.cn/2023/03-15/2708029.html (full-text file: https://oss.henan.gov.cn/typtfile/20230315/585b5798e85544efbba2f073956549f6.docx)"
+    },
+    {
+     "theme": "Green energy and climate",
+     "statement": "Report calls for a larger share of renewable energy in the energy mix and faster development of a new energy system.",
+     "amount": null,
+     "quote": "increase the share of renewable energy in China’s energy mix",
+     "url": "https://english.henan.gov.cn/2023/03-15/2708029.html (full-text file: https://oss.henan.gov.cn/typtfile/20230315/585b5798e85544efbba2f073956549f6.docx)"
+    },
+    {
+     "theme": "AI and technology",
+     "statement": "Report calls for concerted efforts to achieve breakthroughs in core technologies in key fields.",
+     "amount": null,
+     "quote": "achieve breakthroughs in core technologies in key fields so as to fully unleash the vitality for innovation",
+     "url": "https://english.henan.gov.cn/2023/03-15/2708029.html (full-text file: https://oss.henan.gov.cn/typtfile/20230315/585b5798e85544efbba2f073956549f6.docx)"
+    },
+    {
+     "theme": "Defence",
+     "statement": "Budget report lists central-budget national defense expenditure for 2023 at 1.5537 trillion yuan, up 7.2%.",
+     "amount": "1.5537 trillion yuan",
+     "quote": "1.5537 trillion yuan on national defense, up 7.2%",
+     "url": "https://english.www.gov.cn/atts/stream/files/64124ac5c6d028997c37cad1 (linked from https://english.www.gov.cn/news/topnews/202303/16/content_WS64124cccc6d0f528699db536.html)"
+    }
+   ]
+  },
+  "2024": {
+   "document": "Report on the Work of the Government (Li Qiang, 5 Mar 2024) + MOF Report on the Execution of the Central and Local Budgets for 2023 and on the Draft Central and Local Budgets for 2024",
+   "url": "https://english.henan.gov.cn/2024/03-13/2961248.html (full-text file: https://oss.henan.gov.cn/typtfile/20240313/29eae133b92945218a385d1e2ae0f8c9.docx)",
+   "budget_report_url": "https://english.www.gov.cn/atts/stream/files/65f1967ec6d0c788098fff2d (linked from https://english.www.gov.cn/news/202403/13/content_WS65f1970bc6d0868f4e8e50df.html)",
+   "currency": "CNY",
+   "gdp_growth_target": "around 5 percent",
+   "revenue": 22.395,
+   "expenditure": 28.549,
+   "deficit_ratio_pct_gdp": 3.0,
+   "deficit_amount": 4.06,
+   "local_special_bonds_quota": 3.9,
+   "ultra_long_special_treasury_bonds": 1.0,
+   "bank_recapitalisation_special_treasury_bonds": null,
+   "unit": "trillion yuan (revenue/expenditure/deficit_amount/bond quotas); revenue & expenditure = national general public budget as projected in the draft budget",
+   "priorities": [
+    {
+     "theme": "Tax policy",
+     "statement": "Report states structural tax and fee reduction will be fully implemented, prioritising support for scientific and technological innovation and manufacturing.",
+     "amount": null,
+     "quote": "structural tax and fee reduction policies, with priority given to supporting scientific and technological innovation",
+     "url": "https://english.henan.gov.cn/2024/03-13/2961248.html (full-text file: https://oss.henan.gov.cn/typtfile/20240313/29eae133b92945218a385d1e2ae0f8c9.docx)"
+    },
+    {
+     "theme": "Infrastructure",
+     "statement": "Report proposes issuing ultra-long special treasury bonds from 2024, with 1 trillion yuan in 2024, for major national strategies and key-area security capacity.",
+     "amount": "1 trillion yuan",
+     "quote": "One trillion yuan of such bonds will be issued in 2024.",
+     "url": "https://english.henan.gov.cn/2024/03-13/2961248.html (full-text file: https://oss.henan.gov.cn/typtfile/20240313/29eae133b92945218a385d1e2ae0f8c9.docx)"
+    },
+    {
+     "theme": "Infrastructure",
+     "statement": "Report states 700 billion yuan will be earmarked in the central government budget for investment in 2024.",
+     "amount": "700 billion yuan",
+     "quote": "This year, 700 billion yuan will be earmarked in the central government budget for investment.",
+     "url": "https://english.henan.gov.cn/2024/03-13/2961248.html (full-text file: https://oss.henan.gov.cn/typtfile/20240313/29eae133b92945218a385d1e2ae0f8c9.docx)"
+    },
+    {
+     "theme": "AI and technology",
+     "statement": "Report states it will step up R&D and application of big data and AI and launch an AI Plus initiative.",
+     "amount": null,
+     "quote": "step up R&D and application of big data and AI, launch an AI Plus initiative",
+     "url": "https://english.henan.gov.cn/2024/03-13/2961248.html (full-text file: https://oss.henan.gov.cn/typtfile/20240313/29eae133b92945218a385d1e2ae0f8c9.docx)"
+    },
+    {
+     "theme": "Healthcare",
+     "statement": "Report states government subsidies for basic medical insurance for rural and non-working urban residents will rise by an average of 30 yuan per person.",
+     "amount": "30 yuan per person",
+     "quote": "basic medical insurance for rural and non-working urban residents will increase by an average of 30 yuan per person",
+     "url": "https://english.henan.gov.cn/2024/03-13/2961248.html (full-text file: https://oss.henan.gov.cn/typtfile/20240313/29eae133b92945218a385d1e2ae0f8c9.docx)"
+    },
+    {
+     "theme": "Defence",
+     "statement": "Budget report lists central-budget national defense expenditure for 2024 at 1.66554 trillion yuan, up 7.2%.",
+     "amount": "1.66554 trillion yuan",
+     "quote": "1.66554 trillion yuan on national defense, up 7.2%",
+     "url": "https://english.www.gov.cn/atts/stream/files/65f1967ec6d0c788098fff2d (linked from https://english.www.gov.cn/news/202403/13/content_WS65f1970bc6d0868f4e8e50df.html)"
+    }
+   ]
+  },
+  "2025": {
+   "document": "Report on the Work of the Government (Li Qiang, 5 Mar 2025) + MOF Report on the Execution of the Central and Local Budgets for 2024 and on the Draft Central and Local Budgets for 2025",
+   "url": "https://english.www.gov.cn/atts/stream/files/69bcd9d4c6d0c788099000fb (linked from https://english.www.gov.cn/news/202503/12/content_WS67d17f57c6d0868f4e8f0c0d.html)",
+   "budget_report_url": "https://english.www.gov.cn/atts/stream/files/67d2d57fc6d0c7880990005c (linked from https://english.www.gov.cn/news/202503/13/content_WS67d2d817c6d0868f4e8f0c89.html)",
+   "currency": "CNY",
+   "gdp_growth_target": "around 5 percent",
+   "revenue": 21.985,
+   "expenditure": 29.7005,
+   "deficit_ratio_pct_gdp": 4.0,
+   "deficit_amount": 5.66,
+   "local_special_bonds_quota": 4.4,
+   "ultra_long_special_treasury_bonds": 1.3,
+   "bank_recapitalisation_special_treasury_bonds": 0.5,
+   "unit": "trillion yuan (revenue/expenditure/deficit_amount/bond quotas); revenue & expenditure = national general public budget as projected in the draft budget",
+   "priorities": [
+    {
+     "theme": "Infrastructure",
+     "statement": "Report states 1.3 trillion yuan of ultra-long special treasury bonds will be issued in 2025, 300 billion yuan more than the previous year.",
+     "amount": "1.3 trillion yuan",
+     "quote": "A total of 1.3 trillion yuan of ultra-long special treasury bonds will be issued",
+     "url": "https://english.www.gov.cn/atts/stream/files/69bcd9d4c6d0c788099000fb (linked from https://english.www.gov.cn/news/202503/12/content_WS67d17f57c6d0868f4e8f0c0d.html)"
+    },
+    {
+     "theme": "AI and technology",
+     "statement": "Report states an AI Plus initiative will combine digital technologies with China’s manufacturing and market strengths.",
+     "amount": null,
+     "quote": "Under the AI Plus initiative, we will work to effectively combine digital technologies with China’s manufacturing and market strengths",
+     "url": "https://english.www.gov.cn/atts/stream/files/69bcd9d4c6d0c788099000fb (linked from https://english.www.gov.cn/news/202503/12/content_WS67d17f57c6d0868f4e8f0c0d.html)"
+    },
+    {
+     "theme": "Agriculture",
+     "statement": "Report sets a 2025 target for grain output of around 700 million metric tons.",
+     "amount": "700 million metric tons",
+     "quote": "grain output of around 700 million metric tons",
+     "url": "https://english.www.gov.cn/atts/stream/files/69bcd9d4c6d0c788099000fb (linked from https://english.www.gov.cn/news/202503/12/content_WS67d17f57c6d0868f4e8f0c0d.html)"
+    },
+    {
+     "theme": "Healthcare",
+     "statement": "Report states government subsidies for basic medical insurance for rural and non-working urban residents will be raised by a further 30 yuan per person.",
+     "amount": "30 yuan per person",
+     "quote": "will be raised by a further 30 yuan per person",
+     "url": "https://english.www.gov.cn/atts/stream/files/69bcd9d4c6d0c788099000fb (linked from https://english.www.gov.cn/news/202503/12/content_WS67d17f57c6d0868f4e8f0c0d.html)"
+    },
+    {
+     "theme": "Green energy and climate",
+     "statement": "Report states new energy bases will be built faster in desert, Gobi and other arid areas.",
+     "amount": null,
+     "quote": "accelerate the construction of new energy bases in desert areas, the Gobi, and other arid areas",
+     "url": "https://english.www.gov.cn/atts/stream/files/69bcd9d4c6d0c788099000fb (linked from https://english.www.gov.cn/news/202503/12/content_WS67d17f57c6d0868f4e8f0c0d.html)"
+    },
+    {
+     "theme": "Defence",
+     "statement": "Budget report lists central-budget national defense expenditure for 2025 at 1.784665 trillion yuan, up 7.2%.",
+     "amount": "1.784665 trillion yuan",
+     "quote": "1.784665 trillion yuan on national defense, up 7.2%",
+     "url": "https://english.www.gov.cn/atts/stream/files/67d2d57fc6d0c7880990005c (linked from https://english.www.gov.cn/news/202503/13/content_WS67d2d817c6d0868f4e8f0c89.html)"
+    }
+   ]
+  },
+  "2026": {
+   "document": "Report on the Work of the Government (Li Qiang, 5 Mar 2026) + MOF Report on the Execution of the Central and Local Budgets for 2025 and on the Draft Central and Local Budgets for 2026",
+   "url": "https://fujian.gov.cn/english/news/202603/t20260319_7113602.htm",
+   "budget_report_url": "https://english.www.gov.cn/atts/stream/files/69b60351c6d0c788099000f5 (linked from https://english.www.gov.cn/news/202603/15/content_WS69b6055bc6d00ca5f9a09e44.html)",
+   "currency": "CNY",
+   "gdp_growth_target": "4.5-5 percent",
+   "revenue": 22.07,
+   "expenditure": 30.01,
+   "deficit_ratio_pct_gdp": 4.0,
+   "deficit_amount": 5.89,
+   "local_special_bonds_quota": 4.4,
+   "ultra_long_special_treasury_bonds": 1.3,
+   "bank_recapitalisation_special_treasury_bonds": 0.3,
+   "unit": "trillion yuan (revenue/expenditure/deficit_amount/bond quotas); revenue & expenditure = national general public budget as projected in the draft budget",
+   "priorities": [
+    {
+     "theme": "Infrastructure",
+     "statement": "Report states 755 billion yuan will be earmarked in the 2026 central government budget for investment.",
+     "amount": "755 billion yuan",
+     "quote": "A total of 755 billion yuan will be earmarked in this year’s central government budget for investment.",
+     "url": "https://fujian.gov.cn/english/news/202603/t20260319_7113602.htm"
+    },
+    {
+     "theme": "AI and technology",
+     "statement": "Report states it will advance and expand the AI Plus Initiative.",
+     "amount": null,
+     "quote": "We will advance and expand the AI Plus Initiative.",
+     "url": "https://fujian.gov.cn/english/news/202603/t20260319_7113602.htm"
+    },
+    {
+     "theme": "Manufacturing and industry",
+     "statement": "Report states 200 billion yuan from ultra-long special treasury bonds will support large-scale equipment upgrades.",
+     "amount": "200 billion yuan",
+     "quote": "200 billion yuan raised from ultra-long special treasury bonds will be used to support large-scale equipment upgrades",
+     "url": "https://fujian.gov.cn/english/news/202603/t20260319_7113602.htm"
+    },
+    {
+     "theme": "Healthcare",
+     "statement": "Report states government subsidies for basic medical insurance for rural and non-working urban residents will be raised by 24 yuan per person.",
+     "amount": "24 yuan per person",
+     "quote": "basic medical insurance for rural and non-working urban residents will be raised by 24 yuan per person",
+     "url": "https://fujian.gov.cn/english/news/202603/t20260319_7113602.htm"
+    },
+    {
+     "theme": "Green energy and climate",
+     "statement": "Report sets a 2026 target of around 3.8 percent reduction in carbon dioxide emissions per unit of GDP.",
+     "amount": null,
+     "quote": "a reduction of around 3.8 percent in carbon dioxide emissions per unit of GDP",
+     "url": "https://fujian.gov.cn/english/news/202603/t20260319_7113602.htm"
+    },
+    {
+     "theme": "Defence",
+     "statement": "Budget report lists central-budget national defense expenditure for 2026 at 1.909561 trillion yuan, up 7%.",
+     "amount": "1.909561 trillion yuan",
+     "quote": "national defense, 1.909561 trillion yuan, up 7%",
+     "url": "https://english.www.gov.cn/atts/stream/files/69b60351c6d0c788099000f5 (linked from https://english.www.gov.cn/news/202603/15/content_WS69b6055bc6d00ca5f9a09e44.html)"
+    }
+   ]
+  }
+ }
+}

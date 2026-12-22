@@ -1,0 +1,286 @@
+{
+ "country": "Japan",
+ "fiscal_year_note": "Japan's fiscal year runs April-March (FY2022 = April 2022-March 2023). Figures are the initial (cabinet-approved draft) general account budgets, from Ministry of Finance (MOF) English documents; MOF states amounts in billion yen, converted here to JPY trillions. Bond dependency = bond issuance / general account expenditure as stated by MOF. FY2022 uses the MOF Japanese Public Finance Fact Sheet (April 2022); the English FY2022 'Highlights' PDF could not be retrieved. Priority amounts are in JPY trillions.",
+ "years": {
+  "FY2022": {
+   "document": "Japanese Public Finance Fact Sheet (April 2022), Part 2: FY2022 Budget",
+   "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2022/03.pdf",
+   "currency": "JPY",
+   "expenditure": 107.5964,
+   "tax_revenue": 65.235,
+   "new_bonds": 36.926,
+   "bond_dependency_ratio_pct": 34.3,
+   "defense_related": 5.3687,
+   "defense_note": "Defence 5.4 tn yen as stated in the document (national defense line 5,368.7 bn yen).",
+   "unit": "JPY trillion",
+   "priorities": [
+    {
+     "theme": "Defence",
+     "statement": "Defence budget of 5.4 trillion yen secured for the first time.",
+     "amount": 5.4,
+     "quote": "With regard to defense, a total of 5.4 trillion yen is secured for the first time",
+     "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2022/03.pdf"
+    },
+    {
+     "theme": "AI and technology",
+     "statement": "Record funding for science and technology promotion, covering digital, green, quantum, AI, space and semiconductors (1,378.8 bn yen).",
+     "amount": 1.3788,
+     "quote": "Promote R&D in digital, green, quantum, AI, space, and advanced semiconductors.",
+     "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2022/03.pdf"
+    },
+    {
+     "theme": "Healthcare",
+     "statement": "A 5 trillion yen contingency fund for COVID-19 is set aside in the FY2022 budget.",
+     "amount": 5.0,
+     "quote": "5 trillion yen for contingency fund for the COVID-19 will be set aside in the FY2022 budget.",
+     "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2022/03.pdf"
+    },
+    {
+     "theme": "Infrastructure",
+     "statement": "Public works projects are secured stably at about 6.575 trillion yen, focused on disaster prevention and national land resilience.",
+     "amount": 6.575,
+     "quote": "Securing public work projects stably",
+     "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2022/03.pdf"
+    },
+    {
+     "theme": "Agriculture",
+     "statement": "Support for exports of agricultural, forestry and fishery products, with a 5 trillion yen export target.",
+     "amount": null,
+     "quote": "In order to achieve the target of 5 trillion yen in exports of agricultural, forestry and fishery products and foodstuffs",
+     "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2022/03.pdf"
+    },
+    {
+     "theme": "Green energy and climate",
+     "statement": "Introduction of renewable energy and clean energy vehicles and R&D on hydrogen and ammonia, in line with the 2050 carbon neutrality target.",
+     "amount": null,
+     "quote": "In order to achieve the 2050 carbon neutrality target and other plans, introduce renewable energies",
+     "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2022/03.pdf"
+    }
+   ]
+  },
+  "FY2023": {
+   "document": "Highlights of the FY2023 Draft Budget",
+   "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2023/01.pdf",
+   "currency": "JPY",
+   "expenditure": 114.3812,
+   "tax_revenue": 69.44,
+   "new_bonds": 35.623,
+   "bond_dependency_ratio_pct": 31.1,
+   "defense_related": 6.788,
+   "defense_note": "National defense excluding carry-over to the Defense Buildup Fund (document: 6.8 tn yen); 10,168.6 bn yen including the 3,380.6 bn yen carry-over (FY2024 highlights table).",
+   "unit": "JPY trillion",
+   "priorities": [
+    {
+     "theme": "Defence",
+     "statement": "Defense expenditure of 6.8 trillion yen, excluding carry-over to the Defense Buildup Fund, as the first year of the Defense Buildup Program.",
+     "amount": 6.8,
+     "quote": "Defense expenditure (*) will be secured 6.8 trillion yen which is far beyond the levels until the previous year",
+     "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2023/01.pdf"
+    },
+    {
+     "theme": "Social support",
+     "statement": "The lump sum allowance for childbirth and childcare rises from 420,000 yen to 500,000 yen.",
+     "amount": null,
+     "quote": "The amount of the lump sum allowance for childbirth and childcare will be increased from 420,000 yen to 500,000 yen.",
+     "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2023/01.pdf"
+    },
+    {
+     "theme": "Green energy and climate",
+     "statement": "GX Economy Transition Bonds to support private GX investment; 0.5 trillion yen appropriated to the Special Account for energy measures.",
+     "amount": 0.5,
+     "quote": "The Government will create a system to support private GX investment by issuing \"GX Economy Transition Bonds\"",
+     "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2023/01.pdf"
+    },
+    {
+     "theme": "AI and technology",
+     "statement": "Science and technology promotion of 1.4 trillion yen, with R&D in quantum and AI.",
+     "amount": 1.4,
+     "quote": "R&D of essential cutting-edge technology such as quantum, AI,",
+     "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2023/01.pdf"
+    },
+    {
+     "theme": "Infrastructure",
+     "statement": "Public works projects secured stably at 6.06 trillion yen.",
+     "amount": 6.06,
+     "quote": "Securing the budget for public work projects stably",
+     "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2023/01.pdf"
+    },
+    {
+     "theme": "Healthcare",
+     "statement": "Drug prices (NHI) revised downward, cutting 310 bn yen of burden (72.2 bn yen central government expenditure).",
+     "amount": null,
+     "quote": "The burden of citizen is lessened by revision of drug price (NHI)",
+     "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2023/01.pdf"
+    }
+   ]
+  },
+  "FY2024": {
+   "document": "Highlights of the FY2024 Draft Budget",
+   "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2024/01.pdf",
+   "currency": "JPY",
+   "expenditure": 112.5717,
+   "tax_revenue": 69.608,
+   "new_bonds": 35.449,
+   "bond_dependency_ratio_pct": 31.5,
+   "defense_related": 7.9172,
+   "defense_note": "National Defense line in FY2024 highlights table.",
+   "unit": "JPY trillion",
+   "priorities": [
+    {
+     "theme": "Defence",
+     "statement": "Defense power is enhanced by +1.1 trillion yen from the previous year (National Defense line 7,917.2 bn yen).",
+     "amount": 1.1,
+     "quote": "drastic enhancement of defense power (+1.1 trillion yen)",
+     "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2024/01.pdf"
+    },
+    {
+     "theme": "Healthcare",
+     "statement": "Medical, long-term care and disability service fees revised to raise pay scales by 2.5% in FY2024.",
+     "amount": null,
+     "quote": "a pay-scale increase of 2.5% (For medical workers, it is 4.0% including an annual pay hike) in FY2024",
+     "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2024/01.pdf"
+    },
+    {
+     "theme": "Social support",
+     "statement": "The 'acceleration plan' under the Children's Future Strategy is implemented, including child allowances.",
+     "amount": null,
+     "quote": "implement the \"acceleration plan\" under the Children's Future Strategy with a sense of urgency",
+     "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2024/01.pdf"
+    },
+    {
+     "theme": "Green energy and climate",
+     "statement": "GX Economy Transition Bonds under the Energy Policy Special Account support GX investment, including 230 bn yen for storage batteries.",
+     "amount": 0.23,
+     "quote": "issue \"GX Economy Transition Bonds\" under the Energy Policy Special Account to support public and private sector GX investment",
+     "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2024/01.pdf"
+    },
+    {
+     "theme": "Infrastructure",
+     "statement": "Public works project-related expenses secured at 6,082.8 bn yen.",
+     "amount": 6.0828,
+     "quote": "Public works project-related expenses will be stably secured at 6,082.8 billion yen",
+     "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2024/01.pdf"
+    },
+    {
+     "theme": "AI and technology",
+     "statement": "Science and technology promotion of 1,409.2 bn yen, with R&D in AI and quantum.",
+     "amount": 1.4092,
+     "quote": "promotion of research and development in artificial intelligence, quantum, and other important fields",
+     "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2024/01.pdf"
+    }
+   ]
+  },
+  "FY2025": {
+   "document": "Highlights of the FY2025 Draft Budget",
+   "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2025/01.pdf",
+   "currency": "JPY",
+   "expenditure": 115.5415,
+   "tax_revenue": 78.44,
+   "new_bonds": 28.649,
+   "bond_dependency_ratio_pct": 24.8,
+   "defense_related": 8.6691,
+   "defense_note": "National Defense total from the budget composition chart; Defense Buildup Program expenditure 8,474.8 bn yen. FY2026 highlights restate FY2025 initial dependency ratio as 24.9%.",
+   "unit": "JPY trillion",
+   "priorities": [
+    {
+     "theme": "Defence",
+     "statement": "Continued fundamental strengthening of defense capabilities under the Defense Buildup Program (8,474.8 bn yen programme expenditure).",
+     "amount": 8.4748,
+     "quote": "Based on the Defense Buildup Program, the government will continue to promote a fundamental strengthening of defense capabilities",
+     "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2025/01.pdf"
+    },
+    {
+     "theme": "Social support",
+     "statement": "The 3.6 trillion yen Acceleration Plan of the Children's Future Strategy is fully implemented.",
+     "amount": 3.6,
+     "quote": "The Acceleration Plan for the \"Children's Future Strategy\" (3.6 trillion yen) will be fully implemented",
+     "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2025/01.pdf"
+    },
+    {
+     "theme": "Healthcare",
+     "statement": "Drug price revision implemented, reducing national burden by 246.6 bn yen (central government expenditure 64.8 bn yen).",
+     "amount": null,
+     "quote": "The revision of drug price will be implemented steadily after reviewing its approach, and the national burden will be reduced",
+     "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2025/01.pdf"
+    },
+    {
+     "theme": "AI and technology",
+     "statement": "Science and technology promotion budget of 1,422.1 bn yen, covering AI, quantum and health research.",
+     "amount": 1.4221,
+     "quote": "The budget for science and technology promotion is 1,422.1 billion yen",
+     "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2025/01.pdf"
+    },
+    {
+     "theme": "Green energy and climate",
+     "statement": "GX Economy Transition Bonds continue to support public and private GX investment through the Energy Special Account.",
+     "amount": null,
+     "quote": "The \"GX Economy Transition Bonds\" will continue to provide strong support for GX investment by the public and private sectors",
+     "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2025/01.pdf"
+    },
+    {
+     "theme": "Agriculture",
+     "statement": "Intensive measures for the new Basic Plan on food, agriculture and rural areas, including farmland, exports and smart agriculture.",
+     "amount": null,
+     "quote": "Intensive Measures for Promoting the New Basic Plan",
+     "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2025/01.pdf"
+    }
+   ]
+  },
+  "FY2026": {
+   "document": "Highlights of the FY2026 Draft Budget",
+   "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2026/01.pdf",
+   "currency": "JPY",
+   "expenditure": 122.3092,
+   "tax_revenue": 83.735,
+   "new_bonds": 29.584,
+   "bond_dependency_ratio_pct": 24.2,
+   "defense_related": 8.9843,
+   "defense_note": "National Defense total from the budget composition chart; Defense Buildup Program expenditure 8,809.3 bn yen.",
+   "unit": "JPY trillion",
+   "priorities": [
+    {
+     "theme": "Defence",
+     "statement": "Fourth year of the Defense Buildup Program; target expenditure 8,809.3 bn yen (+334.5 bn yen vs FY2025 initial).",
+     "amount": 8.8093,
+     "quote": "Fourth year of the current Defense Buildup Program: To fundamentally strengthen defense capabilities",
+     "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2026/01.pdf"
+    },
+    {
+     "theme": "Education",
+     "statement": "So-called tuition-free education (high school tuition, school lunches) is implemented; national expenditure +0.37 trillion yen.",
+     "amount": 0.37,
+     "quote": "the so-called tuition-free education measures will be implemented",
+     "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2026/01.pdf"
+    },
+    {
+     "theme": "Healthcare",
+     "statement": "Medical service fee revision rate of 3.09%, set separately for FY2026 and FY2027.",
+     "amount": null,
+     "quote": "Revision rate: 3.09% (FY2026: 2.41%, FY2027: 3.77%)",
+     "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2026/01.pdf"
+    },
+    {
+     "theme": "AI and technology",
+     "statement": "1,239.0 bn yen via GX Economy Transition Bonds and Semiconductor/AI Bonds for next-generation semiconductor R&D and AI foundation models.",
+     "amount": 1.239,
+     "quote": "support next-generation semiconductor R&D and AI foundation models through the issuance of GX Economy Transition Bonds and Semiconductor/AI Bonds",
+     "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2026/01.pdf"
+    },
+    {
+     "theme": "Green energy and climate",
+     "statement": "GX Economy Transition Bonds support supply-chain build-out such as perovskite solar cells (661.1 bn yen excluding AI/semiconductors).",
+     "amount": 0.6611,
+     "quote": "support supply-chain build-out (e.g., perovskite solar cells) through the issuance of GX Economy Transition Bonds",
+     "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2026/01.pdf"
+    },
+    {
+     "theme": "Agriculture",
+     "statement": "Initial budget for intensive agricultural structural transformation measures raised by 25.0 bn yen to 49.4 bn yen.",
+     "amount": 0.0494,
+     "quote": "increase the initial budget by +25.0 bn yen (49.4 bn yen) compared to FY2025 initial budget",
+     "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2026/01.pdf"
+    }
+   ]
+  }
+ }
+}

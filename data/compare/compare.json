@@ -1,0 +1,2524 @@
+{
+ "fiscal": {
+  "source": {
+   "fiscal": "IMF Fiscal Monitor, October 2025, Statistical Appendix Tables A1, A5, A6, A7 (advanced economies) and A9, A13, A14, A15 (emerging economies). General government, % of GDP. 2025 is an IMF projection. India's figures are on an April-March fiscal year; Japan's 2023-24 etc. are calendar-year IMF series.",
+   "gdp": "World Bank, NY.GDP.MKTP.CD, current US$, api.worldbank.org",
+   "retrieved": "2026-12-21"
+  },
+  "countries": {
+   "Germany": {
+    "iso3": "DEU",
+    "gdp_usd_bn": {
+     "2020": 3972.2,
+     "2021": 4391.6,
+     "2022": 4223.4,
+     "2023": 4600.7,
+     "2024": 4748.3,
+     "2025": 5118.5
+    },
+    "revenue": {
+     "2020": 46.7,
+     "2021": 47.5,
+     "2022": 46.7,
+     "2023": 45.7,
+     "2024": 46.8,
+     "2025": 47.9
+    },
+    "expenditure": {
+     "2020": 51.1,
+     "2021": 50.7,
+     "2022": 48.6,
+     "2023": 48.1,
+     "2024": 49.4,
+     "2025": 50.4
+    },
+    "balance": {
+     "2020": -4.4,
+     "2021": -3.2,
+     "2022": -1.9,
+     "2023": -2.5,
+     "2024": -2.7,
+     "2025": -2.5
+    },
+    "debt": {
+     "2020": 68.0,
+     "2021": 68.0,
+     "2022": 64.4,
+     "2023": 62.4,
+     "2024": 63.5,
+     "2025": 64.4
+    }
+   },
+   "Japan": {
+    "iso3": "JPN",
+    "gdp_usd_bn": {
+     "2020": 5189.2,
+     "2021": 5225.9,
+     "2022": 4448.0,
+     "2023": 4384.9,
+     "2024": 4190.0,
+     "2025": 4435.2
+    },
+    "revenue": {
+     "2020": 35.5,
+     "2021": 36.3,
+     "2022": 37.5,
+     "2023": 36.9,
+     "2024": 37.6,
+     "2025": 37.4
+    },
+    "expenditure": {
+     "2020": 44.5,
+     "2021": 42.5,
+     "2022": 41.8,
+     "2023": 39.2,
+     "2024": 39.1,
+     "2025": 38.6
+    },
+    "balance": {
+     "2020": -9.1,
+     "2021": -6.1,
+     "2022": -4.2,
+     "2023": -2.3,
+     "2024": -1.5,
+     "2025": -1.3
+    },
+    "debt": {
+     "2020": 258.4,
+     "2021": 253.7,
+     "2022": 248.2,
+     "2023": 240.5,
+     "2024": 236.1,
+     "2025": 229.6
+    }
+   },
+   "United States": {
+    "iso3": "USA",
+    "gdp_usd_bn": {
+     "2020": 21375.3,
+     "2021": 23725.6,
+     "2022": 26054.6,
+     "2023": 27811.5,
+     "2024": 29298.0,
+     "2025": 30769.7
+    },
+    "revenue": {
+     "2020": 30.6,
+     "2021": 31.8,
+     "2022": 33.1,
+     "2023": 29.9,
+     "2024": 29.9,
+     "2025": 30.4
+    },
+    "expenditure": {
+     "2020": 44.7,
+     "2021": 43.2,
+     "2022": 36.8,
+     "2023": 37.7,
+     "2024": 37.9,
+     "2025": 37.8
+    },
+    "balance": {
+     "2020": -14.1,
+     "2021": -11.4,
+     "2022": -3.7,
+     "2023": -7.8,
+     "2024": -8.0,
+     "2025": -7.4
+    },
+    "debt": {
+     "2020": 132.5,
+     "2021": 125.0,
+     "2022": 119.1,
+     "2023": 119.8,
+     "2024": 122.3,
+     "2025": 125.0
+    }
+   },
+   "China": {
+    "iso3": "CHN",
+    "gdp_usd_bn": {
+     "2020": 14996.4,
+     "2021": 18201.7,
+     "2022": 18316.8,
+     "2023": 18270.4,
+     "2024": 18729.7,
+     "2025": 19498.0
+    },
+    "revenue": {
+     "2020": 25.3,
+     "2021": 26.0,
+     "2022": 25.3,
+     "2023": 26.0,
+     "2024": 25.6,
+     "2025": 25.1
+    },
+    "expenditure": {
+     "2020": 34.8,
+     "2021": 31.9,
+     "2022": 32.6,
+     "2023": 32.7,
+     "2024": 32.9,
+     "2025": 33.7
+    },
+    "balance": {
+     "2020": -9.6,
+     "2021": -5.9,
+     "2022": -7.3,
+     "2023": -6.7,
+     "2024": -7.3,
+     "2025": -8.6
+    },
+    "debt": {
+     "2020": 69.0,
+     "2021": 70.1,
+     "2022": 75.5,
+     "2023": 82.0,
+     "2024": 88.3,
+     "2025": 96.3
+    }
+   },
+   "India": {
+    "iso3": "IND",
+    "gdp_usd_bn": {
+     "2020": 2674.9,
+     "2021": 3167.3,
+     "2022": 3257.3,
+     "2023": 3511.7,
+     "2024": 3759.8,
+     "2025": 3909.0
+    },
+    "revenue": {
+     "2020": 18.2,
+     "2021": 20.4,
+     "2022": 20.1,
+     "2023": 20.5,
+     "2024": 20.5,
+     "2025": 20.2
+    },
+    "expenditure": {
+     "2020": 31.0,
+     "2021": 29.9,
+     "2022": 29.1,
+     "2023": 27.9,
+     "2024": 28.4,
+     "2025": 27.3
+    },
+    "balance": {
+     "2020": -12.9,
+     "2021": -9.4,
+     "2022": -9.0,
+     "2023": -7.4,
+     "2024": -7.9,
+     "2025": -7.1
+    },
+    "debt": {
+     "2020": 88.4,
+     "2021": 83.5,
+     "2022": 82.2,
+     "2023": 80.7,
+     "2024": 81.6,
+     "2025": 81.4
+    }
+   }
+  }
+ },
+ "themes": [
+  "Defence",
+  "Healthcare",
+  "Education",
+  "Infrastructure",
+  "Green energy and climate",
+  "AI and technology",
+  "Agriculture",
+  "Manufacturing and industry",
+  "Tax policy"
+ ],
+ "india": {
+  "Defence": [
+   {
+    "speech_id": "2022-23",
+    "label": "Budget 2022-23",
+    "mentions": 2,
+    "items": [
+     {
+      "para_no": 87,
+      "quote": "Our Government is committed to reducing imports and promoting AtmaNirbharta in equipment for the Armed Forces.",
+      "citation": "[Budget 2022-23, Para 87]",
+      "amounts": [
+       "68 per cent",
+       "58 per cent"
+      ]
+     },
+     {
+      "para_no": 88,
+      "quote": "Defence R&D will be opened up for industry, startups and academia with 25 per cent of defence R&D budget earmarked.",
+      "citation": "[Budget 2022-23, Para 88]",
+      "amounts": [
+       "25 per cent"
+      ]
+     }
+    ]
+   },
+   {
+    "speech_id": "2023-24",
+    "label": "Budget 2023-24",
+    "mentions": 0,
+    "items": []
+   },
+   {
+    "speech_id": "2024-25-interim",
+    "label": "Interim Budget 2024-25",
+    "mentions": 1,
+    "items": [
+     {
+      "para_no": 60,
+      "quote": "A new scheme will be launched for strengthening deep-tech technologies for defence purposes and expediting ‘atmanirbharta’ .",
+      "citation": "[Interim Budget 2024-25, Para 60]",
+      "amounts": []
+     }
+    ]
+   },
+   {
+    "speech_id": "2024-25",
+    "label": "Budget 2024-25",
+    "mentions": 0,
+    "items": []
+   },
+   {
+    "speech_id": "2025-26",
+    "label": "Budget 2025-26",
+    "mentions": 0,
+    "items": []
+   },
+   {
+    "speech_id": "2026-27",
+    "label": "Budget 2026-27",
+    "mentions": 2,
+    "items": [
+     {
+      "para_no": 155,
+      "quote": "I propose to exempt basic customs duty on components and parts required for the manufacture of civilian, training and other aircrafts.",
+      "citation": "[Budget 2026-27, Para 155]",
+      "amounts": []
+     },
+     {
+      "para_no": 156,
+      "quote": "It is proposed to exempt basic customs duty on raw materials imported for manufacture of parts of aircraft to be used in maintenance, repair, or overhaul requirements by Units in the Defence sector.",
+      "citation": "[Budget 2026-27, Para 156]",
+      "amounts": []
+     }
+    ]
+   }
+  ],
+  "Healthcare": [
+   {
+    "speech_id": "2022-23",
+    "label": "Budget 2022-23",
+    "mentions": 8,
+    "items": [
+     {
+      "para_no": 1,
+      "quote": "At the outset, I want to take a moment to express my empathy for those who had to bear adverse health and economic effects of the pandemic.",
+      "citation": "[Budget 2022-23, Para 1]",
+      "amounts": []
+     },
+     {
+      "para_no": 3,
+      "quote": "Further, the speed and coverage of our vaccination campaign has helped greatly.",
+      "citation": "[Budget 2022-23, Para 3]",
+      "amounts": []
+     }
+    ]
+   },
+   {
+    "speech_id": "2023-24",
+    "label": "Budget 2023-24",
+    "mentions": 8,
+    "items": [
+     {
+      "para_no": 16,
+      "quote": "This will enable inclusive, farmer-centric solutions through relevant information services for crop planning and health, improved access to farm inputs, credit, and insurance, help for crop estimation, market intelligence, and support for growth of agri-tech industry and start-ups.",
+      "citation": "[Budget 2023-24, Para 16]",
+      "amounts": []
+     },
+     {
+      "para_no": 21,
+      "quote": "These have a number of health benefits, and have been an integral part of our food for centuries.",
+      "citation": "[Budget 2023-24, Para 21]",
+      "amounts": []
+     }
+    ]
+   },
+   {
+    "speech_id": "2024-25-interim",
+    "label": "Interim Budget 2024-25",
+    "mentions": 5,
+    "items": [
+     {
+      "para_no": 45,
+      "quote": "Our Government plans to set up more medical colleges by utilizing the existing hospital infrastructure under various departments.",
+      "citation": "[Interim Budget 2024-25, Para 45]",
+      "amounts": []
+     },
+     {
+      "para_no": 46,
+      "quote": "Our Government will encourage vaccination for girls in age group of 9 to 14 years for prevention of cervical cancer.",
+      "citation": "[Interim Budget 2024-25, Para 46]",
+      "amounts": []
+     }
+    ]
+   },
+   {
+    "speech_id": "2024-25",
+    "label": "Budget 2024-25",
+    "mentions": 6,
+    "items": [
+     {
+      "para_no": 27,
+      "quote": "For achieving social justice comprehensively, the saturation approach of covering all eligible people through various programmes including those for education and health will be adopted to empower them by improving their capabilities.",
+      "citation": "[Budget 2024-25, Para 27]",
+      "amounts": []
+     },
+     {
+      "para_no": 58,
+      "quote": "These are planned in the areas of credit, e-commerce, education, health, law and justice, logistics, MSME, services delivery, and urban governance.",
+      "citation": "[Budget 2024-25, Para 58]",
+      "amounts": []
+     }
+    ]
+   },
+   {
+    "speech_id": "2025-26",
+    "label": "Budget 2025-26",
+    "mentions": 8,
+    "items": [
+     {
+      "para_no": 5,
+      "quote": "The great Telugu poet and playwright Gurajada Appa Rao had said, ‘ Desamante Matti Kaadoi, Desamante Manushuloi ’; meaning, ‘A country is not just its soil, a country is its people.’ In line with this, for us, Viksit Bharat, encompasses: a) zero-poverty; b) hundred per cent good quality school education; c) access to high-quality, affordable, and comprehensive healthcare; d) hundred per cent skilled labour with meaningful employment; e) seventy per cent women in economic activities; and f) farmers making our country the ‘food basket of the world’.",
+      "citation": "[Budget 2025-26, Para 5]",
+      "amounts": []
+     },
+     {
+      "para_no": 46,
+      "quote": "I had announced three Centres of Excellence in Artificial Intelligence for agriculture, health, and sustainable cities in 2023.",
+      "citation": "[Budget 2025-26, Para 46]",
+      "amounts": [
+       "₹ 500 crore"
+      ]
+     }
+    ]
+   },
+   {
+    "speech_id": "2026-27",
+    "label": "Budget 2026-27",
+    "mentions": 8,
+    "items": [
+     {
+      "para_no": 16,
+      "quote": "Biopharma SHAKTI (Strategy for Healthcare Advancement through Knowledge, Technology and Innovation) – India’s disease burden is observed to be shifting towards non-communicable diseases, like diabetes, cancer and autoimmune disorders.",
+      "citation": "[Budget 2026-27, Para 16]",
+      "amounts": [
+       "₹ 10,000"
+      ]
+     },
+     {
+      "para_no": 53,
+      "quote": "Existing institutions for Allied Health Professionals (AHPs) will be upgraded and new AHP Institutions established in private and Government sectors.",
+      "citation": "[Budget 2026-27, Para 53]",
+      "amounts": []
+     }
+    ]
+   }
+  ],
+  "Education": [
+   {
+    "speech_id": "2022-23",
+    "label": "Budget 2022-23",
+    "mentions": 8,
+    "items": [
+     {
+      "para_no": 34,
+      "quote": "States will be encouraged to revise syllabi of agricultural universities to meet the needs of natural, zero-budget and organic farming, modern-day agriculture, value addition and management.",
+      "citation": "[Budget 2022-23, Para 34]",
+      "amounts": []
+     },
+     {
+      "para_no": 46,
+      "quote": "Due to the pandemic-induced closure of schools, our children, particularly in the rural areas, and those from Scheduled Castes and Scheduled Tribes, and other weaker sections, have lost almost 2 years of formal education.",
+      "citation": "[Budget 2022-23, Para 46]",
+      "amounts": []
+     }
+    ]
+   },
+   {
+    "speech_id": "2023-24",
+    "label": "Budget 2023-24",
+    "mentions": 8,
+    "items": [
+     {
+      "para_no": 27,
+      "quote": "One hundred and fifty-seven new nursing colleges will be established in co-location with the existing 157 medical colleges established since 2014.",
+      "citation": "[Budget 2023-24, Para 27]",
+      "amounts": []
+     },
+     {
+      "para_no": 32,
+      "quote": "Teachers’ training will be re-envisioned through innovative pedagogy, curriculum transaction, continuous professional development, dipstick surveys, and ICT implementation.",
+      "citation": "[Budget 2023-24, Para 32]",
+      "amounts": []
+     }
+    ]
+   },
+   {
+    "speech_id": "2024-25-interim",
+    "label": "Interim Budget 2024-25",
+    "mentions": 4,
+    "items": [
+     {
+      "para_no": 17,
+      "quote": "The National Education Policy 2020 is ushering in transformational reforms.",
+      "citation": "[Interim Budget 2024-25, Para 17]",
+      "amounts": []
+     },
+     {
+      "para_no": 18,
+      "quote": "A large number of new institutions of higher learning, namely 7 IITs, 16 IIITs, 7 IIMs, 15 AIIMS and 390 universities have been set up.",
+      "citation": "[Interim Budget 2024-25, Para 18]",
+      "amounts": [
+       "1.4 crore youth",
+       "54 lakh youth"
+      ]
+     }
+    ]
+   },
+   {
+    "speech_id": "2024-25",
+    "label": "Budget 2024-25",
+    "mentions": 6,
+    "items": [
+     {
+      "para_no": 6,
+      "quote": "This year, I have made a provision of ₹ 1.48 lakh crore for education, employment and skilling.",
+      "citation": "[Budget 2024-25, Para 6]",
+      "amounts": [
+       "4.1 crore youth",
+       "₹ 2 lakh crore",
+       "₹ 1.48 lakh crore"
+      ]
+     },
+     {
+      "para_no": 25,
+      "quote": "This measure is expected to help 25,000 students every year.",
+      "citation": "[Budget 2024-25, Para 25]",
+      "amounts": [
+       "₹ 7.5 lakh"
+      ]
+     }
+    ]
+   },
+   {
+    "speech_id": "2025-26",
+    "label": "Budget 2025-26",
+    "mentions": 8,
+    "items": [
+     {
+      "para_no": 5,
+      "quote": "The great Telugu poet and playwright Gurajada Appa Rao had said, ‘ Desamante Matti Kaadoi, Desamante Manushuloi ’; meaning, ‘A country is not just its soil, a country is its people.’ In line with this, for us, Viksit Bharat, encompasses: a) zero-poverty; b) hundred per cent good quality school education; c) access to high-quality, affordable, and comprehensive healthcare; d) hundred per cent skilled labour with meaningful employment; e) seventy per cent women in economic activities; and f) farmers making our country the ‘food basket of the world’.",
+      "citation": "[Budget 2025-26, Para 5]",
+      "amounts": []
+     },
+     {
+      "para_no": 42,
+      "quote": "Broadband connectivity will be provided to all Government secondary schools and primary health centres in rural areas under the Bharatnet project.",
+      "citation": "[Budget 2025-26, Para 42]",
+      "amounts": []
+     }
+    ]
+   },
+   {
+    "speech_id": "2026-27",
+    "label": "Budget 2026-27",
+    "mentions": 8,
+    "items": [
+     {
+      "para_no": 16,
+      "quote": "The Strategy will include a Biopharma-focused network with 3 new National Institutes of Pharmaceutical Education and Research (NIPER) and upgrading 7 existing ones.",
+      "citation": "[Budget 2026-27, Para 16]",
+      "amounts": [
+       "₹ 10,000"
+      ]
+     },
+     {
+      "para_no": 51,
+      "quote": "I propose to set up a High-Powered ‘Education to Employment and Enterprise’ Standing Committee to recommend measures that focus on the Services Sector as a core driver of Viksit Bharat.",
+      "citation": "[Budget 2026-27, Para 51]",
+      "amounts": [
+       "10%"
+      ]
+     }
+    ]
+   }
+  ],
+  "Infrastructure": [
+   {
+    "speech_id": "2022-23",
+    "label": "Budget 2022-23",
+    "mentions": 8,
+    "items": [
+     {
+      "para_no": 12,
+      "quote": "The National Bank for Financing Infrastructure and Development (NaBFID) and National Asset Reconstruction Company have commenced their activities.",
+      "citation": "[Budget 2022-23, Para 12]",
+      "amounts": []
+     },
+     {
+      "para_no": 13,
+      "quote": "Hon'ble Speaker sir, Budget 2021-22 had provided a sharp increase in provision for public investment or capital expenditure.",
+      "citation": "[Budget 2022-23, Para 13]",
+      "amounts": []
+     }
+    ]
+   },
+   {
+    "speech_id": "2023-24",
+    "label": "Budget 2023-24",
+    "mentions": 8,
+    "items": [
+     {
+      "para_no": 43,
+      "quote": "Investments in Infrastructure and productive capacity have a large multiplier impact on growth and employment.",
+      "citation": "[Budget 2023-24, Para 43]",
+      "amounts": []
+     },
+     {
+      "para_no": 44,
+      "quote": "Capital investment outlay is being increased steeply for the third year in a row by 33 per cent to ₹ 10 lakh crore, which would be 3.3 per cent of GDP.",
+      "citation": "[Budget 2023-24, Para 44]",
+      "amounts": [
+       "33 per cent",
+       "₹ 10 lakh crore",
+       "3.3 per cent"
+      ]
+     }
+    ]
+   },
+   {
+    "speech_id": "2024-25-interim",
+    "label": "Interim Budget 2024-25",
+    "mentions": 3,
+    "items": [
+     {
+      "para_no": 28,
+      "quote": "(1) All forms of infrastructure, physical, digital or social, are being built in record time.",
+      "citation": "[Interim Budget 2024-25, Para 28]",
+      "amounts": []
+     },
+     {
+      "para_no": 61,
+      "quote": "Building on the massive tripling of the capital expenditure outlay in the past 4 years resulting in huge multiplier impact on economic growth and employment creation, the outlay for the next year is being increased by 11.1 per cent to eleven lakh, eleven thousand, one hundred and eleven crore rupees ( ₹ 11,11,111 crore).",
+      "citation": "[Interim Budget 2024-25, Para 61]",
+      "amounts": [
+       "11.1 per cent",
+       "₹ 11,11,111 crore",
+       "3.4 per cent"
+      ]
+     }
+    ]
+   },
+   {
+    "speech_id": "2024-25",
+    "label": "Budget 2024-25",
+    "mentions": 8,
+    "items": [
+     {
+      "para_no": 31,
+      "quote": "New airports, medical colleges and sports infrastructure in Bihar will be constructed.",
+      "citation": "[Budget 2024-25, Para 31]",
+      "amounts": [
+       "₹ 26,000 crore",
+       "₹ 21,400 crore"
+      ]
+     },
+     {
+      "para_no": 35,
+      "quote": "Under the Act, for promoting industrial development, funds will be provided for essential infrastructure such as water, power, railways and roads in Kopparthy node on the Vishakhapatnam-Chennai Industrial Corridor and Orvakal node on Hyderabad-Bengaluru Industrial Corridor.",
+      "citation": "[Budget 2024-25, Para 35]",
+      "amounts": []
+     }
+    ]
+   },
+   {
+    "speech_id": "2025-26",
+    "label": "Budget 2025-26",
+    "mentions": 6,
+    "items": [
+     {
+      "para_no": 45,
+      "quote": "Hostel and other infrastructure capacity at IIT, Patna will also be expanded.",
+      "citation": "[Budget 2025-26, Para 45]",
+      "amounts": [
+       "100 per cent",
+       "1.35 lakh in"
+      ]
+     },
+     {
+      "para_no": 52,
+      "quote": "States will also be encouraged to do so and can seek support from the IIPDF (India Infrastructure Project Development Fund) scheme to prepare PPP proposals.",
+      "citation": "[Budget 2025-26, Para 52]",
+      "amounts": []
+     }
+    ]
+   },
+   {
+    "speech_id": "2026-27",
+    "label": "Budget 2026-27",
+    "mentions": 8,
+    "items": [
+     {
+      "para_no": 21,
+      "quote": "(b) A Scheme for Enhancement of Construction and Infrastructure Equipment (CIE) will be introduced to strengthen domestic manufacturing of high-value and technologically-advanced CIE.",
+      "citation": "[Budget 2026-27, Para 21]",
+      "amounts": [
+       "₹10,000 crore"
+      ]
+     },
+     {
+      "para_no": 32,
+      "quote": "During this past decade our Government has undertaken several initiatives for large-scale enhancement of public infrastructure including through new financing instruments such as Infrastructure Investment Trusts (InVITs) and Real Estate Investment Trusts (REITs) and institutions like NIIF and NABFID.",
+      "citation": "[Budget 2026-27, Para 32]",
+      "amounts": [
+       "5 lakh population"
+      ]
+     }
+    ]
+   }
+  ],
+  "Green energy and climate": [
+   {
+    "speech_id": "2022-23",
+    "label": "Budget 2022-23",
+    "mentions": 5,
+    "items": [
+     {
+      "para_no": 65,
+      "quote": "This new phase will be guided by an active involvement of the states, digitisation of manual processes and interventions, integration of the central and state-level systems through IT bridges, a single point access for all citizen-centric services, and a standardization and removal of overlapping compliances.",
+      "citation": "[Budget 2022-23, Para 65]",
+      "amounts": []
+     },
+     {
+      "para_no": 89,
+      "quote": "Artificial Intelligence, Geospatial Systems and Drones, Semiconductor and its eco-system, Space Economy, Genomics and Pharmaceuticals, Green Energy, and Clean Mobility Systems have immense potential to assist sustainable development at scale and modernize the country.",
+      "citation": "[Budget 2022-23, Para 89]",
+      "amounts": []
+     }
+    ]
+   },
+   {
+    "speech_id": "2023-24",
+    "label": "Budget 2023-24",
+    "mentions": 5,
+    "items": [
+     {
+      "para_no": 13,
+      "quote": "4) Green Growth : We are implementing many programmes for green fuel, green energy, green farming, green mobility, green buildings, and green equipment, and policies for efficient use of energy across various economic sectors.",
+      "citation": "[Budget 2023-24, Para 13]",
+      "amounts": [
+       "81 lakh Self"
+      ]
+     },
+     {
+      "para_no": 76,
+      "quote": "India is moving forward firmly for the ‘panchamrit’ and net-zero carbon emission by 2070 to usher in green industrial and economic transition.",
+      "citation": "[Budget 2023-24, Para 76]",
+      "amounts": []
+     }
+    ]
+   },
+   {
+    "speech_id": "2024-25-interim",
+    "label": "Interim Budget 2024-25",
+    "mentions": 2,
+    "items": [
+     {
+      "para_no": 67,
+      "quote": "Viability gap funding will be provided for harnessing offshore wind energy potential for initial capacity of one giga-watt. b.",
+      "citation": "[Interim Budget 2024-25, Para 67]",
+      "amounts": []
+     },
+     {
+      "para_no": 69,
+      "quote": "For promoting green growth, a new scheme of bio-manufacturing and bio-foundry will be launched.",
+      "citation": "[Interim Budget 2024-25, Para 69]",
+      "amounts": []
+     }
+    ]
+   },
+   {
+    "speech_id": "2024-25",
+    "label": "Budget 2024-25",
+    "mentions": 2,
+    "items": [
+     {
+      "para_no": 104,
+      "quote": "We will develop a taxonomy for climate finance for enhancing the availability of capital for climate adaptation and mitigation.",
+      "citation": "[Budget 2024-25, Para 104]",
+      "amounts": []
+     },
+     {
+      "para_no": 123,
+      "quote": "Energy transition is critical in the fight against climate change.",
+      "citation": "[Budget 2024-25, Para 123]",
+      "amounts": []
+     }
+    ]
+   },
+   {
+    "speech_id": "2025-26",
+    "label": "Budget 2025-26",
+    "mentions": 1,
+    "items": [
+     {
+      "para_no": 38,
+      "quote": "This will aim to improve domestic value addition and build our ecosystem for solar PV cells, EV batteries, motors and controllers, electrolyzers, wind turbines, very high voltage transmission equipment and grid scale batteries.",
+      "citation": "[Budget 2025-26, Para 38]",
+      "amounts": []
+     }
+    ]
+   },
+   {
+    "speech_id": "2026-27",
+    "label": "Budget 2026-27",
+    "mentions": 0,
+    "items": []
+   }
+  ],
+  "AI and technology": [
+   {
+    "speech_id": "2022-23",
+    "label": "Budget 2022-23",
+    "mentions": 1,
+    "items": [
+     {
+      "para_no": 89,
+      "quote": "Artificial Intelligence, Geospatial Systems and Drones, Semiconductor and its eco-system, Space Economy, Genomics and Pharmaceuticals, Green Energy, and Clean Mobility Systems have immense potential to assist sustainable development at scale and modernize the country.",
+      "citation": "[Budget 2022-23, Para 89]",
+      "amounts": []
+     }
+    ]
+   },
+   {
+    "speech_id": "2023-24",
+    "label": "Budget 2023-24",
+    "mentions": 1,
+    "items": [
+     {
+      "para_no": 60,
+      "quote": "For realizing the vision of “Make AI in India and Make AI work for India”, three centres of excellence for Artificial Intelligence will be set-up in top educational institutions.",
+      "citation": "[Budget 2023-24, Para 60]",
+      "amounts": []
+     }
+    ]
+   },
+   {
+    "speech_id": "2024-25-interim",
+    "label": "Interim Budget 2024-25",
+    "mentions": 0,
+    "items": []
+   },
+   {
+    "speech_id": "2024-25",
+    "label": "Budget 2024-25",
+    "mentions": 0,
+    "items": []
+   },
+   {
+    "speech_id": "2025-26",
+    "label": "Budget 2025-26",
+    "mentions": 1,
+    "items": [
+     {
+      "para_no": 46,
+      "quote": "I had announced three Centres of Excellence in Artificial Intelligence for agriculture, health, and sustainable cities in 2023.",
+      "citation": "[Budget 2025-26, Para 46]",
+      "amounts": [
+       "₹ 500 crore"
+      ]
+     }
+    ]
+   },
+   {
+    "speech_id": "2026-27",
+    "label": "Budget 2026-27",
+    "mentions": 1,
+    "items": [
+     {
+      "para_no": 48,
+      "quote": "The Government has taken several steps to support new technologies through AI Mission, National Quantum Mission, Anusandhan National Research Fund, and Research, Development and Innovation Fund.",
+      "citation": "[Budget 2026-27, Para 48]",
+      "amounts": []
+     }
+    ]
+   }
+  ],
+  "Agriculture": [
+   {
+    "speech_id": "2022-23",
+    "label": "Budget 2022-23",
+    "mentions": 8,
+    "items": [
+     {
+      "para_no": 28,
+      "quote": "The procurement of wheat in Rabi 2021-22 and the estimated procurement of paddy in Kharif 2021-22 will cover 1208 lakh metric tonnes of wheat and paddy from 163 lakh farmers, and ₹ 2.37 lakh crore direct payment of MSP value to their accounts.",
+      "citation": "[Budget 2022-23, Para 28]",
+      "amounts": [
+       "1208 lakh metric",
+       "163 lakh farmers",
+       "₹ 2.37 lakh crore"
+      ]
+     },
+     {
+      "para_no": 29,
+      "quote": "Chemical-free Natural Farming will be promoted throughout the country, with a focus on farmers’ lands in 5-km wide corridors along river Ganga, at the first stage.",
+      "citation": "[Budget 2022-23, Para 29]",
+      "amounts": []
+     }
+    ]
+   },
+   {
+    "speech_id": "2023-24",
+    "label": "Budget 2023-24",
+    "mentions": 8,
+    "items": [
+     {
+      "para_no": 16,
+      "quote": "This will enable inclusive, farmer-centric solutions through relevant information services for crop planning and health, improved access to farm inputs, credit, and insurance, help for crop estimation, market intelligence, and support for growth of agri-tech industry and start-ups.",
+      "citation": "[Budget 2023-24, Para 16]",
+      "amounts": []
+     },
+     {
+      "para_no": 17,
+      "quote": "An Agriculture Accelerator Fund will be set-up to encourage agri-startups by young entrepreneurs in rural areas.",
+      "citation": "[Budget 2023-24, Para 17]",
+      "amounts": []
+     }
+    ]
+   },
+   {
+    "speech_id": "2024-25-interim",
+    "label": "Interim Budget 2024-25",
+    "mentions": 8,
+    "items": [
+     {
+      "para_no": 6,
+      "quote": "Minimum support prices for the produce of ‘Annadata’ are periodically increased appropriately.",
+      "citation": "[Interim Budget 2024-25, Para 6]",
+      "amounts": [
+       "80 crore people"
+      ]
+     },
+     {
+      "para_no": 14,
+      "quote": "Every year, under PM-KISAN SAMMAN Yojana, direct financial assistance is provided to 11.8 crore farmers, including marginal and small farmers.",
+      "citation": "[Interim Budget 2024-25, Para 14]",
+      "amounts": [
+       "11.8 crore farmers",
+       "4 crore farmers"
+      ]
+     }
+    ]
+   },
+   {
+    "speech_id": "2024-25",
+    "label": "Budget 2024-25",
+    "mentions": 8,
+    "items": [
+     {
+      "para_no": 4,
+      "quote": "For Annadata, we announced higher Minimum Support Prices a month ago for all major crops, delivering on the promise of at least a 50 per cent margin over costs.",
+      "citation": "[Budget 2024-25, Para 4]",
+      "amounts": [
+       "50 per cent",
+       "80 crore people"
+      ]
+     },
+     {
+      "para_no": 7,
+      "quote": "1) Productivity and resilience in Agriculture 2) Employment & Skilling 3) Inclusive Human Resource Development and Social Justice 4) Manufacturing & Services 5) Urban Development 6) Energy Security 7) Infrastructure 8) Innovation, Research & Development and 9) Next Generation Reforms",
+      "citation": "[Budget 2024-25, Para 7]",
+      "amounts": []
+     }
+    ]
+   },
+   {
+    "speech_id": "2025-26",
+    "label": "Budget 2025-26",
+    "mentions": 8,
+    "items": [
+     {
+      "para_no": 6,
+      "quote": "In this Budget, the proposed development measures span ten broad areas focusing on Garib, Youth, Annadata and Nari.",
+      "citation": "[Budget 2025-26, Para 6]",
+      "amounts": []
+     },
+     {
+      "para_no": 7,
+      "quote": "For this journey of development, a) Our four powerful engines are: Agriculture, MSME, Investment, and Exports b) The fuel: our Reforms c) Our guiding spirit: Inclusivity d) And the destination: Viksit Bharat",
+      "citation": "[Budget 2025-26, Para 7]",
+      "amounts": []
+     }
+    ]
+   },
+   {
+    "speech_id": "2026-27",
+    "label": "Budget 2026-27",
+    "mentions": 8,
+    "items": [
+     {
+      "para_no": 57,
+      "quote": "Exporting quality Ayurvedic products helps farmers who grow the herbs and the youth who process the products.",
+      "citation": "[Budget 2026-27, Para 57]",
+      "amounts": []
+     },
+     {
+      "para_no": 75,
+      "quote": "This requires targeted efforts for a) Increasing farmer incomes through productivity enhancement and entrepreneurship, with special attention to small and marginal farmers ; b) Empowering Divyangjan through access to livelihood opportunities, training and high-quality assistive devices; c) Empowering the vulnerable to access mental health and trauma care; d) Focus on the Purvodaya States and the North-East Region to accelerate development and employment opportunities.",
+      "citation": "[Budget 2026-27, Para 75]",
+      "amounts": []
+     }
+    ]
+   }
+  ],
+  "Manufacturing and industry": [
+   {
+    "speech_id": "2022-23",
+    "label": "Budget 2022-23",
+    "mentions": 7,
+    "items": [
+     {
+      "para_no": 83,
+      "quote": "A scheme for design-led manufacturing will be launched to build a strong ecosystem for 5G as part of the Production Linked Incentive Scheme.",
+      "citation": "[Budget 2022-23, Para 83]",
+      "amounts": []
+     },
+     {
+      "para_no": 93,
+      "quote": "To facilitate domestic manufacturing for the ambitious goal of 280 GW of installed solar capacity by 2030, an additional allocation of ₹ 19,500 crore for Production Linked Incentive for manufacture of high efficiency modules, with priority to fully integrated manufacturing units from polysilicon to solar PV modules, will be made.",
+      "citation": "[Budget 2022-23, Para 93]",
+      "amounts": [
+       "₹ 19,500 crore"
+      ]
+     }
+    ]
+   },
+   {
+    "speech_id": "2023-24",
+    "label": "Budget 2023-24",
+    "mentions": 4,
+    "items": [
+     {
+      "para_no": 13,
+      "quote": "The art and handicraft created by them represents the true spirit of Atmanirbhar Bharat.",
+      "citation": "[Budget 2023-24, Para 13]",
+      "amounts": [
+       "81 lakh Self"
+      ]
+     },
+     {
+      "para_no": 84,
+      "quote": "For this, 10,000 Bio-Input Resource Centres will be set-up, creating a national-level distributed micro-fertilizer and pesticide manufacturing network.",
+      "citation": "[Budget 2023-24, Para 84]",
+      "amounts": [
+       "1 crore farmers"
+      ]
+     }
+    ]
+   },
+   {
+    "speech_id": "2024-25-interim",
+    "label": "Interim Budget 2024-25",
+    "mentions": 2,
+    "items": [
+     {
+      "para_no": 68,
+      "quote": "Our Government will expand and strengthen the e-vehicle ecosystem by supporting manufacturing and charging infrastructure.",
+      "citation": "[Interim Budget 2024-25, Para 68]",
+      "amounts": []
+     },
+     {
+      "para_no": 69,
+      "quote": "For promoting green growth, a new scheme of bio-manufacturing and bio-foundry will be launched.",
+      "citation": "[Interim Budget 2024-25, Para 69]",
+      "amounts": []
+     }
+    ]
+   },
+   {
+    "speech_id": "2024-25",
+    "label": "Budget 2024-25",
+    "mentions": 5,
+    "items": [
+     {
+      "para_no": 21,
+      "quote": "This scheme will incentivize additional employment in the manufacturing sector, linked to the employment of first-time employees.",
+      "citation": "[Budget 2024-25, Para 21]",
+      "amounts": [
+       "30 lakh youth"
+      ]
+     },
+     {
+      "para_no": 42,
+      "quote": "This budget provides special attention to MSMEs and manufacturing, particularly labour-intensive manufacturing.",
+      "citation": "[Budget 2024-25, Para 42]",
+      "amounts": []
+     }
+    ]
+   },
+   {
+    "speech_id": "2025-26",
+    "label": "Budget 2025-26",
+    "mentions": 8,
+    "items": [
+     {
+      "para_no": 28,
+      "quote": "Currently, over 1 crore registered MSMEs, employing 7.5 crore people, and generating 36 per cent of our manufacturing, have come together to position India as a global manufacturing hub.",
+      "citation": "[Budget 2025-26, Para 28]",
+      "amounts": [
+       "1 crore registered",
+       "7.5 crore people",
+       "36 per cent"
+      ]
+     },
+     {
+      "para_no": 34,
+      "quote": "The scheme will support design capacity, component manufacturing, and machinery required for production of non-leather quality footwear, besides the support for leather footwear and products.",
+      "citation": "[Budget 2025-26, Para 34]",
+      "amounts": [
+       "22 lakh persons",
+       "₹ 4 lakh crore",
+       "₹ 1.1 lakh crore"
+      ]
+     }
+    ]
+   },
+   {
+    "speech_id": "2026-27",
+    "label": "Budget 2026-27",
+    "mentions": 8,
+    "items": [
+     {
+      "para_no": 2,
+      "quote": "Keeping atmanirbharta as a lodestar, we have built domestic manufacturing capacity, energy security and reduced critical import dependencies.",
+      "citation": "[Budget 2026-27, Para 2]",
+      "amounts": [
+       "7%"
+      ]
+     },
+     {
+      "para_no": 15,
+      "quote": "Under our first kartavya to accelerate and sustain economic growth, I propose interventions in six areas: i) Scaling up manufacturing in 7 strategic and frontier sectors; ii) Rejuvenating legacy industrial sectors; iii) Creating “Champion MSMEs”; iv) Delivering a powerful push to Infrastructure; v) Ensuring long-term energy security and stability; and vi) Developing City Economic Regions.",
+      "citation": "[Budget 2026-27, Para 15]",
+      "amounts": []
+     }
+    ]
+   }
+  ],
+  "Tax policy": [
+   {
+    "speech_id": "2022-23",
+    "label": "Budget 2022-23",
+    "mentions": 8,
+    "items": [
+     {
+      "para_no": 119,
+      "quote": "Hon'ble Speaker, Sir, I take this opportunity to thank all the taxpayers of our country who have contributed immensely and strengthened the hands of the government in helping their fellow citizens in this hour of need. दापिय ÂवाकरंधÌय«राÕůंिनÂयंयथािविध। अशेषा ÆकÐपयेþाजायोग±ेमानतिÆþतः॥११॥ dāpayitvākaraṃdharmyaṃrāṣṭraṃnityaṃyathāvidhi | aśeṣānkalpayedrājāyogakṣemānatandritaḥ || “The king must make arrangements for Yogakshema (welfare) of the populace by way of abandoning any laxity and by governing the state in line with Dharma, along with collecting taxes which are in consonance with the Dharma.” Mahabharat, Shanti ParvaAdhyaya.",
+      "citation": "[Budget 2022-23, Para 119]",
+      "amounts": []
+     },
+     {
+      "para_no": 121,
+      "quote": "The Income Tax Department has established a robust framework of reporting of taxpayers' transactions.",
+      "citation": "[Budget 2022-23, Para 121]",
+      "amounts": []
+     }
+    ]
+   },
+   {
+    "speech_id": "2023-24",
+    "label": "Budget 2023-24",
+    "mentions": 8,
+    "items": [
+     {
+      "para_no": 132,
+      "quote": "These proposals aim to maintain continuity and stability of taxation, further simplify and rationalise various provisions to reduce the compliance burden, promote the entrepreneurial spirit and provide tax relief to citizens.",
+      "citation": "[Budget 2023-24, Para 132]",
+      "amounts": []
+     },
+     {
+      "para_no": 133,
+      "quote": "It has been the constant endeavour of the Income Tax Department to improve Tax Payers Services by making compliance easy and smooth.",
+      "citation": "[Budget 2023-24, Para 133]",
+      "amounts": [
+       "72 lakh returns",
+       "6.5 crore returns",
+       "45 per cent"
+      ]
+     }
+    ]
+   },
+   {
+    "speech_id": "2024-25-interim",
+    "label": "Interim Budget 2024-25",
+    "mentions": 5,
+    "items": [
+     {
+      "para_no": 87,
+      "quote": "Over the last ten years, the direct tax collections have more than trebled and the return filers swelled to 2.4 times.",
+      "citation": "[Interim Budget 2024-25, Para 87]",
+      "amounts": []
+     },
+     {
+      "para_no": 88,
+      "quote": "Under the new tax scheme, there is now no tax liability for tax payers with income up to ₹ 7 lakh, up from ₹ 2.2 lakh in the financial year 2013-14.",
+      "citation": "[Interim Budget 2024-25, Para 88]",
+      "amounts": [
+       "₹ 7 lakh",
+       "₹ 2.2 lakh",
+       "₹ 2 crore"
+      ]
+     }
+    ]
+   },
+   {
+    "speech_id": "2024-25",
+    "label": "Budget 2024-25",
+    "mentions": 8,
+    "items": [
+     {
+      "para_no": 137,
+      "quote": "I am now announcing a comprehensive review of the Income-tax Act, 1961.",
+      "citation": "[Budget 2024-25, Para 137]",
+      "amounts": []
+     },
+     {
+      "para_no": 138,
+      "quote": "A beginning is being made in the Finance Bill by simplifying the tax regime for charities, TDS rate structure, provisions for reassessment and search provisions and capital gains taxation.",
+      "citation": "[Budget 2024-25, Para 138]",
+      "amounts": []
+     }
+    ]
+   },
+   {
+    "speech_id": "2025-26",
+    "label": "Budget 2025-26",
+    "mentions": 8,
+    "items": [
+     {
+      "para_no": 94,
+      "quote": "I also propose to introduce the new income-tax bill next week.",
+      "citation": "[Budget 2025-26, Para 94]",
+      "amounts": [
+       "99 per cent"
+      ]
+     },
+     {
+      "para_no": 136,
+      "quote": "The objectives of my proposals are as follows: (i) Personal Income Tax reforms with special focus on middle class (ii) Rationalization of TDS/TCS for easing difficulties (iii) Encouraging voluntary compliance (iv) Reducing compliance burden (v) Ease of doing business (vi) Employment and investment I will come to my proposal on personal income tax towards the end.",
+      "citation": "[Budget 2025-26, Para 136]",
+      "amounts": []
+     }
+    ]
+   },
+   {
+    "speech_id": "2026-27",
+    "label": "Budget 2026-27",
+    "mentions": 8,
+    "items": [
+     {
+      "para_no": 99,
+      "quote": "In July 2024, I announced a comprehensive review of the Income Tax Act, 1961.",
+      "citation": "[Budget 2026-27, Para 99]",
+      "amounts": []
+     },
+     {
+      "para_no": 100,
+      "quote": "The simplified Income Tax Rules and Forms will be notified shortly, giving adequate time to taxpayers to acquaint themselves with its requirements.",
+      "citation": "[Budget 2026-27, Para 100]",
+      "amounts": []
+     }
+    ]
+   }
+  ]
+ },
+ "peers": {
+  "United States": {
+   "country": "United States",
+   "fiscal_year_note": "US federal fiscal year runs 1 Oct-30 Sep (FY2022 = Oct 2021-Sep 2022). FY2022-FY2025 totals are the President's Budget proposals from Table S-1 of each Budget volume (USD billions); 'actual' sub-object gives outturn from OMB Historical Table 1.1 (FY2027 edition). FY2026: the Administration published only a discretionary-level OMB letter (2 May 2025) in the Budget volume with no whole-budget totals, so outlays/receipts/deficit are Treasury's final FY2026 outturn (Monthly Treasury Statement, Sept 2026), not a proposal. Deficit stored as a positive number = shortfall.",
+   "years": {
+    "FY2022": {
+     "document": "Budget of the U.S. Government, Fiscal Year 2022 (President's Budget, Table S-1 Budget Totals)",
+     "url": "https://www.govinfo.gov/content/pkg/BUDGET-2022-BUD/pdf/BUDGET-2022-BUD.pdf",
+     "currency": "USD",
+     "outlays": 6011,
+     "receipts": 4174,
+     "deficit": 1837,
+     "unit": "USD billions (proposed, as stated in Table S-1)",
+     "actual": {
+      "source_url": "https://www.whitehouse.gov/wp-content/uploads/2026/04/hist01z1_fy2027.xlsx",
+      "source_title": "OMB Historical Tables, Table 1.1 (FY2027 Budget edition)",
+      "receipts": 4897.339,
+      "outlays": 6271.51,
+      "deficit": 1374.171,
+      "unit": "USD billions (converted from $ millions)"
+     },
+     "priorities": [
+      {
+       "theme": "Defence",
+       "statement": "Budget presents a Department of Defense discretionary request (Table S-8) and refers to ensuring a strong national defense.",
+       "amount": "USD 715.0 billion (DOD discretionary budget authority request, FY2022)",
+       "quote": "ensuring a strong national defense while restoring America's place in the world",
+       "url": "https://www.govinfo.gov/content/pkg/BUDGET-2022-BUD/pdf/BUDGET-2022-BUD.pdf"
+      },
+      {
+       "theme": "Healthcare",
+       "statement": "Budget launches ARPA-H as part of a larger NIH request.",
+       "amount": "USD 6.5 billion for ARPA-H; USD 51 billion NIH request",
+       "quote": "The Budget includes a major investment of $6.5 billion to launch ARPA-H",
+       "url": "https://www.govinfo.gov/content/pkg/BUDGET-2022-BUD/pdf/BUDGET-2022-BUD.pdf"
+      },
+      {
+       "theme": "Education",
+       "statement": "Budget proposes a large increase in Title I grants for under-resourced schools.",
+       "amount": "USD 36.5 billion (USD 20 billion above 2021 enacted)",
+       "quote": "the Budget proposes a historic $36.5 billion investment in Title I grants",
+       "url": "https://www.govinfo.gov/content/pkg/BUDGET-2022-BUD/pdf/BUDGET-2022-BUD.pdf"
+      },
+      {
+       "theme": "Green energy and climate",
+       "statement": "Budget includes climate-change investments with a net-zero emissions goal by 2050.",
+       "amount": "More than USD 36 billion (more than USD 14 billion above 2021)",
+       "quote": "the Budget includes more than $36 billion of investments to combat climate change",
+       "url": "https://www.govinfo.gov/content/pkg/BUDGET-2022-BUD/pdf/BUDGET-2022-BUD.pdf"
+      },
+      {
+       "theme": "Tax policy",
+       "statement": "Budget describes the Made in America tax plan: higher corporate rate and a global minimum tax.",
+       "amount": "28 percent corporate tax rate",
+       "quote": "include a 28-percent corporate tax rate and a global minimum tax",
+       "url": "https://www.govinfo.gov/content/pkg/BUDGET-2022-BUD/pdf/BUDGET-2022-BUD.pdf"
+      },
+      {
+       "theme": "Manufacturing and industry",
+       "statement": "Budget funds two new Manufacturing Innovation Institutes and increases the Manufacturing Extension Partnership.",
+       "amount": null,
+       "quote": "nearly doubles funding for the Manufacturing Extension Partnership",
+       "url": "https://www.govinfo.gov/content/pkg/BUDGET-2022-BUD/pdf/BUDGET-2022-BUD.pdf"
+      }
+     ]
+    },
+    "FY2023": {
+     "document": "Budget of the U.S. Government, Fiscal Year 2023 (President's Budget, Table S-1 Budget Totals)",
+     "url": "https://www.govinfo.gov/content/pkg/BUDGET-2023-BUD/pdf/BUDGET-2023-BUD.pdf",
+     "currency": "USD",
+     "outlays": 5792,
+     "receipts": 4638,
+     "deficit": 1154,
+     "unit": "USD billions (proposed, as stated in Table S-1)",
+     "actual": {
+      "source_url": "https://www.whitehouse.gov/wp-content/uploads/2026/04/hist01z1_fy2027.xlsx",
+      "source_title": "OMB Historical Tables, Table 1.1 (FY2027 Budget edition)",
+      "receipts": 4440.948,
+      "outlays": 6128.415,
+      "deficit": 1687.467,
+      "unit": "USD billions (converted from $ millions)"
+     },
+     "priorities": [
+      {
+       "theme": "Defence",
+       "statement": "Budget proposes Department of Defense funding prioritizing China as the pacing challenge.",
+       "amount": "USD 773 billion",
+       "quote": "The Budget proposes $773 billion for the Department of Defense (DOD)",
+       "url": "https://www.govinfo.gov/content/pkg/BUDGET-2023-BUD/pdf/BUDGET-2023-BUD.pdf"
+      },
+      {
+       "theme": "Healthcare",
+       "statement": "Budget proposes ARPA-H investment, initially focused on cancer, diabetes and dementia.",
+       "amount": "USD 5 billion",
+       "quote": "The Budget proposes a major investment of $5 billion for ARPA-H",
+       "url": "https://www.govinfo.gov/content/pkg/BUDGET-2023-BUD/pdf/BUDGET-2023-BUD.pdf"
+      },
+      {
+       "theme": "Education",
+       "statement": "Budget provides Title I funding for high-poverty schools via discretionary and mandatory funds.",
+       "amount": "USD 36.5 billion",
+       "quote": "the Budget provides $36.5 billion for Title I",
+       "url": "https://www.govinfo.gov/content/pkg/BUDGET-2023-BUD/pdf/BUDGET-2023-BUD.pdf"
+      },
+      {
+       "theme": "Green energy and climate",
+       "statement": "Budget invests in tackling the climate crisis.",
+       "amount": "USD 44.9 billion (USD 16.7 billion above 2021 enacted)",
+       "quote": "the President's Budget invests a total of $44.9 billion to tackle the climate crisis",
+       "url": "https://www.govinfo.gov/content/pkg/BUDGET-2023-BUD/pdf/BUDGET-2023-BUD.pdf"
+      },
+      {
+       "theme": "Infrastructure",
+       "statement": "Budget funds the Federal-aid Highway program, including Bipartisan Infrastructure Law amounts.",
+       "amount": "USD 68.9 billion",
+       "quote": "the Budget provides $68.9 billion for the Federal-aid Highway program",
+       "url": "https://www.govinfo.gov/content/pkg/BUDGET-2023-BUD/pdf/BUDGET-2023-BUD.pdf"
+      },
+      {
+       "theme": "Tax policy",
+       "statement": "Budget proposes raising the corporate tax rate.",
+       "amount": "28 percent corporate rate",
+       "quote": "the Budget would raise the corporate tax rate to 28 percent",
+       "url": "https://www.govinfo.gov/content/pkg/BUDGET-2023-BUD/pdf/BUDGET-2023-BUD.pdf"
+      }
+     ]
+    },
+    "FY2024": {
+     "document": "Budget of the U.S. Government, Fiscal Year 2024 (President's Budget, Table S-1 Budget Totals)",
+     "url": "https://www.govinfo.gov/content/pkg/BUDGET-2024-BUD/pdf/BUDGET-2024-BUD.pdf",
+     "currency": "USD",
+     "outlays": 6883,
+     "receipts": 5036,
+     "deficit": 1846,
+     "unit": "USD billions (proposed, as stated in Table S-1)",
+     "actual": {
+      "source_url": "https://www.whitehouse.gov/wp-content/uploads/2026/04/hist01z1_fy2027.xlsx",
+      "source_title": "OMB Historical Tables, Table 1.1 (FY2027 Budget edition)",
+      "receipts": 4919.884,
+      "outlays": 6735.261,
+      "deficit": 1815.377,
+      "unit": "USD billions (converted from $ millions)"
+     },
+     "priorities": [
+      {
+       "theme": "Defence",
+       "statement": "Budget requests Department of Defense discretionary budget authority.",
+       "amount": "USD 842 billion (USD 26 billion, 3.2 percent above 2023 enacted)",
+       "quote": "The Budget requests $842 billion in discretionary budget authority for 2024",
+       "url": "https://www.govinfo.gov/content/pkg/BUDGET-2024-BUD/pdf/BUDGET-2024-BUD.pdf"
+      },
+      {
+       "theme": "Healthcare",
+       "statement": "Budget invests in Medicaid home and community-based services.",
+       "amount": "USD 150 billion over 10 years",
+       "quote": "The Budget invests $150 billion over 10 years to improve and expand Medicaid home and community-based services",
+       "url": "https://www.govinfo.gov/content/pkg/BUDGET-2024-BUD/pdf/BUDGET-2024-BUD.pdf"
+      },
+      {
+       "theme": "Education",
+       "statement": "Budget provides Title I funding for high-poverty schools.",
+       "amount": "USD 20.5 billion (USD 2.2 billion above 2023 enacted)",
+       "quote": "the Budget provides $20.5 billion for Title I, a $2.2 billion increase above the 2023 enacted level",
+       "url": "https://www.govinfo.gov/content/pkg/BUDGET-2024-BUD/pdf/BUDGET-2024-BUD.pdf"
+      },
+      {
+       "theme": "Green energy and climate",
+       "statement": "Budget supports climate science and clean energy innovation.",
+       "amount": "USD 16.5 billion",
+       "quote": "The Budget provides $16.5 billion to support climate science and clean energy innovation",
+       "url": "https://www.govinfo.gov/content/pkg/BUDGET-2024-BUD/pdf/BUDGET-2024-BUD.pdf"
+      },
+      {
+       "theme": "Tax policy",
+       "statement": "Budget proposes a billionaire minimum tax.",
+       "amount": "25 percent minimum rate",
+       "quote": "a billionaire minimum tax, requiring the wealthiest Americans to pay at least 25 percent",
+       "url": "https://www.govinfo.gov/content/pkg/BUDGET-2024-BUD/pdf/BUDGET-2024-BUD.pdf"
+      },
+      {
+       "theme": "AI and technology",
+       "statement": "Budget funds CHIPS and Science Act authorized activities as part of emerging-technology leadership.",
+       "amount": "USD 25 billion (about USD 6.5 billion above 2023 enacted)",
+       "quote": "The Budget provides $25 billion, an increase of approximately $6.5 billion from the 2023 enacted level",
+       "url": "https://www.govinfo.gov/content/pkg/BUDGET-2024-BUD/pdf/BUDGET-2024-BUD.pdf"
+      }
+     ]
+    },
+    "FY2025": {
+     "document": "Budget of the U.S. Government, Fiscal Year 2025 (President's Budget, Table S-1 Budget Totals)",
+     "url": "https://www.govinfo.gov/content/pkg/BUDGET-2025-BUD/pdf/BUDGET-2025-BUD.pdf",
+     "currency": "USD",
+     "outlays": 7266,
+     "receipts": 5485,
+     "deficit": 1781,
+     "unit": "USD billions (proposed, as stated in Table S-1)",
+     "actual": {
+      "source_url": "https://www.whitehouse.gov/wp-content/uploads/2026/04/hist01z1_fy2027.xlsx",
+      "source_title": "OMB Historical Tables, Table 1.1 (FY2027 Budget edition)",
+      "receipts": 5236.421,
+      "outlays": 7011.105,
+      "deficit": 1774.684,
+      "unit": "USD billions (converted from $ millions)"
+     },
+     "priorities": [
+      {
+       "theme": "Defence",
+       "statement": "Budget includes Department of Defense discretionary budget authority.",
+       "amount": "USD 850 billion (USD 34 billion, 4.1 percent above 2023 enacted)",
+       "quote": "The Budget includes $850 billion in discretionary budget authority for 2025",
+       "url": "https://www.govinfo.gov/content/pkg/BUDGET-2025-BUD/pdf/BUDGET-2025-BUD.pdf"
+      },
+      {
+       "theme": "Healthcare",
+       "statement": "Budget invests in Medicaid home and community-based services.",
+       "amount": "USD 150 billion over 10 years",
+       "quote": "The Budget invests $150 billion over 10 years to strengthen and expand Medicaid home and community-based services",
+       "url": "https://www.govinfo.gov/content/pkg/BUDGET-2025-BUD/pdf/BUDGET-2025-BUD.pdf"
+      },
+      {
+       "theme": "Education",
+       "statement": "Budget proposes to increase the discretionary maximum Pell Grant.",
+       "amount": "USD 100 increase in maximum Pell Grant",
+       "quote": "the Budget proposes to increase the discretionary maximum Pell Grant by $100",
+       "url": "https://www.govinfo.gov/content/pkg/BUDGET-2025-BUD/pdf/BUDGET-2025-BUD.pdf"
+      },
+      {
+       "theme": "Green energy and climate",
+       "statement": "Budget funds DOE climate and clean energy research, development, demonstration and deployment.",
+       "amount": "USD 10.6 billion",
+       "quote": "The Budget includes $10.6 billion in DOE climate and clean energy research, development, demonstration, and deployment programs",
+       "url": "https://www.govinfo.gov/content/pkg/BUDGET-2025-BUD/pdf/BUDGET-2025-BUD.pdf"
+      },
+      {
+       "theme": "Tax policy",
+       "statement": "Budget message describes a proposed minimum tax on billionaires.",
+       "amount": "USD 500 billion revenue (as stated)",
+       "quote": "it would introduce a minimum tax on billionaires, which alone would raise $500 billion for the American people",
+       "url": "https://www.govinfo.gov/content/pkg/BUDGET-2025-BUD/pdf/BUDGET-2025-BUD.pdf"
+      },
+      {
+       "theme": "AI and technology",
+       "statement": "Budget invests in CHIPS and Science Act research, including emerging technologies such as AI.",
+       "amount": "USD 20 billion (USD 1.2 billion above 2023 level)",
+       "quote": "The Budget invests $20 billion across major research agencies, an increase of $1.2 billion above the 2023 level",
+       "url": "https://www.govinfo.gov/content/pkg/BUDGET-2025-BUD/pdf/BUDGET-2025-BUD.pdf"
+      }
+     ]
+    },
+    "FY2026": {
+     "document": "Budget of the U.S. Government, Fiscal Year 2026 (OMB letter of 2 May 2025 with Major Discretionary Funding Changes; no whole-budget totals published); totals from Treasury Final Monthly Treasury Statement, Sept 2026",
+     "url": "https://www.govinfo.gov/content/pkg/BUDGET-2026-BUD/pdf/BUDGET-2026-BUD.pdf",
+     "currency": "USD",
+     "outlays": 7395.8,
+     "receipts": 5403.327,
+     "deficit": 1992.473,
+     "unit": "USD billions (actual outturn, converted from $ millions; not a budget proposal)",
+     "actual": {
+      "source_url": "https://www.interest.co.nz/sites/default/files/2026-10/MonthlyTreasuryStatement_202609.pdf",
+      "source_title": "Final Monthly Treasury Statement, Fiscal Year 2026 through Sept 30, 2026 (copy hosted on interest.co.nz; official series at fiscal.treasury.gov)",
+      "receipts": 5403.327,
+      "outlays": 7395.8,
+      "deficit": 1992.473,
+      "unit": "USD billions"
+     },
+     "supplementary_source": "https://www.whitehouse.gov/wp-content/uploads/2025/09/MSR_2026.pdf",
+     "priorities": [
+      {
+       "theme": "Defence",
+       "statement": "OMB letter proposes a defense increase, combining discretionary and reconciliation (mandatory) funding.",
+       "amount": "USD 1.01 trillion (13 percent increase)",
+       "quote": "the President proposes an increase of 13 percent to $1.01 trillion for FY 2026",
+       "url": "https://www.govinfo.gov/content/pkg/BUDGET-2026-BUD/pdf/BUDGET-2026-BUD.pdf"
+      },
+      {
+       "theme": "Healthcare",
+       "statement": "Budget proposes a reduction to NIH funding from the 2025 enacted level.",
+       "amount": "USD -17,965 million vs 2025 enacted",
+       "quote": "committed to restoring accountability, public trust, and transparency at the NIH",
+       "url": "https://www.govinfo.gov/content/pkg/BUDGET-2026-BUD/pdf/BUDGET-2026-BUD.pdf"
+      },
+      {
+       "theme": "Education",
+       "statement": "Budget consolidates K-12 programs into a new formula grant while preserving Title I.",
+       "amount": "USD 2 billion formula grant",
+       "quote": "consolidates 18 competitive and formula grant programs into a new $2 billion formula grant",
+       "url": "https://www.govinfo.gov/content/pkg/BUDGET-2026-BUD/pdf/BUDGET-2026-BUD.pdf"
+      },
+      {
+       "theme": "Green energy and climate",
+       "statement": "Budget cancels unobligated IIJA funds for renewable energy and carbon-removal programs at DOE.",
+       "amount": "Over USD 15 billion (USD -15,247 million IIJA cancellation)",
+       "quote": "The Budget cancels over $15 billion in Green New Scam funds committed to build unreliable renewable energy",
+       "url": "https://www.govinfo.gov/content/pkg/BUDGET-2026-BUD/pdf/BUDGET-2026-BUD.pdf"
+      },
+      {
+       "theme": "AI and technology",
+       "statement": "Budget says it maintains DOE Office of Science priorities in computing, AI and quantum.",
+       "amount": null,
+       "quote": "maintains U.S. competitiveness in priority areas such as high-performance computing, artificial intelligence, quantum information science, fusion",
+       "url": "https://www.govinfo.gov/content/pkg/BUDGET-2026-BUD/pdf/BUDGET-2026-BUD.pdf"
+      },
+      {
+       "theme": "Infrastructure",
+       "statement": "Budget requests increased FAA Operations funding for air traffic controller hiring and pay.",
+       "amount": "USD 13.8 billion (+359 million vs 2025 enacted)",
+       "quote": "requesting an increased amount of $13.8 billion",
+       "url": "https://www.govinfo.gov/content/pkg/BUDGET-2026-BUD/pdf/BUDGET-2026-BUD.pdf"
+      }
+     ]
+    }
+   }
+  },
+  "China": {
+   "country": "China",
+   "fiscal_year_note": "Calendar/fiscal year = Jan-Dec. Each year's entry covers the Government Work Report plus the Ministry of Finance budget report, both delivered 5 March of that year at the NPC session (2022 = 5th session of 13th NPC ... 2026 = 4th session of 14th NPC). revenue/expenditure = national general public budget (central+local combined) as PROJECTED in that year's draft budget, in trillion yuan; unit field says so. deficit_ratio_pct_gdp is the stated target. Source texts are the English documents; the 2023/2024 Government Work Report texts were read from the Xinhua full text hosted as a docx on the Henan provincial government English site, 2022 from the China Daily NPC special file, 2026 from the Fujian provincial government English page (the english.www.gov.cn copies exposed only section headings); budget reports were read from docx attachments on english.www.gov.cn. All figures/quotes were machine-checked to appear verbatim in the downloaded text. defence amounts are central-budget national defense expenditure from the MOF draft budget.",
+   "years": {
+    "2022": {
+     "document": "Report on the Work of the Government (Li Keqiang, 5 Mar 2022) + Report on the Execution of the Central and Local Budgets for 2021 and on the Draft Central and Local Budgets for 2022 (MOF)",
+     "url": "https://subsites.chinadaily.com.cn/npc/2022-03/14/c_725153.htm (full-text file: http://www.chinadaily.com.cn/specials/ReportontheWorkoftheGovernment.docx)",
+     "budget_report_url": "https://english.www.gov.cn/atts/stream/files/622e9db6c6d0cc300eea789a (linked from https://english.www.gov.cn/news/topnews/202203/13/content_WS622ddb68c6d09c94e48a6973.html)",
+     "currency": "CNY",
+     "gdp_growth_target": "around 5.5 percent",
+     "revenue": 21.014,
+     "expenditure": 26.7125,
+     "deficit_ratio_pct_gdp": 2.8,
+     "deficit_amount": 3.37,
+     "local_special_bonds_quota": 3.65,
+     "ultra_long_special_treasury_bonds": null,
+     "bank_recapitalisation_special_treasury_bonds": null,
+     "unit": "trillion yuan (revenue/expenditure/deficit_amount/bond quotas); revenue & expenditure = national general public budget as projected in the draft budget",
+     "priorities": [
+      {
+       "theme": "Tax policy",
+       "statement": "Report states tax refunds and cuts for 2022 are expected to total 2.5 trillion yuan, of which 1.5 trillion yuan is VAT credit refunds.",
+       "amount": "2.5 trillion yuan",
+       "quote": "Tax refunds and cuts are expected to total 2.5 trillion yuan this year.",
+       "url": "https://subsites.chinadaily.com.cn/npc/2022-03/14/c_725153.htm (full-text file: http://www.chinadaily.com.cn/specials/ReportontheWorkoftheGovernment.docx)"
+      },
+      {
+       "theme": "Infrastructure",
+       "statement": "Report states central government budget investment for 2022 will reach 640 billion yuan.",
+       "amount": "640 billion yuan",
+       "quote": "Investment from the central government budget will reach 640 billion yuan this year.",
+       "url": "https://subsites.chinadaily.com.cn/npc/2022-03/14/c_725153.htm (full-text file: http://www.chinadaily.com.cn/specials/ReportontheWorkoftheGovernment.docx)"
+      },
+      {
+       "theme": "AI and technology",
+       "statement": "Report states R&D tax deduction coverage for small and medium sci-tech enterprises will rise from 75 to 100 percent.",
+       "amount": null,
+       "quote": "raising the deduction coverage for small and medium sci-tech enterprises from 75 percent to 100 percent",
+       "url": "https://subsites.chinadaily.com.cn/npc/2022-03/14/c_725153.htm (full-text file: http://www.chinadaily.com.cn/specials/ReportontheWorkoftheGovernment.docx)"
+      },
+      {
+       "theme": "Agriculture",
+       "statement": "Report sets a 2022 target for grain output above 650 million metric tons.",
+       "amount": "650 million metric tons",
+       "quote": "grain output of over 650 million metric tons",
+       "url": "https://subsites.chinadaily.com.cn/npc/2022-03/14/c_725153.htm (full-text file: http://www.chinadaily.com.cn/specials/ReportontheWorkoftheGovernment.docx)"
+      },
+      {
+       "theme": "Healthcare",
+       "statement": "Report states government subsidies for basic medical insurance for rural and non-working urban residents rise by an average of 30 yuan per person.",
+       "amount": "30 yuan per person",
+       "quote": "basic medical insurance for rural and non-working urban residents will be increased by an average of 30 yuan per person",
+       "url": "https://subsites.chinadaily.com.cn/npc/2022-03/14/c_725153.htm (full-text file: http://www.chinadaily.com.cn/specials/ReportontheWorkoftheGovernment.docx)"
+      },
+      {
+       "theme": "Defence",
+       "statement": "Budget report lists central-budget national defense expenditure for 2022 at 1.45045 trillion yuan, up 7.1%.",
+       "amount": "1.45045 trillion yuan",
+       "quote": "1.45045 trillion yuan on national defense, up 7.1%",
+       "url": "https://english.www.gov.cn/atts/stream/files/622e9db6c6d0cc300eea789a (linked from https://english.www.gov.cn/news/topnews/202203/13/content_WS622ddb68c6d09c94e48a6973.html)"
+      }
+     ]
+    },
+    "2023": {
+     "document": "Report on the Work of the Government (Li Keqiang, 5 Mar 2023) + MOF Report on the Execution of the Central and Local Budgets for 2022 and on the Draft Central and Local Budgets for 2023",
+     "url": "https://english.henan.gov.cn/2023/03-15/2708029.html (full-text file: https://oss.henan.gov.cn/typtfile/20230315/585b5798e85544efbba2f073956549f6.docx)",
+     "budget_report_url": "https://english.www.gov.cn/atts/stream/files/64124ac5c6d028997c37cad1 (linked from https://english.www.gov.cn/news/topnews/202303/16/content_WS64124cccc6d0f528699db536.html)",
+     "currency": "CNY",
+     "gdp_growth_target": "around 5 percent",
+     "revenue": 21.73,
+     "expenditure": 27.513,
+     "deficit_ratio_pct_gdp": 3.0,
+     "deficit_amount": 3.88,
+     "local_special_bonds_quota": 3.8,
+     "ultra_long_special_treasury_bonds": null,
+     "bank_recapitalisation_special_treasury_bonds": null,
+     "unit": "trillion yuan (revenue/expenditure/deficit_amount/bond quotas); revenue & expenditure = national general public budget as projected in the draft budget",
+     "priorities": [
+      {
+       "theme": "Tax policy",
+       "statement": "Report says tax and fee cuts, rebates and deferrals will be extended and refined as the situation requires.",
+       "amount": null,
+       "quote": "extend and further refine policies on tax and fee cuts, tax rebates, and tax deferrals as the situation requires",
+       "url": "https://english.henan.gov.cn/2023/03-15/2708029.html (full-text file: https://oss.henan.gov.cn/typtfile/20230315/585b5798e85544efbba2f073956549f6.docx)"
+      },
+      {
+       "theme": "Infrastructure",
+       "statement": "Report proposes 3.8 trillion yuan of local government special-purpose bonds for 2023, with 14th Five-Year Plan major projects to be sped up.",
+       "amount": "3.8 trillion yuan",
+       "quote": "It is proposed that 3.8 trillion yuan be allocated for special-purpose bonds for local governments this year.",
+       "url": "https://english.henan.gov.cn/2023/03-15/2708029.html (full-text file: https://oss.henan.gov.cn/typtfile/20230315/585b5798e85544efbba2f073956549f6.docx)"
+      },
+      {
+       "theme": "Agriculture",
+       "statement": "Report proposes a new drive to raise grain production capacity by 50 million metric tons.",
+       "amount": "50 million metric tons",
+       "quote": "launch a new drive to increase grain production capacity by 50 million metric tons",
+       "url": "https://english.henan.gov.cn/2023/03-15/2708029.html (full-text file: https://oss.henan.gov.cn/typtfile/20230315/585b5798e85544efbba2f073956549f6.docx)"
+      },
+      {
+       "theme": "Green energy and climate",
+       "statement": "Report calls for a larger share of renewable energy in the energy mix and faster development of a new energy system.",
+       "amount": null,
+       "quote": "increase the share of renewable energy in China’s energy mix",
+       "url": "https://english.henan.gov.cn/2023/03-15/2708029.html (full-text file: https://oss.henan.gov.cn/typtfile/20230315/585b5798e85544efbba2f073956549f6.docx)"
+      },
+      {
+       "theme": "AI and technology",
+       "statement": "Report calls for concerted efforts to achieve breakthroughs in core technologies in key fields.",
+       "amount": null,
+       "quote": "achieve breakthroughs in core technologies in key fields so as to fully unleash the vitality for innovation",
+       "url": "https://english.henan.gov.cn/2023/03-15/2708029.html (full-text file: https://oss.henan.gov.cn/typtfile/20230315/585b5798e85544efbba2f073956549f6.docx)"
+      },
+      {
+       "theme": "Defence",
+       "statement": "Budget report lists central-budget national defense expenditure for 2023 at 1.5537 trillion yuan, up 7.2%.",
+       "amount": "1.5537 trillion yuan",
+       "quote": "1.5537 trillion yuan on national defense, up 7.2%",
+       "url": "https://english.www.gov.cn/atts/stream/files/64124ac5c6d028997c37cad1 (linked from https://english.www.gov.cn/news/topnews/202303/16/content_WS64124cccc6d0f528699db536.html)"
+      }
+     ]
+    },
+    "2024": {
+     "document": "Report on the Work of the Government (Li Qiang, 5 Mar 2024) + MOF Report on the Execution of the Central and Local Budgets for 2023 and on the Draft Central and Local Budgets for 2024",
+     "url": "https://english.henan.gov.cn/2024/03-13/2961248.html (full-text file: https://oss.henan.gov.cn/typtfile/20240313/29eae133b92945218a385d1e2ae0f8c9.docx)",
+     "budget_report_url": "https://english.www.gov.cn/atts/stream/files/65f1967ec6d0c788098fff2d (linked from https://english.www.gov.cn/news/202403/13/content_WS65f1970bc6d0868f4e8e50df.html)",
+     "currency": "CNY",
+     "gdp_growth_target": "around 5 percent",
+     "revenue": 22.395,
+     "expenditure": 28.549,
+     "deficit_ratio_pct_gdp": 3.0,
+     "deficit_amount": 4.06,
+     "local_special_bonds_quota": 3.9,
+     "ultra_long_special_treasury_bonds": 1.0,
+     "bank_recapitalisation_special_treasury_bonds": null,
+     "unit": "trillion yuan (revenue/expenditure/deficit_amount/bond quotas); revenue & expenditure = national general public budget as projected in the draft budget",
+     "priorities": [
+      {
+       "theme": "Tax policy",
+       "statement": "Report states structural tax and fee reduction will be fully implemented, prioritising support for scientific and technological innovation and manufacturing.",
+       "amount": null,
+       "quote": "structural tax and fee reduction policies, with priority given to supporting scientific and technological innovation",
+       "url": "https://english.henan.gov.cn/2024/03-13/2961248.html (full-text file: https://oss.henan.gov.cn/typtfile/20240313/29eae133b92945218a385d1e2ae0f8c9.docx)"
+      },
+      {
+       "theme": "Infrastructure",
+       "statement": "Report proposes issuing ultra-long special treasury bonds from 2024, with 1 trillion yuan in 2024, for major national strategies and key-area security capacity.",
+       "amount": "1 trillion yuan",
+       "quote": "One trillion yuan of such bonds will be issued in 2024.",
+       "url": "https://english.henan.gov.cn/2024/03-13/2961248.html (full-text file: https://oss.henan.gov.cn/typtfile/20240313/29eae133b92945218a385d1e2ae0f8c9.docx)"
+      },
+      {
+       "theme": "Infrastructure",
+       "statement": "Report states 700 billion yuan will be earmarked in the central government budget for investment in 2024.",
+       "amount": "700 billion yuan",
+       "quote": "This year, 700 billion yuan will be earmarked in the central government budget for investment.",
+       "url": "https://english.henan.gov.cn/2024/03-13/2961248.html (full-text file: https://oss.henan.gov.cn/typtfile/20240313/29eae133b92945218a385d1e2ae0f8c9.docx)"
+      },
+      {
+       "theme": "AI and technology",
+       "statement": "Report states it will step up R&D and application of big data and AI and launch an AI Plus initiative.",
+       "amount": null,
+       "quote": "step up R&D and application of big data and AI, launch an AI Plus initiative",
+       "url": "https://english.henan.gov.cn/2024/03-13/2961248.html (full-text file: https://oss.henan.gov.cn/typtfile/20240313/29eae133b92945218a385d1e2ae0f8c9.docx)"
+      },
+      {
+       "theme": "Healthcare",
+       "statement": "Report states government subsidies for basic medical insurance for rural and non-working urban residents will rise by an average of 30 yuan per person.",
+       "amount": "30 yuan per person",
+       "quote": "basic medical insurance for rural and non-working urban residents will increase by an average of 30 yuan per person",
+       "url": "https://english.henan.gov.cn/2024/03-13/2961248.html (full-text file: https://oss.henan.gov.cn/typtfile/20240313/29eae133b92945218a385d1e2ae0f8c9.docx)"
+      },
+      {
+       "theme": "Defence",
+       "statement": "Budget report lists central-budget national defense expenditure for 2024 at 1.66554 trillion yuan, up 7.2%.",
+       "amount": "1.66554 trillion yuan",
+       "quote": "1.66554 trillion yuan on national defense, up 7.2%",
+       "url": "https://english.www.gov.cn/atts/stream/files/65f1967ec6d0c788098fff2d (linked from https://english.www.gov.cn/news/202403/13/content_WS65f1970bc6d0868f4e8e50df.html)"
+      }
+     ]
+    },
+    "2025": {
+     "document": "Report on the Work of the Government (Li Qiang, 5 Mar 2025) + MOF Report on the Execution of the Central and Local Budgets for 2024 and on the Draft Central and Local Budgets for 2025",
+     "url": "https://english.www.gov.cn/atts/stream/files/69bcd9d4c6d0c788099000fb (linked from https://english.www.gov.cn/news/202503/12/content_WS67d17f57c6d0868f4e8f0c0d.html)",
+     "budget_report_url": "https://english.www.gov.cn/atts/stream/files/67d2d57fc6d0c7880990005c (linked from https://english.www.gov.cn/news/202503/13/content_WS67d2d817c6d0868f4e8f0c89.html)",
+     "currency": "CNY",
+     "gdp_growth_target": "around 5 percent",
+     "revenue": 21.985,
+     "expenditure": 29.7005,
+     "deficit_ratio_pct_gdp": 4.0,
+     "deficit_amount": 5.66,
+     "local_special_bonds_quota": 4.4,
+     "ultra_long_special_treasury_bonds": 1.3,
+     "bank_recapitalisation_special_treasury_bonds": 0.5,
+     "unit": "trillion yuan (revenue/expenditure/deficit_amount/bond quotas); revenue & expenditure = national general public budget as projected in the draft budget",
+     "priorities": [
+      {
+       "theme": "Infrastructure",
+       "statement": "Report states 1.3 trillion yuan of ultra-long special treasury bonds will be issued in 2025, 300 billion yuan more than the previous year.",
+       "amount": "1.3 trillion yuan",
+       "quote": "A total of 1.3 trillion yuan of ultra-long special treasury bonds will be issued",
+       "url": "https://english.www.gov.cn/atts/stream/files/69bcd9d4c6d0c788099000fb (linked from https://english.www.gov.cn/news/202503/12/content_WS67d17f57c6d0868f4e8f0c0d.html)"
+      },
+      {
+       "theme": "AI and technology",
+       "statement": "Report states an AI Plus initiative will combine digital technologies with China’s manufacturing and market strengths.",
+       "amount": null,
+       "quote": "Under the AI Plus initiative, we will work to effectively combine digital technologies with China’s manufacturing and market strengths",
+       "url": "https://english.www.gov.cn/atts/stream/files/69bcd9d4c6d0c788099000fb (linked from https://english.www.gov.cn/news/202503/12/content_WS67d17f57c6d0868f4e8f0c0d.html)"
+      },
+      {
+       "theme": "Agriculture",
+       "statement": "Report sets a 2025 target for grain output of around 700 million metric tons.",
+       "amount": "700 million metric tons",
+       "quote": "grain output of around 700 million metric tons",
+       "url": "https://english.www.gov.cn/atts/stream/files/69bcd9d4c6d0c788099000fb (linked from https://english.www.gov.cn/news/202503/12/content_WS67d17f57c6d0868f4e8f0c0d.html)"
+      },
+      {
+       "theme": "Healthcare",
+       "statement": "Report states government subsidies for basic medical insurance for rural and non-working urban residents will be raised by a further 30 yuan per person.",
+       "amount": "30 yuan per person",
+       "quote": "will be raised by a further 30 yuan per person",
+       "url": "https://english.www.gov.cn/atts/stream/files/69bcd9d4c6d0c788099000fb (linked from https://english.www.gov.cn/news/202503/12/content_WS67d17f57c6d0868f4e8f0c0d.html)"
+      },
+      {
+       "theme": "Green energy and climate",
+       "statement": "Report states new energy bases will be built faster in desert, Gobi and other arid areas.",
+       "amount": null,
+       "quote": "accelerate the construction of new energy bases in desert areas, the Gobi, and other arid areas",
+       "url": "https://english.www.gov.cn/atts/stream/files/69bcd9d4c6d0c788099000fb (linked from https://english.www.gov.cn/news/202503/12/content_WS67d17f57c6d0868f4e8f0c0d.html)"
+      },
+      {
+       "theme": "Defence",
+       "statement": "Budget report lists central-budget national defense expenditure for 2025 at 1.784665 trillion yuan, up 7.2%.",
+       "amount": "1.784665 trillion yuan",
+       "quote": "1.784665 trillion yuan on national defense, up 7.2%",
+       "url": "https://english.www.gov.cn/atts/stream/files/67d2d57fc6d0c7880990005c (linked from https://english.www.gov.cn/news/202503/13/content_WS67d2d817c6d0868f4e8f0c89.html)"
+      }
+     ]
+    },
+    "2026": {
+     "document": "Report on the Work of the Government (Li Qiang, 5 Mar 2026) + MOF Report on the Execution of the Central and Local Budgets for 2025 and on the Draft Central and Local Budgets for 2026",
+     "url": "https://fujian.gov.cn/english/news/202603/t20260319_7113602.htm",
+     "budget_report_url": "https://english.www.gov.cn/atts/stream/files/69b60351c6d0c788099000f5 (linked from https://english.www.gov.cn/news/202603/15/content_WS69b6055bc6d00ca5f9a09e44.html)",
+     "currency": "CNY",
+     "gdp_growth_target": "4.5-5 percent",
+     "revenue": 22.07,
+     "expenditure": 30.01,
+     "deficit_ratio_pct_gdp": 4.0,
+     "deficit_amount": 5.89,
+     "local_special_bonds_quota": 4.4,
+     "ultra_long_special_treasury_bonds": 1.3,
+     "bank_recapitalisation_special_treasury_bonds": 0.3,
+     "unit": "trillion yuan (revenue/expenditure/deficit_amount/bond quotas); revenue & expenditure = national general public budget as projected in the draft budget",
+     "priorities": [
+      {
+       "theme": "Infrastructure",
+       "statement": "Report states 755 billion yuan will be earmarked in the 2026 central government budget for investment.",
+       "amount": "755 billion yuan",
+       "quote": "A total of 755 billion yuan will be earmarked in this year’s central government budget for investment.",
+       "url": "https://fujian.gov.cn/english/news/202603/t20260319_7113602.htm"
+      },
+      {
+       "theme": "AI and technology",
+       "statement": "Report states it will advance and expand the AI Plus Initiative.",
+       "amount": null,
+       "quote": "We will advance and expand the AI Plus Initiative.",
+       "url": "https://fujian.gov.cn/english/news/202603/t20260319_7113602.htm"
+      },
+      {
+       "theme": "Manufacturing and industry",
+       "statement": "Report states 200 billion yuan from ultra-long special treasury bonds will support large-scale equipment upgrades.",
+       "amount": "200 billion yuan",
+       "quote": "200 billion yuan raised from ultra-long special treasury bonds will be used to support large-scale equipment upgrades",
+       "url": "https://fujian.gov.cn/english/news/202603/t20260319_7113602.htm"
+      },
+      {
+       "theme": "Healthcare",
+       "statement": "Report states government subsidies for basic medical insurance for rural and non-working urban residents will be raised by 24 yuan per person.",
+       "amount": "24 yuan per person",
+       "quote": "basic medical insurance for rural and non-working urban residents will be raised by 24 yuan per person",
+       "url": "https://fujian.gov.cn/english/news/202603/t20260319_7113602.htm"
+      },
+      {
+       "theme": "Green energy and climate",
+       "statement": "Report sets a 2026 target of around 3.8 percent reduction in carbon dioxide emissions per unit of GDP.",
+       "amount": null,
+       "quote": "a reduction of around 3.8 percent in carbon dioxide emissions per unit of GDP",
+       "url": "https://fujian.gov.cn/english/news/202603/t20260319_7113602.htm"
+      },
+      {
+       "theme": "Defence",
+       "statement": "Budget report lists central-budget national defense expenditure for 2026 at 1.909561 trillion yuan, up 7%.",
+       "amount": "1.909561 trillion yuan",
+       "quote": "national defense, 1.909561 trillion yuan, up 7%",
+       "url": "https://english.www.gov.cn/atts/stream/files/69b60351c6d0c788099000f5 (linked from https://english.www.gov.cn/news/202603/15/content_WS69b6055bc6d00ca5f9a09e44.html)"
+      }
+     ]
+    }
+   }
+  },
+  "Germany": {
+   "country": "Germany",
+   "fiscal_year_note": "Calendar year (Jan-Dec). Figures are the budgets as adopted in the Bundestag third reading (Haushaltsgesetz), taken from bundestag.de reports, not outturn. Official BMF (bundesfinanzministerium.de) pages blocked automated access (503 / bot check) and were not read. Figures in EUR billions as stated. Later supplementary budgets (2022 Ergaenzungshaushalt is included in the 2022 page; the 2023 and 2024 Nachtragshaushalte) were only seen in search-result snippets, not opened, so they are not used for headline numbers.",
+   "years": {
+    "2022": {
+     "document": "Bundestag: Haushaltsgesetz 2022, third reading 3 June 2022 (incl. Ergaenzungshaushalt)",
+     "url": "https://www.bundestag.de/dokumente/textarchiv/2022/kw22-de-haushaltsgesetz-2022-dritte-lesung-896330",
+     "currency": "EUR",
+     "expenditure": 495.8,
+     "net_borrowing": 138.9,
+     "investment": 51.5,
+     "unit": "EUR billion",
+     "debt_brake": "Net borrowing exceeds the regular debt-brake limit; the page says the Bundestag must again approve an exception, as in 2020 and 2021.",
+     "priorities": [
+      {
+       "theme": "Defence",
+       "statement": "A EUR 100 billion special fund for the Bundeswehr, to be anchored in the Basic Law with its own credit authorisation.",
+       "amount": 100,
+       "quote": null,
+       "url": "https://www.bundestag.de/dokumente/textarchiv/2022/kw22-de-haushaltsgesetz-2022-dritte-lesung-896330"
+      },
+      {
+       "theme": "Green energy and climate",
+       "statement": "The government proposed developing the Energie- und Klimafonds into a Klima- und Transformationsfonds.",
+       "amount": null,
+       "quote": "Hebel, um Zukunftsaufgaben zu beschleunigen",
+       "url": "https://www.bundestag.de/dokumente/textarchiv/2022/kw22-de-haushaltsgesetz-2022-dritte-lesung-896330"
+      },
+      {
+       "theme": "Social support",
+       "statement": "A second relief package of a little over EUR 20 billion was cited (per SPD speaker), including abolition of the EEG levy from 1 July 2022; first package included a child Sofortzuschlag.",
+       "amount": 20,
+       "quote": "gut 20 Milliarden Euro",
+       "url": "https://www.bundestag.de/dokumente/textarchiv/2022/kw22-de-haushaltsgesetz-2022-dritte-lesung-896330"
+      },
+      {
+       "theme": "Tax policy",
+       "statement": "Tax revenue of EUR 328.4 billion is planned, about EUR 4 billion less than in the supplementary budget and March draft.",
+       "amount": 328.4,
+       "quote": null,
+       "url": "https://www.bundestag.de/dokumente/textarchiv/2022/kw22-de-haushaltsgesetz-2022-dritte-lesung-896330"
+      }
+     ]
+    },
+    "2023": {
+     "document": "Bundestag: Haushaltsgesetz 2023, third reading 25 November 2022",
+     "url": "https://www.bundestag.de/dokumente/textarchiv/2022/kw47-de-haushaltsgesetz-2023-dritte-lesung-918254",
+     "currency": "EUR",
+     "expenditure": 476.29,
+     "net_borrowing": 45.61,
+     "investment": 71.48,
+     "unit": "EUR billion",
+     "debt_brake": "Debt brake applied: net borrowing stated to be within the constitutional limit as adopted in Nov 2022. (Search snippets, not opened, report a later supplementary budget with an exception; not verified.)",
+     "priorities": [
+      {
+       "theme": "Defence",
+       "statement": "Military procurement spending in the draft falls by EUR 1.7 billion to EUR 18.7 billion; the EUR 100 billion Bundeswehr special fund spending is not included in these figures.",
+       "amount": 18.7,
+       "quote": "Ausgaben des 100-Milliarden-Euro-Sondervermögens Bundeswehr sind darin nicht enthalten.",
+       "url": "https://www.bundestag.de/dokumente/textarchiv/2022/kw47-de-haushaltsgesetz-2023-dritte-lesung-918254"
+      },
+      {
+       "theme": "Social support",
+       "statement": "Labour and Social Affairs (Einzelplan 11) is the largest single budget at EUR 166.23 billion in the final version.",
+       "amount": 166.23,
+       "quote": null,
+       "url": "https://www.bundestag.de/dokumente/textarchiv/2022/kw47-de-haushaltsgesetz-2023-dritte-lesung-918254"
+      },
+      {
+       "theme": "Healthcare",
+       "statement": "The draft health ministry budget (Einzelplan 15) is EUR 22.1 billion, versus EUR 64.4 billion in the 2022 target.",
+       "amount": 22.1,
+       "quote": null,
+       "url": "https://www.bundestag.de/dokumente/textarchiv/2022/kw47-de-haushaltsgesetz-2023-dritte-lesung-918254"
+      },
+      {
+       "theme": "Tax policy",
+       "statement": "The inflation compensation income tax law lowers revenue by EUR 8.13 billion; tax revenue is EUR 358.13 billion.",
+       "amount": 8.13,
+       "quote": null,
+       "url": "https://www.bundestag.de/dokumente/textarchiv/2022/kw47-de-haushaltsgesetz-2023-dritte-lesung-918254"
+      },
+      {
+       "theme": "Green energy and climate",
+       "statement": "The Klima- und Transformationsfonds was named among investment priorities alongside rail and building renovation; no amount given on the page.",
+       "amount": null,
+       "quote": null,
+       "url": "https://www.bundestag.de/dokumente/textarchiv/2022/kw47-de-haushaltsgesetz-2023-dritte-lesung-918254"
+      }
+     ]
+    },
+    "2024": {
+     "document": "Bundestag: Haushaltsgesetz 2024, third reading 2 February 2024",
+     "url": "https://www.bundestag.de/dokumente/textarchiv/2024/kw05-de-haushaltsgesetz-2024-dritte-lesung-977666",
+     "currency": "EUR",
+     "expenditure": 476.81,
+     "net_borrowing": 39.03,
+     "investment": 70.52,
+     "unit": "EUR billion",
+     "debt_brake": "Stays within the debt brake; no emergency exception invoked in the adopted budget. (A later Nachtragshaushalt raising borrowing to 50.3 bn appeared in search snippets only; not opened.)",
+     "priorities": [
+      {
+       "theme": "Defence",
+       "statement": "Defence plan (Einzelplan 14) in the draft is EUR 51.8 billion; the Bundeswehr special fund is EUR 19.73 billion in the draft.",
+       "amount": 51.8,
+       "quote": null,
+       "url": "https://www.bundestag.de/dokumente/textarchiv/2024/kw05-de-haushaltsgesetz-2024-dritte-lesung-977666"
+      },
+      {
+       "theme": "Green energy and climate",
+       "statement": "After the Constitutional Court ruling of 15 Nov 2023 the Climate and Transformation Fund shrinks by EUR 60 billion and its 2024 plan was adjusted; the Finance Minister cited EUR 211 billion for the fund in coming years.",
+       "amount": 211,
+       "quote": null,
+       "url": "https://www.bundestag.de/dokumente/textarchiv/2024/kw05-de-haushaltsgesetz-2024-dritte-lesung-977666"
+      },
+      {
+       "theme": "Social support",
+       "statement": "Labour and Social Affairs is the largest plan at EUR 171.67 billion in the draft; the final budget removes the Buergergeld bonus and reduces the pension subsidy increase by EUR 600 million a year.",
+       "amount": 171.67,
+       "quote": null,
+       "url": "https://www.bundestag.de/dokumente/textarchiv/2024/kw05-de-haushaltsgesetz-2024-dritte-lesung-977666"
+      },
+      {
+       "theme": "Agriculture",
+       "statement": "The diesel tax privilege for agriculture and forestry is phased down from 2025, yielding about EUR 142 million in 2025 rising to EUR 453 million by 2028 (draft figures).",
+       "amount": 0.142,
+       "quote": null,
+       "url": "https://www.bundestag.de/dokumente/textarchiv/2024/kw05-de-haushaltsgesetz-2024-dritte-lesung-977666"
+      },
+      {
+       "theme": "Tax policy",
+       "statement": "Tax revenue is EUR 377.61 billion in the final budget (draft EUR 375.3 billion); an air transport tax increase yields about EUR 445 million in 2024.",
+       "amount": 377.61,
+       "quote": null,
+       "url": "https://www.bundestag.de/dokumente/textarchiv/2024/kw05-de-haushaltsgesetz-2024-dritte-lesung-977666"
+      }
+     ]
+    },
+    "2025": {
+     "document": "Bundestag: Haushaltsgesetz 2025, third reading 18 September 2025",
+     "url": "https://www.bundestag.de/dokumente/textarchiv/2025/kw38-de-haushaltsgesetz-2025-dritte-lesung-1104010",
+     "currency": "EUR",
+     "expenditure": 502.55,
+     "net_borrowing": 81.78,
+     "investment": 62.73,
+     "unit": "EUR billion (investment = core-budget investment; the page also cites a government total of 115 bn incl. special funds, calculation not given)",
+     "debt_brake": "Debt brake partly relaxed: security-related spending above 1% of prior-year nominal GDP is exempt from the credit limit (Haushaltsbegleitgesetz 2025); infrastructure special fund with credit authorisation up to EUR 500 billion.",
+     "priorities": [
+      {
+       "theme": "Defence",
+       "statement": "Defence plan (Einzelplan 14) rises by EUR 10.5 billion to EUR 62.4 billion (draft figures); EUR 21.6 billion for military procurement, partly via the Bundeswehr special fund.",
+       "amount": 62.4,
+       "quote": null,
+       "url": "https://www.bundestag.de/dokumente/textarchiv/2025/kw38-de-haushaltsgesetz-2025-dritte-lesung-1104010"
+      },
+      {
+       "theme": "Infrastructure",
+       "statement": "The Infrastructure and Climate Neutrality special fund provides EUR 37.24 billion in 2025, incl. transport EUR 11.71 billion (EUR 2.5 billion for bridges) and EUR 2.93 billion for broadband.",
+       "amount": 37.24,
+       "quote": null,
+       "url": "https://www.bundestag.de/dokumente/textarchiv/2025/kw38-de-haushaltsgesetz-2025-dritte-lesung-1104010"
+      },
+      {
+       "theme": "Green energy and climate",
+       "statement": "EUR 10 billion from the special fund goes to the Klima- und Transformationsfonds; the KTF draft volume is EUR 36.7 billion.",
+       "amount": 10,
+       "quote": null,
+       "url": "https://www.bundestag.de/dokumente/textarchiv/2025/kw38-de-haushaltsgesetz-2025-dritte-lesung-1104010"
+      },
+      {
+       "theme": "Social support",
+       "statement": "Labour and Social Affairs (Einzelplan 11) is allocated EUR 190.3 billion.",
+       "amount": 190.3,
+       "quote": null,
+       "url": "https://www.bundestag.de/dokumente/textarchiv/2025/kw38-de-haushaltsgesetz-2025-dritte-lesung-1104010"
+      },
+      {
+       "theme": "Healthcare",
+       "statement": "The special fund includes EUR 1.5 billion for hospitals.",
+       "amount": 1.5,
+       "quote": null,
+       "url": "https://www.bundestag.de/dokumente/textarchiv/2025/kw38-de-haushaltsgesetz-2025-dritte-lesung-1104010"
+      },
+      {
+       "theme": "Tax policy",
+       "statement": "Tax revenue is EUR 386.84 billion; a reduction in electricity tax is planned from 1 January 2026, and the commuter allowance increase is mentioned.",
+       "amount": 386.84,
+       "quote": null,
+       "url": "https://www.bundestag.de/dokumente/textarchiv/2025/kw38-de-haushaltsgesetz-2025-dritte-lesung-1104010"
+      }
+     ]
+    },
+    "2026": {
+     "document": "Bundestag: Haushaltsgesetz 2026, third reading 28 November 2025 (government draft figures from hib 326/2025)",
+     "url": "https://www.bundestag.de/dokumente/textarchiv/2025/kw48-de-haushaltsgesetz-2026-dritte-lesung-1126152",
+     "currency": "EUR",
+     "expenditure": 524.54,
+     "net_borrowing": 97.96,
+     "investment": 58.35,
+     "unit": "EUR billion (investment = core-budget; financial plan states just under 120 bn a year for 2027-29)",
+     "debt_brake": "Of core borrowing, EUR 40.39 billion falls under the normal limit and EUR 57.57 billion under the defence/security exemption (spending above 1% of prior-year GDP); defence special fund and infrastructure special fund also exempt.",
+     "priorities": [
+      {
+       "theme": "Defence",
+       "statement": "Defence budget is EUR 82.69 billion (EUR 62.3 billion in 2025); NATO quota planned at 2.83% in 2026; Bundeswehr special fund EUR 25.51 billion.",
+       "amount": 82.69,
+       "quote": null,
+       "url": "https://www.bundestag.de/dokumente/textarchiv/2025/kw48-de-haushaltsgesetz-2026-dritte-lesung-1126152"
+      },
+      {
+       "theme": "Infrastructure",
+       "statement": "The Infrastructure and Climate Neutrality special fund is EUR 58.87 billion in 2026 (EUR 37.24 billion in 2025); transport budget EUR 27.90 billion. Both special funds are financed only through loans.",
+       "amount": 58.87,
+       "quote": "Beide Sondervermögen finanzieren sich ausschließlich über Kredite.",
+       "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1103404"
+      },
+      {
+       "theme": "Green energy and climate",
+       "statement": "KTF spending is planned at EUR 35.7 billion in 2026, rising to EUR 39.5 billion by 2029; EUR 27 billion of revenue comes from carbon pricing.",
+       "amount": 35.7,
+       "quote": null,
+       "url": "https://www.bundestag.de/dokumente/textarchiv/2025/kw48-de-haushaltsgesetz-2026-dritte-lesung-1126152"
+      },
+      {
+       "theme": "Social support",
+       "statement": "Labour and Social Affairs budget is EUR 197.34 billion (EUR 190.34 billion in 2025); pension insurance subsidy planned to rise from EUR 122.5 billion (2025) to EUR 154.1 billion by 2029; Deutschlandticket continues.",
+       "amount": 197.34,
+       "quote": null,
+       "url": "https://www.bundestag.de/dokumente/textarchiv/2025/kw48-de-haushaltsgesetz-2026-dritte-lesung-1126152"
+      },
+      {
+       "theme": "Tax policy",
+       "statement": "Tax revenue is EUR 387.21 billion; relief includes a higher commuter allowance and a reduced VAT rate for restaurants.",
+       "amount": 387.21,
+       "quote": null,
+       "url": "https://www.bundestag.de/dokumente/textarchiv/2025/kw48-de-haushaltsgesetz-2026-dritte-lesung-1126152"
+      }
+     ]
+    }
+   }
+  },
+  "Japan": {
+   "country": "Japan",
+   "fiscal_year_note": "Japan's fiscal year runs April-March (FY2022 = April 2022-March 2023). Figures are the initial (cabinet-approved draft) general account budgets, from Ministry of Finance (MOF) English documents; MOF states amounts in billion yen, converted here to JPY trillions. Bond dependency = bond issuance / general account expenditure as stated by MOF. FY2022 uses the MOF Japanese Public Finance Fact Sheet (April 2022); the English FY2022 'Highlights' PDF could not be retrieved. Priority amounts are in JPY trillions.",
+   "years": {
+    "FY2022": {
+     "document": "Japanese Public Finance Fact Sheet (April 2022), Part 2: FY2022 Budget",
+     "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2022/03.pdf",
+     "currency": "JPY",
+     "expenditure": 107.5964,
+     "tax_revenue": 65.235,
+     "new_bonds": 36.926,
+     "bond_dependency_ratio_pct": 34.3,
+     "defense_related": 5.3687,
+     "defense_note": "Defence 5.4 tn yen as stated in the document (national defense line 5,368.7 bn yen).",
+     "unit": "JPY trillion",
+     "priorities": [
+      {
+       "theme": "Defence",
+       "statement": "Defence budget of 5.4 trillion yen secured for the first time.",
+       "amount": 5.4,
+       "quote": "With regard to defense, a total of 5.4 trillion yen is secured for the first time",
+       "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2022/03.pdf"
+      },
+      {
+       "theme": "AI and technology",
+       "statement": "Record funding for science and technology promotion, covering digital, green, quantum, AI, space and semiconductors (1,378.8 bn yen).",
+       "amount": 1.3788,
+       "quote": "Promote R&D in digital, green, quantum, AI, space, and advanced semiconductors.",
+       "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2022/03.pdf"
+      },
+      {
+       "theme": "Healthcare",
+       "statement": "A 5 trillion yen contingency fund for COVID-19 is set aside in the FY2022 budget.",
+       "amount": 5.0,
+       "quote": "5 trillion yen for contingency fund for the COVID-19 will be set aside in the FY2022 budget.",
+       "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2022/03.pdf"
+      },
+      {
+       "theme": "Infrastructure",
+       "statement": "Public works projects are secured stably at about 6.575 trillion yen, focused on disaster prevention and national land resilience.",
+       "amount": 6.575,
+       "quote": "Securing public work projects stably",
+       "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2022/03.pdf"
+      },
+      {
+       "theme": "Agriculture",
+       "statement": "Support for exports of agricultural, forestry and fishery products, with a 5 trillion yen export target.",
+       "amount": null,
+       "quote": "In order to achieve the target of 5 trillion yen in exports of agricultural, forestry and fishery products and foodstuffs",
+       "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2022/03.pdf"
+      },
+      {
+       "theme": "Green energy and climate",
+       "statement": "Introduction of renewable energy and clean energy vehicles and R&D on hydrogen and ammonia, in line with the 2050 carbon neutrality target.",
+       "amount": null,
+       "quote": "In order to achieve the 2050 carbon neutrality target and other plans, introduce renewable energies",
+       "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2022/03.pdf"
+      }
+     ]
+    },
+    "FY2023": {
+     "document": "Highlights of the FY2023 Draft Budget",
+     "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2023/01.pdf",
+     "currency": "JPY",
+     "expenditure": 114.3812,
+     "tax_revenue": 69.44,
+     "new_bonds": 35.623,
+     "bond_dependency_ratio_pct": 31.1,
+     "defense_related": 6.788,
+     "defense_note": "National defense excluding carry-over to the Defense Buildup Fund (document: 6.8 tn yen); 10,168.6 bn yen including the 3,380.6 bn yen carry-over (FY2024 highlights table).",
+     "unit": "JPY trillion",
+     "priorities": [
+      {
+       "theme": "Defence",
+       "statement": "Defense expenditure of 6.8 trillion yen, excluding carry-over to the Defense Buildup Fund, as the first year of the Defense Buildup Program.",
+       "amount": 6.8,
+       "quote": "Defense expenditure (*) will be secured 6.8 trillion yen which is far beyond the levels until the previous year",
+       "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2023/01.pdf"
+      },
+      {
+       "theme": "Social support",
+       "statement": "The lump sum allowance for childbirth and childcare rises from 420,000 yen to 500,000 yen.",
+       "amount": null,
+       "quote": "The amount of the lump sum allowance for childbirth and childcare will be increased from 420,000 yen to 500,000 yen.",
+       "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2023/01.pdf"
+      },
+      {
+       "theme": "Green energy and climate",
+       "statement": "GX Economy Transition Bonds to support private GX investment; 0.5 trillion yen appropriated to the Special Account for energy measures.",
+       "amount": 0.5,
+       "quote": "The Government will create a system to support private GX investment by issuing \"GX Economy Transition Bonds\"",
+       "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2023/01.pdf"
+      },
+      {
+       "theme": "AI and technology",
+       "statement": "Science and technology promotion of 1.4 trillion yen, with R&D in quantum and AI.",
+       "amount": 1.4,
+       "quote": "R&D of essential cutting-edge technology such as quantum, AI,",
+       "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2023/01.pdf"
+      },
+      {
+       "theme": "Infrastructure",
+       "statement": "Public works projects secured stably at 6.06 trillion yen.",
+       "amount": 6.06,
+       "quote": "Securing the budget for public work projects stably",
+       "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2023/01.pdf"
+      },
+      {
+       "theme": "Healthcare",
+       "statement": "Drug prices (NHI) revised downward, cutting 310 bn yen of burden (72.2 bn yen central government expenditure).",
+       "amount": null,
+       "quote": "The burden of citizen is lessened by revision of drug price (NHI)",
+       "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2023/01.pdf"
+      }
+     ]
+    },
+    "FY2024": {
+     "document": "Highlights of the FY2024 Draft Budget",
+     "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2024/01.pdf",
+     "currency": "JPY",
+     "expenditure": 112.5717,
+     "tax_revenue": 69.608,
+     "new_bonds": 35.449,
+     "bond_dependency_ratio_pct": 31.5,
+     "defense_related": 7.9172,
+     "defense_note": "National Defense line in FY2024 highlights table.",
+     "unit": "JPY trillion",
+     "priorities": [
+      {
+       "theme": "Defence",
+       "statement": "Defense power is enhanced by +1.1 trillion yen from the previous year (National Defense line 7,917.2 bn yen).",
+       "amount": 1.1,
+       "quote": "drastic enhancement of defense power (+1.1 trillion yen)",
+       "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2024/01.pdf"
+      },
+      {
+       "theme": "Healthcare",
+       "statement": "Medical, long-term care and disability service fees revised to raise pay scales by 2.5% in FY2024.",
+       "amount": null,
+       "quote": "a pay-scale increase of 2.5% (For medical workers, it is 4.0% including an annual pay hike) in FY2024",
+       "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2024/01.pdf"
+      },
+      {
+       "theme": "Social support",
+       "statement": "The 'acceleration plan' under the Children's Future Strategy is implemented, including child allowances.",
+       "amount": null,
+       "quote": "implement the \"acceleration plan\" under the Children's Future Strategy with a sense of urgency",
+       "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2024/01.pdf"
+      },
+      {
+       "theme": "Green energy and climate",
+       "statement": "GX Economy Transition Bonds under the Energy Policy Special Account support GX investment, including 230 bn yen for storage batteries.",
+       "amount": 0.23,
+       "quote": "issue \"GX Economy Transition Bonds\" under the Energy Policy Special Account to support public and private sector GX investment",
+       "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2024/01.pdf"
+      },
+      {
+       "theme": "Infrastructure",
+       "statement": "Public works project-related expenses secured at 6,082.8 bn yen.",
+       "amount": 6.0828,
+       "quote": "Public works project-related expenses will be stably secured at 6,082.8 billion yen",
+       "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2024/01.pdf"
+      },
+      {
+       "theme": "AI and technology",
+       "statement": "Science and technology promotion of 1,409.2 bn yen, with R&D in AI and quantum.",
+       "amount": 1.4092,
+       "quote": "promotion of research and development in artificial intelligence, quantum, and other important fields",
+       "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2024/01.pdf"
+      }
+     ]
+    },
+    "FY2025": {
+     "document": "Highlights of the FY2025 Draft Budget",
+     "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2025/01.pdf",
+     "currency": "JPY",
+     "expenditure": 115.5415,
+     "tax_revenue": 78.44,
+     "new_bonds": 28.649,
+     "bond_dependency_ratio_pct": 24.8,
+     "defense_related": 8.6691,
+     "defense_note": "National Defense total from the budget composition chart; Defense Buildup Program expenditure 8,474.8 bn yen. FY2026 highlights restate FY2025 initial dependency ratio as 24.9%.",
+     "unit": "JPY trillion",
+     "priorities": [
+      {
+       "theme": "Defence",
+       "statement": "Continued fundamental strengthening of defense capabilities under the Defense Buildup Program (8,474.8 bn yen programme expenditure).",
+       "amount": 8.4748,
+       "quote": "Based on the Defense Buildup Program, the government will continue to promote a fundamental strengthening of defense capabilities",
+       "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2025/01.pdf"
+      },
+      {
+       "theme": "Social support",
+       "statement": "The 3.6 trillion yen Acceleration Plan of the Children's Future Strategy is fully implemented.",
+       "amount": 3.6,
+       "quote": "The Acceleration Plan for the \"Children's Future Strategy\" (3.6 trillion yen) will be fully implemented",
+       "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2025/01.pdf"
+      },
+      {
+       "theme": "Healthcare",
+       "statement": "Drug price revision implemented, reducing national burden by 246.6 bn yen (central government expenditure 64.8 bn yen).",
+       "amount": null,
+       "quote": "The revision of drug price will be implemented steadily after reviewing its approach, and the national burden will be reduced",
+       "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2025/01.pdf"
+      },
+      {
+       "theme": "AI and technology",
+       "statement": "Science and technology promotion budget of 1,422.1 bn yen, covering AI, quantum and health research.",
+       "amount": 1.4221,
+       "quote": "The budget for science and technology promotion is 1,422.1 billion yen",
+       "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2025/01.pdf"
+      },
+      {
+       "theme": "Green energy and climate",
+       "statement": "GX Economy Transition Bonds continue to support public and private GX investment through the Energy Special Account.",
+       "amount": null,
+       "quote": "The \"GX Economy Transition Bonds\" will continue to provide strong support for GX investment by the public and private sectors",
+       "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2025/01.pdf"
+      },
+      {
+       "theme": "Agriculture",
+       "statement": "Intensive measures for the new Basic Plan on food, agriculture and rural areas, including farmland, exports and smart agriculture.",
+       "amount": null,
+       "quote": "Intensive Measures for Promoting the New Basic Plan",
+       "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2025/01.pdf"
+      }
+     ]
+    },
+    "FY2026": {
+     "document": "Highlights of the FY2026 Draft Budget",
+     "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2026/01.pdf",
+     "currency": "JPY",
+     "expenditure": 122.3092,
+     "tax_revenue": 83.735,
+     "new_bonds": 29.584,
+     "bond_dependency_ratio_pct": 24.2,
+     "defense_related": 8.9843,
+     "defense_note": "National Defense total from the budget composition chart; Defense Buildup Program expenditure 8,809.3 bn yen.",
+     "unit": "JPY trillion",
+     "priorities": [
+      {
+       "theme": "Defence",
+       "statement": "Fourth year of the Defense Buildup Program; target expenditure 8,809.3 bn yen (+334.5 bn yen vs FY2025 initial).",
+       "amount": 8.8093,
+       "quote": "Fourth year of the current Defense Buildup Program: To fundamentally strengthen defense capabilities",
+       "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2026/01.pdf"
+      },
+      {
+       "theme": "Education",
+       "statement": "So-called tuition-free education (high school tuition, school lunches) is implemented; national expenditure +0.37 trillion yen.",
+       "amount": 0.37,
+       "quote": "the so-called tuition-free education measures will be implemented",
+       "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2026/01.pdf"
+      },
+      {
+       "theme": "Healthcare",
+       "statement": "Medical service fee revision rate of 3.09%, set separately for FY2026 and FY2027.",
+       "amount": null,
+       "quote": "Revision rate: 3.09% (FY2026: 2.41%, FY2027: 3.77%)",
+       "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2026/01.pdf"
+      },
+      {
+       "theme": "AI and technology",
+       "statement": "1,239.0 bn yen via GX Economy Transition Bonds and Semiconductor/AI Bonds for next-generation semiconductor R&D and AI foundation models.",
+       "amount": 1.239,
+       "quote": "support next-generation semiconductor R&D and AI foundation models through the issuance of GX Economy Transition Bonds and Semiconductor/AI Bonds",
+       "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2026/01.pdf"
+      },
+      {
+       "theme": "Green energy and climate",
+       "statement": "GX Economy Transition Bonds support supply-chain build-out such as perovskite solar cells (661.1 bn yen excluding AI/semiconductors).",
+       "amount": 0.6611,
+       "quote": "support supply-chain build-out (e.g., perovskite solar cells) through the issuance of GX Economy Transition Bonds",
+       "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2026/01.pdf"
+      },
+      {
+       "theme": "Agriculture",
+       "statement": "Initial budget for intensive agricultural structural transformation measures raised by 25.0 bn yen to 49.4 bn yen.",
+       "amount": 0.0494,
+       "quote": "increase the initial budget by +25.0 bn yen (49.4 bn yen) compared to FY2025 initial budget",
+       "url": "https://www.mof.go.jp/english/policy/budget/budget/fy2026/01.pdf"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "observations": [
+  {
+   "id": "revenue",
+   "text": "Average general-government revenue, 2020-2024: India 19.9% of GDP against a peer average of 35.0%. Highest: Germany (46.7%); lowest: India (19.9%).",
+   "source": "IMF Fiscal Monitor, October 2025"
+  },
+  {
+   "id": "expenditure",
+   "text": "Average general-government spending, 2020-2024: India 29.3% of GDP against a peer average of 41.0%. Highest: Germany (49.6%); lowest: India (29.3%).",
+   "source": "IMF Fiscal Monitor, October 2025"
+  },
+  {
+   "id": "balance",
+   "text": "Average overall balance (negative = deficit), 2020-2024: India -9.3% of GDP against a peer average of -6.0%. Highest: Germany (-2.9%); lowest: India (-9.3%).",
+   "source": "IMF Fiscal Monitor, October 2025"
+  },
+  {
+   "id": "debt",
+   "text": "Average gross public debt, 2020-2024: India 83.3% of GDP against a peer average of 128.3%. Highest: Japan (247.4%); lowest: Germany (65.3%).",
+   "source": "IMF Fiscal Monitor, October 2025"
+  },
+  {
+   "id": "gdp",
+   "text": "GDP in current US dollars, change 2020 to 2024: India +41%; United States +37%; China +25%; Germany +20%; Japan -19%. Exchange-rate moves are included.",
+   "source": "World Bank, NY.GDP.MKTP.CD"
+  }
+ ],
+ "coverage": [
+  {
+   "theme": "Defence",
+   "india_speeches_with_mention": 3,
+   "india_paragraphs": 5,
+   "peer_priority_counts": {
+    "United States": 5,
+    "China": 5,
+    "Germany": 5,
+    "Japan": 5
+   }
+  },
+  {
+   "theme": "Healthcare",
+   "india_speeches_with_mention": 6,
+   "india_paragraphs": 43,
+   "peer_priority_counts": {
+    "United States": 5,
+    "China": 4,
+    "Germany": 2,
+    "Japan": 5
+   }
+  },
+  {
+   "theme": "Education",
+   "india_speeches_with_mention": 6,
+   "india_paragraphs": 42,
+   "peer_priority_counts": {
+    "United States": 5,
+    "China": 0,
+    "Germany": 0,
+    "Japan": 1
+   }
+  },
+  {
+   "theme": "Infrastructure",
+   "india_speeches_with_mention": 6,
+   "india_paragraphs": 41,
+   "peer_priority_counts": {
+    "United States": 2,
+    "China": 6,
+    "Germany": 2,
+    "Japan": 3
+   }
+  },
+  {
+   "theme": "Green energy and climate",
+   "india_speeches_with_mention": 5,
+   "india_paragraphs": 15,
+   "peer_priority_counts": {
+    "United States": 5,
+    "China": 3,
+    "Germany": 5,
+    "Japan": 5
+   }
+  },
+  {
+   "theme": "AI and technology",
+   "india_speeches_with_mention": 4,
+   "india_paragraphs": 4,
+   "peer_priority_counts": {
+    "United States": 3,
+    "China": 5,
+    "Germany": 0,
+    "Japan": 5
+   }
+  },
+  {
+   "theme": "Agriculture",
+   "india_speeches_with_mention": 6,
+   "india_paragraphs": 48,
+   "peer_priority_counts": {
+    "United States": 0,
+    "China": 3,
+    "Germany": 1,
+    "Japan": 3
+   }
+  },
+  {
+   "theme": "Manufacturing and industry",
+   "india_speeches_with_mention": 6,
+   "india_paragraphs": 34,
+   "peer_priority_counts": {
+    "United States": 1,
+    "China": 1,
+    "Germany": 0,
+    "Japan": 0
+   }
+  },
+  {
+   "theme": "Tax policy",
+   "india_speeches_with_mention": 6,
+   "india_paragraphs": 45,
+   "peer_priority_counts": {
+    "United States": 4,
+    "China": 3,
+    "Germany": 5,
+    "Japan": 0
+   }
+  }
+ ],
+ "disclaimer": "This page sets out what each government's own budget documents say, next to published fiscal figures. It does not rate any government, say what India should do, or say whose budget is better. Figures use different national definitions; read each source note."
+}

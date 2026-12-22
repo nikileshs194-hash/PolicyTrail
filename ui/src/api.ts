@@ -187,7 +187,37 @@ export interface YearSummary {
   summary_model: string | null;
 }
 
+export interface CmpPriority { theme: string; statement: string; amount: string | null; quote: string; url: string }
+export interface CmpYear { document?: string; url?: string; currency?: string; unit?: string; priorities: CmpPriority[]; [k: string]: unknown }
+export interface CmpPeer { country: string; fiscal_year_note?: string; years: Record<string, CmpYear> }
+export interface CmpIndiaSpeech { speech_id: string; label: string; mentions: number; items: { para_no: number; quote: string; citation: string; amounts: string[] }[] }
+export interface CmpSeries { [year: string]: number | null }
+export interface CmpCountry { iso3: string; gdp_usd_bn: CmpSeries; revenue: CmpSeries; expenditure: CmpSeries; balance: CmpSeries; debt: CmpSeries }
+export interface Compare {
+  fiscal: { source: Record<string, string>; countries: Record<string, CmpCountry> };
+  themes: string[];
+  india: Record<string, CmpIndiaSpeech[]>;
+  peers: Record<string, CmpPeer | null>;
+  observations: { id: string; text: string; source: string }[];
+  coverage: { theme: string; india_speeches_with_mention: number; india_paragraphs: number; peer_priority_counts: Record<string, number> }[];
+  disclaimer: string;
+}
+
+export interface CmpItem { quote: string; excerpt?: string; statement?: string | null; citation?: string; para_no?: number; translation?: string | null; doc?: string; loc?: string; url?: string; matched?: string[] }
+export interface CmpPeriod { period: string; speech_id?: string; status: "mention" | "no_mention"; items: CmpItem[] }
+export interface CmpCountryAnswer { country: string; unit: "speech" | "year"; periods: CmpPeriod[]; with_mention: number; total: number; missing?: boolean; coverage?: string; first?: string | null; last?: string | null }
+export interface CompareAnswer {
+  status: "ok" | "no_match" | "need_topic" | "several_topics" | "refused" | "refused_with_timeline" | "not_found" | "paragraph";
+  query: string; message?: string; label?: string; theme?: string; expanded_terms?: string[];
+  countries: CmpCountryAnswer[]; suggestions?: string[]; comparison?: string[]; summary?: string; note?: string; disclaimer?: string;
+}
+
 export const api = {
+  compareFiscal: () => request<Compare>("/api/compare/fiscal"),
+  compare: (q: string, mode: "auto" | "extractive" = "auto") =>
+    request<CompareAnswer>("/api/compare", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ theme: q, mode }),
+    }),
   year: (id: string) => request<YearSummary>(`/api/year/${id}`),
   schemes: () => request<{ schemes: SchemeRow[] }>("/api/schemes"),
   ask: (theme: string, mode: "auto" | "extractive", signal?: AbortSignal) =>

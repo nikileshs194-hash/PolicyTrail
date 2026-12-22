@@ -7,6 +7,7 @@ import Ask from "./pages/Ask";
 import AtlasPage from "./pages/AtlasPage";
 import Schemes from "./pages/Schemes";
 import Year from "./pages/Year";
+import Compare from "./pages/Compare";
 import SearchBox from "./components/SearchBox";
 import { Footer, Masthead } from "./components/Editorial";
 
@@ -47,6 +48,7 @@ function Page() {
         <Route path="/ask" element={<Ask />} />
         <Route path="/atlas" element={<AtlasPage />} />
         <Route path="/schemes" element={<Schemes />} />
+        <Route path="/compare" element={<Compare />} />
         <Route path="/year/:id" element={<Year />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
